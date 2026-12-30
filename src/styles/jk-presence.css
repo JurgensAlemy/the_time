@@ -1,0 +1,46 @@
+/* Retrato local: la interfaz responde al estado real del asistente. */
+.jk-presence {
+    position: relative; isolation: isolate; overflow: hidden; border-radius: 24px;
+    color: #f8f7ff; background: #100c25; border: 1px solid color-mix(in srgb,var(--jk-accent) 42%,#29243d);
+    box-shadow: 0 12px 34px #100c2527;
+}
+.jk-presence .jk-portrait {
+    width: 100%; height: clamp(225px, 48vw, 350px); display: block;
+    object-fit: cover; object-position: center 20%;
+}
+.jk-presence::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, #100c2560 0%, transparent 27%, transparent 53%, #100c25f5 100%);
+}
+.jk-presence.jk-compact .jk-portrait { height: 156px; object-fit: contain; object-position: right center; }
+.jk-presence.jk-compact::after { background: linear-gradient(90deg,#100c25 25%,#100c2530 70%); }
+.jk-presence-top,.jk-presence-info { position:absolute; z-index:1; left:16px; right:16px; display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.jk-presence-top {top:13px;}
+.jk-presence-info {bottom:15px; align-items:flex-end;}
+.jk-presence-offline { display:inline-flex; align-items:center; gap:6px; padding:6px 10px; font-size:.73rem; font-weight:600; background:#100c25c7; border:1px solid #ffffff25; border-radius:999px; }
+.jk-presence-offline i { height:7px;width:7px;border-radius:50%;background:#72e5ad; }
+.jk-presence-tools {display:flex;gap:5px;}
+.jk-assistant .jk-presence-tools button { display:grid;place-items:center;width:36px;height:36px; padding:0; border:1px solid #ffffff30; border-radius:12px; background:#100c25bf; color:white; cursor:pointer; }
+.jk-presence-info h2 {font-size:1.6rem;font-weight:750;letter-spacing:-.025em;}
+.jk-presence-state {font-size:.84rem;color:#e2deef;margin-top:3px!important;line-height:1.45;}
+.jk-presence-meter { display:flex; align-items:center; justify-content:center; gap:3px; height:40px; min-width:40px; border:1px solid #ffffff25; border-radius:14px; background:#100c256a; }
+.jk-presence-meter i { width:3px;height:var(--bar-height); background:var(--jk-accent);border-radius:5px;transition:height 90ms linear; }
+.jk-presence[data-state="speaking"] .jk-presence-meter i,.jk-presence[data-state="thinking"] .jk-presence-meter i {animation:jk-state 950ms ease-in-out infinite alternate;animation-delay:calc(var(--i)*-130ms);}
+@keyframes jk-state {from {transform:scaleY(.45)} to {transform:scaleY(1.45)}}
+.jk-presence[data-state="listening"],.jk-presence[data-state="speaking"] {border-color:var(--jk-accent);}
+.jk-presence-details {font-size:.82rem;}
+.jk-presence-details summary {cursor:pointer; opacity:.8; padding:4px 0;}
+.jk-presence-details .jk-voice-status {margin-top:8px;}
+.jk-assistant {gap:12px;}
+.jk-assistant .jk-panel {border-radius:20px;}
+.jk-assistant .jk-chat { min-height:100px;max-height:38vh;padding:5px 2px; }
+.jk-assistant .jk-message {padding:13px 15px; border-radius:17px; line-height:1.45;}
+.jk-assistant .jk-user {background:color-mix(in srgb,var(--jk-accent) 62%,#20223d);border-bottom-right-radius:5px;}
+.jk-assistant .jk-reply {background:color-mix(in srgb,currentColor 7%,transparent); color:inherit;border:1px solid color-mix(in srgb,currentColor 10%,transparent);border-bottom-left-radius:5px;}
+.jk-assistant .jk-send {flex-wrap:nowrap;align-items:center;}
+.jk-assistant .jk-send input {flex:1 1 0;min-width:0;}
+.jk-assistant .jk-send .jk-button {min-width:52px;}
+.jk-assistant .jk-voice-controls .jk-button:first-child {gap:7px;}
+.jk-assistant .jk-voice-hint {font-size:.79rem;line-height:1.45;opacity:.8;}
+@media (min-width:650px) {.jk-presence .jk-portrait {object-fit:contain;object-position: center;}.jk-presence.jk-compact .jk-portrait {object-position:right center;}}
+@media(prefers-reduced-motion:reduce) {.jk-presence-meter i {animation:none!important;transition:none;}}

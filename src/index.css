@@ -1,0 +1,124 @@
+
+
+:root {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+
+  --background: #0b0e17;
+  --surface: #141824;
+  --surface-hover: #1d2333;
+  --primary: #8b7cf6;
+  --secondary: #a5b4fc;
+  --text: #f4f5fa;
+  --text-muted: #9299ad;
+  --border: #252b3b;
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --danger: #f87171;
+  --pink: #f472b6;
+
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+[data-theme="light"] {
+  --background: #f5f6fa;
+  --surface: #ffffff;
+  --surface-hover: #eeedf7;
+  --primary: #6954d9;
+  --secondary: #6355b5;
+  --text: #191c2b;
+  --text-muted: #687086;
+  --border: #e2e5ed;
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100dvh;
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+  overscroll-behavior-y: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button,
+a,
+input,
+textarea {
+  outline-offset: 4px;
+}
+
+button {
+  touch-action: manipulation;
+}
+
+::selection {
+  background: var(--primary);
+  color: white;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* COLORES PERSONALIZABLES */
+
+:root {
+  --accent: #8b7cf6;
+
+  --primary: var(--accent);
+  --secondary: color-mix(in srgb, var(--accent) 65%, white);
+
+  --accent-dark: color-mix(in srgb, var(--accent) 75%, black);
+  --accent-light: color-mix(in srgb, var(--accent) 75%, white);
+
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --accent-glow: color-mix(in srgb, var(--accent) 32%, transparent);
+
+  --hero-start: color-mix(in srgb, var(--accent) 35%, #0b0e17);
+  --hero-end: color-mix(in srgb, var(--accent) 18%, #0b0e17);
+}
+
+[data-theme="light"] {
+  --primary: var(--accent-dark);
+  --secondary: var(--accent-dark);
+}

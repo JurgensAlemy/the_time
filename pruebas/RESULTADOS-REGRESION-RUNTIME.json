@@ -1,0 +1,219 @@
+{
+  "passed": 45,
+  "total": 45,
+  "tests": [
+    {
+      "name": "Edición compuesta: Ya mira, quiero que reunión me lo cambies de nombre y quiero que se llame conferencia y que me lo pases de las 4 a las 6 de la tarde, por favor.",
+      "ok": true
+    },
+    {
+      "name": "Edición compuesta: No, la actividad llamada reunión quiero que se llame conferencia y que me pases su hora de las 4 a las 6 de la tarde",
+      "ok": true
+    },
+    {
+      "name": "Edición compuesta: Edita la actividad reunión para que se llame conferencia y muévela a las 6 de la tarde",
+      "ok": true
+    },
+    {
+      "name": "Edición compuesta: Cambia reunión a conferencia y muévela a las 6 de la tarde",
+      "ok": true
+    },
+    {
+      "name": "No modifica si existe negación",
+      "ok": true
+    },
+    {
+      "name": "Pregunta hipotética no crea tarjeta",
+      "ok": true
+    },
+    {
+      "name": "Preserva duración del evento",
+      "ok": true
+    },
+    {
+      "name": "Hora vieja no coincide",
+      "ok": true
+    },
+    {
+      "name": "Hora ambigua pide precisión",
+      "ok": true
+    },
+    {
+      "name": "Fecha nueva conserva el resto",
+      "ok": true
+    },
+    {
+      "name": "Horario simple",
+      "ok": true
+    },
+    {
+      "name": "Duplicado exacto sin hora no se adivina",
+      "ok": true
+    },
+    {
+      "name": "Duplicado discriminado por hora anterior única",
+      "ok": true
+    },
+    {
+      "name": "Dos registros a la misma hora exige aclaración",
+      "ok": true
+    },
+    {
+      "name": "Referencia ordinal solo con lista real",
+      "ok": true
+    },
+    {
+      "name": "No prepara cambios durante otro borrador",
+      "ok": true
+    },
+    {
+      "name": "No ignora campo adicional",
+      "ok": true
+    },
+    {
+      "name": "Consulta turística no activa control",
+      "ok": true
+    },
+    {
+      "name": "Conserva ruta local: Muéstrame mis actividades pendientes",
+      "ok": true
+    },
+    {
+      "name": "Conserva ruta local: Cámbiame tu color a rojo",
+      "ok": true
+    },
+    {
+      "name": "Conserva ruta local: Quiero que te llames Sebastián",
+      "ok": true
+    },
+    {
+      "name": "Conserva ruta local: Abre la agenda",
+      "ok": true
+    },
+    {
+      "name": "Conserva ruta local: Crea una nota de videojuegos",
+      "ok": true
+    },
+    {
+      "name": "Conserva ruta local: ¿Qué cursos tengo?",
+      "ok": true
+    },
+    {
+      "name": "Conserva ruta local: ¿Cuántas cartas tengo?",
+      "ok": true
+    },
+    {
+      "name": "Conserva ruta local: Crea una copia de seguridad",
+      "ok": true
+    },
+    {
+      "name": "Conserva ruta local: Desactiva las notificaciones",
+      "ok": true
+    },
+    {
+      "name": "Conserva ruta local: ¿Cuál es mi ciclo actual?",
+      "ok": true
+    },
+    {
+      "name": "Conserva ruta local: Mueve la segunda a las seis de la tarde",
+      "ok": true
+    },
+    {
+      "name": "Conversación libre: ¿Cómo está el clima en China?",
+      "ok": true
+    },
+    {
+      "name": "Conversación libre: ¿Qué tal sería visitar un museo?",
+      "ok": true
+    },
+    {
+      "name": "Conversación libre: ¿Cómo se dice caballo en francés?",
+      "ok": true
+    },
+    {
+      "name": "Conversación libre: ¿Qué es una reunión?",
+      "ok": true
+    },
+    {
+      "name": "Conversación libre: ¿Qué película me recomiendas?",
+      "ok": true
+    },
+    {
+      "name": "Conversación libre: Me gustaría fotografiar un paisaje",
+      "ok": true
+    },
+    {
+      "name": "Conversación libre: ¿Qué videojuego puedo jugar?",
+      "ok": true
+    },
+    {
+      "name": "Error de transcripción Vengers en contexto de saga",
+      "ok": true
+    },
+    {
+      "name": "Petición de videojuego indirecta sin llamar al LLM",
+      "ok": true
+    },
+    {
+      "name": "Alternativa de 40mm queda en contexto aunque no repita el tema",
+      "ok": true
+    },
+    {
+      "name": "Propuesta usa ID real y no escribe antes de confirmar",
+      "ok": true
+    },
+    {
+      "name": "Conflicto con estudiar requiere consentimiento y después verifica escritura",
+      "ok": true
+    },
+    {
+      "name": "Registro modificado externamente invalida borrador",
+      "ok": true
+    },
+    {
+      "name": "Registro académico asociado no se modifica por agenda",
+      "ok": true
+    },
+    {
+      "name": "Editar nota por título también prepara tarjeta",
+      "ok": true
+    },
+    {
+      "name": "Conversación turística sigue al generador",
+      "ok": true
+    }
+  ],
+  "benchmarks": [
+    {
+      "query": "¿Cómo funciona la fotografía de paisajes?",
+      "oldBytes": 380,
+      "newBytes": 322
+    },
+    {
+      "query": "¿Qué me aconsejas si tengo un mal día?",
+      "oldBytes": 404,
+      "newBytes": 325
+    },
+    {
+      "query": "¿Cómo funciona la gravedad?",
+      "oldBytes": 346,
+      "newBytes": 288
+    },
+    {
+      "query": "¿Me recomiendas ir a Cusco?",
+      "oldBytes": 374,
+      "newBytes": 312
+    },
+    {
+      "query": "¿No podría usar una de 40 milímetros?",
+      "oldBytes": 357,
+      "newBytes": 468
+    },
+    {
+      "query": "¿Cuál es la diferencia entre Java y Python?",
+      "oldBytes": 476,
+      "newBytes": 418
+    }
+  ],
+  "scope": "Lógica JS. Parser de fecha/hora previo real; guardián, persistencia y otros módulos simulados. No es prueba en Android."
+}

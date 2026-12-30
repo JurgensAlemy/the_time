@@ -1,0 +1,228 @@
+.shared-photo-replace {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    --photo-accent: #f472b6;
+}
+
+.shared-photo-replace-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.shared-photo-heading-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+
+    width: 48px;
+    height: 48px;
+
+    border-radius: 15px;
+    background: rgba(244, 114, 182, 0.12);
+    color: var(--photo-accent);
+}
+
+.shared-photo-heading-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.shared-photo-heading-text h3 {
+    margin: 0;
+    font-size: 17px;
+    color: var(--text);
+}
+
+.shared-photo-heading-text p {
+    margin-top: 5px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.shared-photo-replace-heading button {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+
+    width: 34px;
+    height: 34px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: var(--surface-hover);
+    color: var(--text-muted);
+}
+
+.shared-photo-replace-preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+
+    padding: 16px;
+    overflow: hidden;
+
+    border: 1px dashed rgba(244, 114, 182, 0.35);
+    border-radius: 18px;
+
+    background: rgba(244, 114, 182, 0.035);
+}
+
+.shared-photo-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+
+    padding: 20px 8px;
+    text-align: center;
+}
+
+.shared-photo-placeholder-icon {
+    display: grid;
+    place-items: center;
+
+    width: 70px;
+    height: 70px;
+
+    border-radius: 22px;
+
+    background: rgba(244, 114, 182, 0.12);
+    color: var(--photo-accent);
+}
+
+.shared-photo-placeholder strong {
+    font-size: 14px;
+    color: var(--text);
+}
+
+.shared-photo-placeholder p {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.shared-photo-replace-preview img {
+    display: block;
+    width: 100%;
+    max-height: 300px;
+
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+.shared-photo-choose,
+.shared-photo-replace-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 11px 16px;
+
+    border-radius: 11px;
+    border: 1px solid rgba(244, 114, 182, 0.22);
+
+    background: rgba(244, 114, 182, 0.09);
+    color: #f472b6;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.shared-photo-replace-button {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.shared-photo-choose:not(:disabled):hover,
+.shared-photo-replace-button:not(:disabled):hover {
+    background: rgba(244, 114, 182, 0.18);
+}
+
+.shared-photo-choose:not(:disabled):active,
+.shared-photo-replace-button:not(:disabled):active {
+    transform: scale(0.97);
+}
+
+.shared-photo-info {
+    padding: 11px 13px;
+
+    border: 1px solid var(--border);
+    border-radius: 11px;
+
+    background: var(--background);
+    color: var(--text-muted);
+
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.shared-photo-footer {
+    display: grid;
+    grid-template-columns: 1fr 1.65fr;
+    gap: 10px;
+
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.shared-photo-cancel,
+.shared-photo-save {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 13px 10px;
+
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.shared-photo-cancel {
+    border: 1px solid var(--border);
+    background: var(--surface-hover);
+    color: var(--text);
+}
+
+.shared-photo-save {
+    border: 1px solid transparent;
+
+    background: #db2777;
+    color: #fff;
+
+    transition: background 0.2s ease;
+}
+
+.shared-photo-save:not(:disabled):hover {
+    background: #be185d;
+}
+
+.shared-photo-replace button:disabled,
+.shared-photo-replace-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.shared-photo-replace input[hidden] {
+    display: none !important;
+}
+
+.shared-photo-error {
+    padding: 12px;
+    border-radius: 10px;
+
+    background: rgba(248, 113, 113, 0.08);
+    color: var(--danger);
+
+    font-size: 12px;
+    line-height: 1.5;
+}

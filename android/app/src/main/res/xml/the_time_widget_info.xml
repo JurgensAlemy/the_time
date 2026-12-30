@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider
+    xmlns:android="http://schemas.android.com/apk/res/android"
+
+    android:minWidth="250dp"
+    android:minHeight="260dp"
+
+    android:minResizeWidth="250dp"
+    android:minResizeHeight="240dp"
+
+    android:targetCellWidth="4"
+    android:targetCellHeight="4"
+
+    android:updatePeriodMillis="1800000"
+
+    android:initialLayout="@layout/the_time_widget"
+    android:previewLayout="@layout/the_time_widget"
+
+    android:resizeMode="horizontal|vertical"
+    android:widgetCategory="home_screen" />

@@ -1,0 +1,276 @@
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: var(--background);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+/* Iluminación ambiental */
+
+.splash-glow {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+      var(--accent-glow) 0%,
+      var(--accent-soft) 35%,
+      transparent 70%);
+  opacity: 0;
+  animation: splashGlow 3.8s ease forwards;
+}
+
+/* Ondas alrededor del logo */
+
+.splash-ring {
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.splash-ring-one {
+  animation: splashRing 1.5s ease-out 0.3s forwards;
+}
+
+.splash-ring-two {
+  animation: splashRing 1.5s ease-out 0.65s forwards;
+}
+
+/* Identidad visual */
+
+.splash-brand {
+  position: relative;
+  width: min(280px, 90vw);
+  height: 100px;
+}
+
+.splash-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 82px;
+  height: 82px;
+  opacity: 0;
+  animation: splashLogo 3.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.splash-logo .thetime-logo {
+  filter: none;
+}
+
+.splash-name {
+  position: absolute;
+  left: calc(50% - 25px);
+  top: 50%;
+  font-size: clamp(30px, 9vw, 38px);
+  font-weight: 800;
+  letter-spacing: -2px;
+  color: var(--text);
+  white-space: nowrap;
+  opacity: 0;
+  animation: splashName 3.8s ease forwards;
+}
+
+.splash-name span {
+  color: var(--accent);
+}
+
+/* Eslogan y línea animada */
+
+.splash-footer {
+  position: absolute;
+  top: 66%;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.splash-tagline {
+  color: var(--text-muted);
+  font-size: 12px;
+  letter-spacing: 0.6px;
+  text-align: center;
+  opacity: 0;
+  animation: splashTagline 0.7s ease 2s forwards;
+}
+
+.splash-progress {
+  width: 75px;
+  height: 3px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  overflow: hidden;
+  opacity: 0;
+  animation: splashTagline 0.4s ease 2.2s forwards;
+}
+
+.splash-progress-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: splashProgress 1s ease 2.2s forwards;
+}
+
+/* Animaciones */
+
+@keyframes splashLogo {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.55) rotate(-15deg);
+  }
+
+  25%,
+  40% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+
+  65%,
+  100% {
+    opacity: 1;
+    transform: translate(calc(-50% - 82px), -50%) scale(1);
+  }
+}
+
+@keyframes splashGlow {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+
+  35%,
+  80% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes splashRing {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+
+  30% {
+    opacity: 0.5;
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+
+@keyframes splashName {
+
+  0%,
+  40% {
+    opacity: 0;
+    transform: translate(18px, -50%);
+  }
+
+  65%,
+  100% {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+}
+
+@keyframes splashTagline {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes splashProgress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes splashExit {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.025);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-logo {
+    animation: none;
+    opacity: 1;
+    transform: translate(calc(-50% - 82px), -50%);
+  }
+
+  .splash-name {
+    animation: none;
+    opacity: 1;
+    transform: translateY(-50%);
+  }
+
+  .splash-ring {
+    display: none;
+  }
+}
+
+.splash-screen.ready {
+  animation: splashExit 0.45s ease 3.35s forwards;
+}
+
+/* Iluminación ambiental mejorada */
+
+.splash-glow {
+  width: min(480px, 100vw);
+  height: min(480px, 100vw);
+  filter: blur(12px);
+}
+
+/* Aparición más suave del logo */
+
+.splash-logo {
+  filter: drop-shadow(0 0 20px var(--accent-glow));
+}
+
+/* Detalles de identidad */
+
+.splash-name {
+  letter-spacing: -1.8px;
+}
+
+.splash-tagline {
+  font-size: 13px;
+  letter-spacing: 0.8px;
+}
+
+.splash-progress {
+  width: 100px;
+  height: 3px;
+}
+
+.splash-progress-fill {
+  box-shadow: 0 0 12px var(--accent);
+}

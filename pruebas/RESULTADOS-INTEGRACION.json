@@ -1,0 +1,35 @@
+{
+  "passed": 7,
+  "total": 7,
+  "tests": [
+    {
+      "name": "Nota estructurada evita clasificador y LLM",
+      "pass": true
+    },
+    {
+      "name": "Renombre propio va al control sin pasar por conversación",
+      "pass": true
+    },
+    {
+      "name": "Guía local evita clasificador, control y LLM",
+      "pass": true
+    },
+    {
+      "name": "Edición compuesta toma la ruta de ID real",
+      "pass": true
+    },
+    {
+      "name": "Aclaración de voz impide preparar borrador",
+      "pass": true
+    },
+    {
+      "name": "Conversación libre mantiene generación",
+      "pass": true
+    },
+    {
+      "name": "Borrador pendiente no es reemplazado",
+      "pass": true
+    }
+  ],
+  "scope": "Función submitText real extraída del JSX; puente, estado y servicios simulados. No interfaz Android."
+}

@@ -1,0 +1,133 @@
+{
+  "manual": {
+    "passed": 31,
+    "total": 31,
+    "tests": [
+      {
+        "name": "Captura real: los campos no se duplican",
+        "pass": true
+      },
+      {
+        "name": "Lista de verificación en categoría Trabajo",
+        "pass": true
+      },
+      {
+        "name": "Orden distinto de los cuatro campos",
+        "pass": true
+      },
+      {
+        "name": "Lista de compras natural",
+        "pass": true
+      },
+      {
+        "name": "Valores entre comillas que contienen nombres de campos",
+        "pass": true
+      },
+      {
+        "name": "Datos incompletos no se guardan",
+        "pass": true
+      },
+      {
+        "name": "Categoría inventada no se cambia silenciosamente",
+        "pass": true
+      },
+      {
+        "name": "Tipo inventado no se cambia silenciosamente",
+        "pass": true
+      },
+      {
+        "name": "Dos títulos ambiguos",
+        "pass": true
+      },
+      {
+        "name": "No sustituir un borrador existente",
+        "pass": true
+      },
+      {
+        "name": "Edición por voz del contenido del borrador conserva título y categoría",
+        "pass": true
+      },
+      {
+        "name": "Edición independiente de categoría del borrador",
+        "pass": true
+      },
+      {
+        "name": "No confunde múltiples operaciones",
+        "pass": true
+      },
+      {
+        "name": "No crea una nota para una pregunta o negación",
+        "pass": true
+      },
+      {
+        "name": "Cambio nombre original",
+        "pass": true
+      },
+      {
+        "name": "Cambio nombre con acento y fórmula diferente",
+        "pass": true
+      },
+      {
+        "name": "Nota llamada JK no cambia nombre del asistente",
+        "pass": true
+      },
+      {
+        "name": "Guía dentro de The Time sin modelo",
+        "pass": true
+      },
+      {
+        "name": "Guía variante ASR Data Time",
+        "pass": true
+      },
+      {
+        "name": "Fecha, horas, título, categoría y descripción de evento",
+        "pass": true
+      },
+      {
+        "name": "Hora final inválida no da una tarjeta incompleta",
+        "pass": true
+      },
+      {
+        "name": "Conserva comandos de agenda sin campos delimitados para el parser instalado",
+        "pass": true
+      },
+      {
+        "name": "Variante real edición 1",
+        "pass": true
+      },
+      {
+        "name": "Variante real edición 2",
+        "pass": true
+      },
+      {
+        "name": "Variante real edición 3",
+        "pass": true
+      },
+      {
+        "name": "Variante real edición 4",
+        "pass": true
+      },
+      {
+        "name": "Variante real edición 5",
+        "pass": true
+      },
+      {
+        "name": "Nombre nuevo incompleto junto con una hora no permite cambio parcial",
+        "pass": true
+      },
+      {
+        "name": "Tarjeta compuesta y conflicto en el flujo de escritura simulado",
+        "pass": true
+      },
+      {
+        "name": "Conservar título y texto exactamente al validar datos",
+        "pass": true
+      },
+      {
+        "name": "No capta conversación general como nueva nota",
+        "pass": true
+      }
+    ]
+  },
+  "scope": "Pruebas JS con parser anterior real para fecha/hora y persistencia simulada. No Android."
+}

@@ -1,0 +1,139 @@
+{
+  "passed": 33,
+  "total": 33,
+  "tests": [
+    {
+      "name": "Saga Marvel y referencia a ellas, no franquicia ajena",
+      "ok": true
+    },
+    {
+      "name": "Franquicia explícita nueva reemplaza la anterior",
+      "ok": true
+    },
+    {
+      "name": "Continuidad temática más de un turno",
+      "ok": true
+    },
+    {
+      "name": "Harry Potter por orden",
+      "ok": true
+    },
+    {
+      "name": "Juego genérico da un título, no deporte",
+      "ok": true
+    },
+    {
+      "name": "Fútbol virtual con contexto de videojuego",
+      "ok": true
+    },
+    {
+      "name": "Fútbol virtual explícito sin historia previa",
+      "ok": true
+    },
+    {
+      "name": "Fútbol americano no se confunde con fútbol europeo",
+      "ok": true
+    },
+    {
+      "name": "Entrenamiento real no pasa como videojuego",
+      "ok": true
+    },
+    {
+      "name": "Cambio de tema a un deporte real",
+      "ok": true
+    },
+    {
+      "name": "Cambio de tema a fotografía",
+      "ok": true
+    },
+    {
+      "name": "Viaje nuevo a Cusco pasa al motor",
+      "ok": true
+    },
+    {
+      "name": "Libro recomendado según género",
+      "ok": true
+    },
+    {
+      "name": "Película de ciencia ficción no conserva saga anterior",
+      "ok": true
+    },
+    {
+      "name": "Otra película diferente conserva categoría y evita título anterior",
+      "ok": true
+    },
+    {
+      "name": "Pregunta factual no convertida a recomendación",
+      "ok": true
+    },
+    {
+      "name": "Solicitud de estrenos actuales no inventa actualidad",
+      "ok": true
+    },
+    {
+      "name": "Compatibilidad o precio no se inventa",
+      "ok": true
+    },
+    {
+      "name": "Género fuera de catálogo no elige por azar",
+      "ok": true
+    },
+    {
+      "name": "Franquicia desconocida permanece explícita",
+      "ok": true
+    },
+    {
+      "name": "Acción de The Time no recibe recomendación",
+      "ok": true
+    },
+    {
+      "name": "Historial marcado como acción no aporta contexto",
+      "ok": true
+    },
+    {
+      "name": "No reutilizar una saga al hacer una pregunta sin referencia",
+      "ok": true
+    },
+    {
+      "name": "No reutilizar el contexto de un tercero en una pregunta nueva",
+      "ok": true
+    },
+    {
+      "name": "Ruta Marvel integrada omite generación",
+      "ok": true
+    },
+    {
+      "name": "Ruta juego integrada omite generación",
+      "ok": true
+    },
+    {
+      "name": "Ruta libre conserva el modelo generativo",
+      "ok": true
+    },
+    {
+      "name": "Ruta desconocida conserva anclaje y no repite invención previa",
+      "ok": true
+    },
+    {
+      "name": "Recuerdo textual previo sigue funcionando",
+      "ok": true
+    },
+    {
+      "name": "Guardia de acciones no ejecuta LLM",
+      "ok": true
+    },
+    {
+      "name": "Pronóstico sigue siendo honesto sin internet",
+      "ok": true
+    },
+    {
+      "name": "Reloj local sigue sin generación",
+      "ok": true
+    },
+    {
+      "name": "Cancela generación y evita guardar salida",
+      "ok": true
+    }
+  ],
+  "scope": "Pruebas de lógica JS con parser previo y motor, persistencia y guardián simulados. No prueba física Android."
+}

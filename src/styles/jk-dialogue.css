@@ -1,0 +1,63 @@
+/* THE_TIME_DIALOGUE_V2 – conversation layout, local state animations */
+.jk-assistant { gap:12px; --jk-line:color-mix(in srgb,currentColor 12%,transparent); --jk-tint:color-mix(in srgb,var(--jk-accent) 11%,var(--surface,#242337)); }
+.jk-presence { border-radius:26px; }
+.jk-presence .jk-portrait { transition:height .32s cubic-bezier(.22,.8,.2,1); }
+.jk-presence[data-state="listening"] .jk-presence-meter { box-shadow:0 0 24px color-mix(in srgb,var(--jk-accent) 65%,transparent); }
+.jk-conversation { display:flex; flex-direction:column; gap:8px; border:1px solid var(--jk-line); border-radius:24px; background:var(--surface,transparent); padding:12px 10px 8px; min-width:0; }
+.jk-conversation-head { display:flex; align-items:center; gap:9px; padding:1px 5px 9px; border-bottom:1px solid var(--jk-line); }
+.jk-conversation-head svg { color:var(--jk-accent); flex-shrink:0; }
+.jk-conversation-head h3 {font-size:.9rem;font-weight:700; }
+.jk-conversation-head small {margin-left:auto; font-size:.68rem; opacity:.65;white-space:nowrap;}
+.jk-assistant .jk-chat { min-height:150px; max-height:48dvh; gap:13px; padding:10px 2px 8px; scrollbar-width:thin; }
+.jk-message-row { display:flex;align-items:flex-start;gap:7px;max-width:94%;align-self:flex-start;min-width:0;animation:jk-message-in .25s ease-out; }
+.jk-message-row.jk-mine { align-self:flex-end;justify-content:flex-end; }
+.jk-chat-avatar { width:31px;height:31px;border-radius:11px;border:1px solid color-mix(in srgb,var(--jk-accent) 36%,transparent); object-fit:cover;object-position:center 22%;flex:none; }
+.jk-assistant .jk-message-row .jk-message { max-width:100%;min-width:0;display:block;padding:11px 12px; }
+.jk-assistant .jk-reply {background:var(--jk-tint); border-color:color-mix(in srgb,var(--jk-accent) 17%,transparent); border-radius:4px 17px 17px 17px;}
+.jk-assistant .jk-user { background:linear-gradient(135deg,color-mix(in srgb,var(--jk-accent) 69%,#302448),color-mix(in srgb,var(--jk-accent) 42%,#302448));color:#fff;border-radius:17px 4px 17px 17px; }
+.jk-message-meta { display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:5px; }
+.jk-message-meta strong {margin:0;font-size:.72rem;letter-spacing:.01em;}
+.jk-message-meta time {font-size:.62rem;opacity:.7;white-space:nowrap;}
+.jk-assistant .jk-message p {line-height:1.57;font-size:.89rem;}
+.jk-assistant .jk-reply .jk-message-meta strong {color:color-mix(in srgb,var(--jk-accent) 75%,currentColor);}
+.jk-empty.jk-welcome {opacity:1;display:grid;justify-items:center;gap:8px;padding:13px 8px;}
+.jk-welcome img {width:52px;height:52px;object-fit:cover;object-position:center 18%;border-radius:18px;border:2px solid color-mix(in srgb,var(--jk-accent) 40%,transparent);}
+.jk-welcome strong {font-size:1rem;font-weight:700;}
+.jk-welcome p {font-size:.82rem;opacity:.73;line-height:1.5;max-width:230px;}
+.jk-assistant .jk-thinking {display:flex;align-items:center;gap:8px;padding:10px 9px;border-radius:12px;background:var(--jk-tint);width:fit-content;}
+.jk-typing-dots {display:flex;gap:3px;align-items:center;}
+.jk-typing-dots i {width:5px;height:5px;border-radius:50%;background:var(--jk-accent);animation:jk-dot-wave 1s ease-in-out infinite;animation-delay:calc(var(--i)*120ms);}
+.jk-dictation {border:1px solid color-mix(in srgb,var(--jk-accent) 45%,transparent);padding:10px;border-radius:15px;background:var(--jk-tint);line-height:1.5;font-size:.81rem;}
+.jk-dictation strong {display:block;margin-bottom:4px;color:color-mix(in srgb,var(--jk-accent) 80%,currentColor);}
+.jk-composer {border:1px solid var(--jk-line);border-radius:23px;background:var(--surface,transparent);padding:10px;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 24px #10082012;min-width:0;}
+.jk-composer[data-mode="listening"],.jk-composer[data-mode="speaking"] {border-color:color-mix(in srgb,var(--jk-accent) 55%,transparent);}
+.jk-voice-dock {display:flex;align-items:center;gap:10px;min-height:55px;}
+.jk-mic-wrap {position:relative;flex:none;}
+.jk-assistant .jk-mic-main {position:relative;z-index:1;display:grid;place-items:center;border:0;border-radius:19px;width:52px;height:52px;padding:0;background:linear-gradient(145deg,color-mix(in srgb,var(--jk-accent) 85%,white),color-mix(in srgb,var(--jk-accent) 73%,#171327));color:#151020;box-shadow:0 4px 13px color-mix(in srgb,var(--jk-accent) 35%,transparent);cursor:pointer;}
+.jk-composer[data-mode="listening"] .jk-mic-main {background:#bb454f;color:white;}
+.jk-mic-glow {display:none;position:absolute;inset:0;border-radius:19px;border:2px solid var(--jk-accent);animation:jk-mic-pulse 1.65s ease-out infinite;}
+.jk-composer[data-mode="listening"] .jk-mic-glow {display:block;}
+.jk-voice-copy {flex:1;min-width:0;}
+.jk-voice-copy strong {display:block;font-size:.83rem;line-height:1.2;}
+.jk-voice-copy p {font-size:.71rem!important;opacity:.72;line-height:1.4;margin-top:4px!important;overflow-wrap:anywhere;}
+.jk-volume-bars {display:flex;align-items:center;gap:3px;height:22px;margin-top:3px;}
+.jk-volume-bars i {width:3px;border-radius:4px;background:var(--jk-accent);height:var(--lvl);transition:height .09s linear;}
+.jk-composer[data-mode="speaking"] .jk-volume-bars i,.jk-composer[data-mode="thinking"] .jk-volume-bars i {animation:jk-vocal-state 850ms ease-in-out infinite alternate;animation-delay:calc(var(--i)*-100ms);}
+.jk-assistant .jk-dock-action {border:1px solid var(--jk-line);background:color-mix(in srgb,currentColor 4%,transparent);color:inherit;font:inherit;font-size:.69rem;font-weight:650;border-radius:13px;min-width:48px;max-width:76px;min-height:48px;padding:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;flex:none;text-align:center;}
+.jk-assistant .jk-dock-action svg {color:var(--jk-accent);}
+.jk-assistant .jk-dock-action.jk-stop-action svg {color:#d65b68;}
+.jk-assistant .jk-send.jk-editor {display:flex;align-items:flex-end;gap:7px;border:1px solid var(--jk-line);background:color-mix(in srgb,currentColor 3%,transparent);border-radius:17px;padding:5px;flex-wrap:nowrap;}
+.jk-assistant .jk-send.jk-editor:focus-within {border-color:var(--jk-accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--jk-accent) 12%,transparent);}
+.jk-assistant .jk-editor textarea {font:inherit;font-size:14px;line-height:1.45;color:inherit;flex:1;min-width:0;width:100%;resize:none;min-height:42px;max-height:110px;overflow:auto;background:transparent;border:0;outline:0;padding:10px 7px;box-sizing:border-box;}
+.jk-assistant .jk-editor textarea::placeholder {color:inherit;opacity:.56;}
+.jk-assistant .jk-send.jk-editor .jk-button {min-width:43px;width:43px;height:43px;padding:0;flex:none;border-radius:13px;display:grid;place-items:center;background:var(--jk-accent);color:#151020;}
+.jk-assistant .jk-send.jk-editor .jk-button:disabled {opacity:.35;}
+.jk-composer-note {display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:.66rem;opacity:.65;}
+.jk-composer-note span {min-width:0;}
+.jk-conversation-head,.jk-voice-dock,.jk-editor {min-width:0;}
+@keyframes jk-message-in {from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes jk-dot-wave {0%,70%,100%{opacity:.4;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
+@keyframes jk-mic-pulse {from{opacity:.65;transform:scale(1)}to{opacity:0;transform:scale(1.23)}}
+@keyframes jk-vocal-state {from{transform:scaleY(.55)}to{transform:scaleY(1.4)}}
+@media(max-width:360px){.jk-assistant .jk-dock-action{max-width:56px;font-size:.63rem;padding:5px;}.jk-voice-dock{gap:7px}.jk-mic-main{max-width:48px}.jk-conversation{padding:9px 7px}.jk-message-row{max-width:98%}.jk-chat-avatar{width:26px;height:26px}}
+@media(prefers-reduced-motion:reduce){.jk-assistant *{animation:none!important;transition:none!important;}}

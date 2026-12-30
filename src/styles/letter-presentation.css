@@ -1,0 +1,197 @@
+.tt-envelope {
+    position: relative;
+    width: 100px;
+    height: 108px;
+    flex-shrink: 0;
+    isolation: isolate;
+}
+
+.tt-envelope-shell {
+    position: absolute;
+    inset: auto 0 6px;
+    height: 64px;
+    perspective: 650px;
+    border-radius: 6px;
+    box-shadow: 0 6px 15px #00000020;
+}
+
+.tt-envelope-back {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: color-mix(in srgb, var(--envelope) 86%, black);
+}
+
+.tt-envelope-sheet {
+    position: absolute;
+    z-index: 2;
+    top: 5%;
+    left: 9%;
+    width: 82%;
+    height: 87%;
+    box-sizing: border-box;
+    border-radius: 4px;
+    border: 1px solid #00000012;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 9px 5px;
+    background: var(--paper);
+    color: var(--accent);
+}
+
+.tt-envelope-sheet span {
+    width: 62%;
+    height: 1px;
+    flex-shrink: 0;
+    background: var(--ink);
+    opacity: 0.25;
+}
+
+.tt-envelope-left,
+.tt-envelope-right,
+.tt-envelope-bottom {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.tt-envelope-left {
+    background: color-mix(in srgb, var(--envelope) 92%, white);
+
+    clip-path: polygon(0 0, 62% 64%, 0 100%);
+}
+
+.tt-envelope-right {
+    background: color-mix(in srgb, var(--envelope) 94%, black);
+
+    clip-path: polygon(100% 0, 38% 64%, 100% 100%);
+}
+
+.tt-envelope-bottom {
+    background: linear-gradient(165deg,
+            color-mix(in srgb, var(--envelope) 87%, white),
+            var(--envelope));
+
+    clip-path: polygon(0 100%, 50% 37%, 100% 100%);
+}
+
+.tt-envelope-flap {
+    position: absolute;
+    z-index: 4;
+    inset: 0 0 auto;
+    height: 57%;
+    transform-origin: top center;
+
+    background: linear-gradient(155deg,
+            color-mix(in srgb, var(--envelope) 83%, white),
+            var(--envelope));
+
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.tt-envelope.is-open .tt-envelope-flap {
+    z-index: 1;
+    background: color-mix(in srgb, var(--envelope) 85%, black);
+}
+
+.tt-envelope-seal {
+    position: absolute;
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    top: 45%;
+    left: calc(50% - 11px);
+    width: 22px;
+    height: 22px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    color: var(--ink);
+    background: var(--accent);
+    background: radial-gradient(circle at 35% 30%,
+            color-mix(in srgb, var(--accent) 70%, white),
+            var(--accent));
+    box-shadow: 0 2px 5px #00000035;
+    border: 1px solid #ffffff25;
+}
+
+.tt-envelope.is-large {
+    width: min(238px, 68vw);
+    height: 245px;
+}
+
+.tt-envelope.is-large .tt-envelope-shell {
+    height: 145px;
+    border-radius: 9px;
+}
+
+.tt-envelope.is-large .tt-envelope-sheet {
+    gap: 9px;
+    padding: 18px 10px;
+}
+
+.tt-envelope.is-large .tt-envelope-seal {
+    width: 38px;
+    height: 38px;
+    left: calc(50% - 19px);
+}
+
+.tt-letter-reader {
+    padding-top: max(80px,
+            calc(env(safe-area-inset-top) + 60px));
+
+    padding-bottom: max(35px,
+            env(safe-area-inset-bottom));
+}
+
+.tt-opening-stage {
+    flex: 1;
+    min-height: calc(100dvh - 130px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 20px;
+    color: var(--letter-color);
+}
+
+.tt-opening-stage p {
+    font-size: 14px;
+    color: #d7cedd;
+}
+
+.tt-reading-paper {
+    position: relative;
+    border-radius: 12px;
+    gap: 20px;
+    padding: 32px 25px;
+    background:
+        radial-gradient(ellipse at top left,
+            color-mix(in srgb,
+                var(--paper-accent) 8%,
+                transparent),
+            transparent 55%),
+        var(--paper);
+
+    box-shadow:
+        0 18px 55px #00000045,
+        inset 0 0 25px #00000006;
+}
+
+.tt-reading-paper .sl-reading-content {
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+@media (max-width: 360px) {
+    .tt-envelope {
+        width: 90px;
+    }
+
+    .tt-reading-paper {
+        padding: 26px 19px;
+    }
+}

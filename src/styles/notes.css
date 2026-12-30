@@ -1,0 +1,1095 @@
+.note-form {
+  --note-color: var(--accent);
+  --note-soft: color-mix(
+    in srgb, var(--note-color) 12%, transparent
+  );
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  color: var(--text);
+}
+
+.nf-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.nf-heading-icon,
+.nf-dialog-icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 17px;
+  background: var(--note-soft);
+  color: var(--note-color);
+  flex-shrink: 0;
+}
+
+.nf-heading h2 {
+  font-size: 23px;
+  margin: 0 0 4px;
+}
+
+.nf-heading p {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.nf-close {
+  margin-left: auto;
+  background: var(--surface);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 9px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.note-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nf-label {
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 9px;
+}
+
+.note-form input:not([type="checkbox"]),
+.note-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 15px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 13px;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.note-form input:focus,
+.note-form textarea:focus {
+  border-color: var(--note-color);
+}
+
+.note-form textarea {
+  resize: vertical;
+  min-height: 180px;
+  line-height: 1.7;
+}
+
+.nf-types {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.nf-types button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 18px 8px;
+  border-radius: 15px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.nf-types button.active,
+.nf-categories button.active {
+  color: var(--note-color);
+  background: var(--note-soft);
+  border-color: var(--note-color);
+}
+
+.nf-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nf-categories button {
+  padding: 9px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.nf-colors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 6px 3px;
+}
+
+.nf-colors button {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.nf-colors button.selected {
+  outline: 2px solid var(--note-color);
+  outline-offset: 4px;
+  transform: scale(1.05);
+}
+
+.nf-counter {
+  text-align: right;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.nf-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nf-task {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.nf-task input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--note-color);
+  flex-shrink: 0;
+}
+
+.nf-task span {
+  flex: 1;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.nf-task.done span {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.nf-task button {
+  background: transparent;
+  border: none;
+  color: var(--danger);
+  cursor: pointer;
+}
+
+.nf-add-task {
+  display: flex;
+  gap: 8px;
+}
+
+.nf-add-task input {
+  flex: 1;
+  min-width: 0;
+}
+
+.nf-add-task button {
+  background: var(--note-soft);
+  color: var(--note-color);
+  border: 1px solid var(--note-color);
+  border-radius: 12px;
+  width: 48px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.nf-save {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px;
+  margin-top: 14px;
+  border: none;
+  border-radius: 14px;
+  background: var(--note-color);
+  color: #10131c;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.nf-error {
+  color: var(--danger);
+  font-size: 13px;
+  margin: 0;
+}
+
+.nf-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.nf-dialog {
+  width: 100%;
+  max-width: 360px;
+  padding: 26px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--surface);
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.nf-dialog-icon {
+  margin: 0 auto 18px;
+}
+
+.nf-dialog h3 {
+  font-size: 20px;
+  margin: 0 0 10px;
+}
+
+.nf-dialog p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.nf-dialog-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.nf-dialog-actions button {
+  padding: 12px 8px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nf-dialog-actions button:last-child {
+  background: var(--note-color);
+  color: #10131c;
+  border-color: transparent;
+}
+
+.nf-dialog-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ========================================
+   PANTALLA PRINCIPAL DE MIS NOTAS
+======================================== */
+
+.notes-page {
+  --note-color: var(--accent);
+  --note-soft: color-mix(
+    in srgb, var(--note-color) 12%, transparent
+  );
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.notes-banner {
+  position: relative;
+  overflow: hidden;
+  padding: 25px;
+  border-radius: 24px;
+  border: 1px solid color-mix(
+    in srgb, var(--accent) 25%, var(--border)
+  );
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent) 18%, var(--surface)),
+    var(--surface)
+  );
+}
+
+.notes-banner-decoration {
+  position: absolute;
+  right: -20px;
+  top: 5px;
+  transform: rotate(15deg);
+  color: var(--accent);
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.notes-banner-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+}
+
+.notes-banner h2 {
+  position: relative;
+  max-width: 380px;
+  font-size: 26px;
+  line-height: 1.25;
+  margin: 15px 0 9px;
+}
+
+.notes-banner p {
+  position: relative;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-muted);
+  max-width: 360px;
+}
+
+.notes-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.notes-stats > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 13px 6px;
+  border-radius: 14px;
+  background: color-mix(
+    in srgb, var(--surface) 65%, transparent
+  );
+  border: 1px solid var(--border);
+}
+
+.notes-stats strong {
+  font-size: 24px;
+  color: var(--primary);
+}
+
+.notes-stats span {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.notes-create {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px;
+  border: none;
+  border-radius: 14px;
+  background: var(--accent);
+  color: #10131c;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.notes-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 15px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  color: var(--text-muted);
+}
+
+.notes-search:focus-within {
+  border-color: var(--accent);
+}
+
+.notes-search input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+}
+
+.notes-search button {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.notes-filters {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.notes-filters button {
+  flex-shrink: 0;
+  padding: 9px 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  border-radius: 20px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.notes-filters button.active {
+  background: var(--note-soft);
+  color: var(--primary);
+  border-color: var(--accent);
+}
+
+.notes-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.notes-options select {
+  max-width: 100%;
+  min-width: 0;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 11px;
+  outline: none;
+}
+
+.notes-sort {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-muted);
+}
+
+.notes-results {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit, minmax(min(100%, 280px), 1fr)
+  );
+  gap: 14px;
+}
+
+.note-card {
+  position: relative;
+  overflow: hidden;
+  padding: 17px;
+  border-radius: 18px;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--card-color) 8%, var(--surface)),
+    var(--surface)
+  );
+  border: 1px solid color-mix(
+    in srgb, var(--card-color) 24%, var(--border)
+  );
+  border-left: 4px solid var(--card-color);
+}
+
+.note-card-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.note-card-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: color-mix(
+    in srgb, var(--card-color) 15%, transparent
+  );
+  color: var(--card-color);
+}
+
+.note-card-category {
+  flex: 1;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.note-pin {
+  color: var(--card-color);
+}
+
+.note-star {
+  color: #fbbf24;
+  fill: #fbbf24;
+}
+
+.note-card-content {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  padding: 0;
+  cursor: pointer;
+}
+
+.note-card-content h3 {
+  font-size: 17px;
+  margin: 15px 0 9px;
+  overflow-wrap: anywhere;
+}
+
+.note-card-content p {
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 0;
+}
+
+.note-card-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.note-card-tasks > div:not(.note-progress) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+
+.note-card-tasks .done {
+  text-decoration: line-through;
+  opacity: 0.65;
+}
+
+.note-card-tasks small {
+  margin-top: 5px;
+  font-size: 11px;
+}
+
+.note-progress {
+  height: 5px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--border);
+}
+
+.note-progress > div {
+  height: 100%;
+  background: var(--card-color);
+  border-radius: 10px;
+  transition: width 0.3s;
+}
+
+.note-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 17px;
+  padding-top: 13px;
+  border-top: 1px solid var(--border);
+}
+
+.note-card-footer small {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.note-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.note-card-actions button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.note-card-actions button:hover {
+  background: var(--surface-hover);
+}
+
+.note-card-actions button.selected {
+  color: var(--card-color);
+}
+
+.note-card-actions button.delete {
+  color: var(--danger);
+}
+
+.notes-empty {
+  text-align: center;
+  padding: 38px 18px;
+  border: 1px dashed var(--border);
+  border-radius: 20px;
+}
+
+.notes-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 74px;
+  height: 74px;
+  margin: 0 auto 20px;
+  border-radius: 23px;
+  background: var(--note-soft);
+  color: var(--primary);
+}
+
+.notes-empty h3 {
+  font-size: 18px;
+  margin: 0 0 10px;
+}
+
+.notes-empty p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.notes-empty button {
+  margin-top: 12px;
+  padding: 11px 18px;
+  border-radius: 12px;
+  background: var(--note-soft);
+  color: var(--primary);
+  border: 1px solid var(--accent);
+  cursor: pointer;
+}
+
+.note-reader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 19000;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(7px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.note-reader {
+  width: 100%;
+  max-width: 620px;
+  max-height: 85dvh;
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 25px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 5px solid var(--card-color);
+  border-radius: 24px;
+  color: var(--text);
+}
+
+.note-reader-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.note-reader-top span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--card-color);
+}
+
+.note-reader-top button {
+  display: grid;
+  place-items: center;
+  border: none;
+  background: var(--surface-hover);
+  color: var(--text-muted);
+  padding: 8px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.note-reader h2 {
+  margin: 20px 0 8px;
+  font-size: 25px;
+  overflow-wrap: anywhere;
+}
+
+.note-reader > small {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.note-reader-text {
+  margin: 25px 0;
+  font-size: 15px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.note-reader-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 25px 0;
+}
+
+.note-reader-tasks label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--background);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.note-reader-tasks input {
+  width: 19px;
+  height: 19px;
+  accent-color: var(--card-color);
+  flex-shrink: 0;
+}
+
+.note-reader-tasks span {
+  overflow-wrap: anywhere;
+}
+
+.note-reader-tasks .done span {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.note-reader-edit {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px;
+  border-radius: 12px;
+  border: none;
+  background: var(--card-color);
+  color: #10131c;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.notes-confirmation {
+  z-index: 21000;
+}
+
+.notes-toast {
+  z-index: 22000;
+}
+
+@media (max-width: 380px) {
+  .notes-banner {
+    padding: 20px;
+  }
+
+  .notes-banner h2 {
+    font-size: 23px;
+  }
+
+  .notes-options {
+    flex-wrap: wrap;
+  }
+
+  .notes-filters button {
+    padding: 8px 12px;
+  }
+
+  .note-reader {
+    padding: 20px;
+  }
+}
+
+/* ========================================
+   RECORDATORIOS DE NOTAS
+======================================== */
+
+.nf-reminder {
+  margin-top: 15px;
+  padding: 17px;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  background: var(--surface);
+}
+
+.nf-reminder-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nf-reminder-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: var(--note-soft);
+  color: var(--note-color);
+  flex-shrink: 0;
+}
+
+.nf-reminder-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.nf-reminder-info h3 {
+  font-size: 14px;
+  margin: 0 0 5px;
+}
+
+.nf-reminder-info p {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.nf-switch {
+  position: relative;
+  width: 46px;
+  height: 26px;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  background: var(--surface-hover);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.25s;
+}
+
+.nf-switch span {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  top: 3px;
+  left: 3px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  transition: transform 0.25s;
+}
+
+.nf-switch.active {
+  background: var(--note-color);
+  border-color: var(--note-color);
+}
+
+.nf-switch.active span {
+  background: #fff;
+  transform: translateX(20px);
+}
+
+.nf-reminder-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.nf-reminder-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.nf-reminder-field label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.nf-reminder-field label svg {
+  color: var(--note-color);
+}
+
+.nf-reminder-field input {
+  color-scheme: dark;
+  min-width: 0;
+}
+
+[data-theme="light"] .nf-reminder-field input {
+  color-scheme: light;
+}
+
+.nf-reminder-message {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--note-soft);
+  color: var(--note-color);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.nf-reminder-message svg {
+  flex-shrink: 0;
+}
+
+@media (max-width: 380px) {
+  .nf-reminder-fields {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ========================================
+   INDICADORES DE RECORDATORIOS
+======================================== */
+
+.note-reminder-badge {
+  --reminder-color: #60a5fa;
+
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 11px 12px;
+  margin: 10px 0;
+  border-radius: 11px;
+
+  background: color-mix(
+    in srgb,
+    var(--reminder-color) 9%,
+    transparent
+  );
+
+  border: 1px solid color-mix(
+    in srgb,
+    var(--reminder-color) 22%,
+    transparent
+  );
+
+  color: var(--reminder-color);
+}
+
+.note-reminder-badge > svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.note-reminder-badge > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.note-reminder-badge strong {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.note-reminder-badge small {
+  font-size: 10px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.note-reminder-badge.scheduled {
+  --reminder-color: #34d399;
+}
+
+.note-reminder-badge.configured {
+  --reminder-color: #60a5fa;
+}
+
+.note-reminder-badge.expired {
+  --reminder-color: #fbbf24;
+}
+
+.note-reminder-badge.error {
+  --reminder-color: #f87171;
+}
+
+.note-reader .note-reminder-badge {
+  margin: 18px 0;
+  padding: 14px;
+}
+
+.note-reader .note-reminder-badge strong {
+  font-size: 13px;
+}
+
+.note-reader .note-reminder-badge small {
+  font-size: 12px;
+}

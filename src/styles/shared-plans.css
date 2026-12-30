@@ -1,0 +1,328 @@
+.shared-plans {
+    --special-accent: var(--plan-color);
+}
+
+.shared-plans .shared-moments-icon {
+    color: var(--plan-color);
+    background: color-mix(in srgb, var(--plan-color) 12%, transparent);
+}
+
+.shared-plans .shared-moment-new {
+    color: var(--plan-color);
+    border-color: color-mix(in srgb, var(--plan-color) 40%, transparent);
+    background: color-mix(in srgb, var(--plan-color) 8%, transparent);
+}
+
+.shared-plan-progress {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 14px;
+    padding: 18px;
+    margin: 14px 0;
+    border-radius: 17px;
+
+    background: linear-gradient(145deg,
+            color-mix(in srgb, var(--plan-color) 11%, var(--surface)),
+            var(--surface));
+
+    border: 1px solid color-mix(in srgb, var(--plan-color) 22%, transparent);
+}
+
+.shared-plan-progress strong {
+    color: var(--plan-color);
+    font-size: 21px;
+}
+
+.shared-plan-progress span {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.shared-plan-progress-track {
+    grid-column: 1 / -1;
+    height: 7px;
+    background: color-mix(in srgb, var(--plan-color) 15%, transparent);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.shared-plan-progress-track>div {
+    height: 100%;
+    background: var(--plan-color);
+    border-radius: inherit;
+}
+
+.shared-plan-card {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    padding: 16px;
+    min-width: 0;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.shared-plan-card.is-editing {
+    border-color: var(--plan-color);
+}
+
+.shared-plan-card.is-completed {
+    background: linear-gradient(135deg,
+            rgba(52, 211, 153, 0.07),
+            var(--surface) 65%);
+    border-color: rgba(52, 211, 153, 0.25);
+}
+
+.shared-plan-card-top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.shared-plan-category-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 15px;
+    color: var(--plan-color);
+    background: color-mix(in srgb, var(--plan-color) 13%, transparent);
+}
+
+.shared-plan-card-heading {
+    min-width: 0;
+    flex: 1;
+}
+
+.shared-plan-card-heading small {
+    font-size: 11px;
+    color: var(--plan-color);
+}
+
+.shared-plan-card-heading h4 {
+    margin: 4px 0 0;
+    color: var(--text);
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+.shared-plan-badge {
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--plan-color);
+
+    background: color-mix(in srgb, var(--plan-color) 11%, transparent);
+}
+
+.shared-plan-badge.completed {
+    color: #34d399;
+    background: rgba(52, 211, 153, 0.12);
+}
+
+.shared-plan-description {
+    margin: 0;
+    line-height: 1.6;
+    font-size: 13px;
+    color: var(--text-muted);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.shared-plan-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.shared-plan-details span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 9px;
+    border-radius: 9px;
+    font-size: 11px;
+    background: color-mix(in srgb, var(--plan-color) 6%, transparent);
+    color: var(--text-muted);
+}
+
+.shared-plan-details svg {
+    color: var(--plan-color);
+    flex-shrink: 0;
+}
+
+.shared-plan-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.shared-plan-actions button {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 12px;
+    min-height: 38px;
+    font: inherit;
+    font-size: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.shared-plan-actions button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.shared-plan-actions .plan-primary-action {
+    flex: 1;
+    color: var(--plan-color);
+    border-color: color-mix(in srgb, var(--plan-color) 30%, transparent);
+    background: color-mix(in srgb, var(--plan-color) 10%, transparent);
+}
+
+.shared-plan-actions .plan-delete {
+    color: #ef7985;
+}
+
+.shared-plan-form {
+    margin-top: 9px;
+    padding: 16px;
+    min-width: 0;
+    border-radius: 16px;
+    border: 1px solid color-mix(in srgb, var(--plan-color) 28%, transparent);
+    background: var(--surface);
+}
+
+.shared-plan-form .wish-form,
+.shared-plan-form .special-date-form {
+    gap: 16px;
+}
+
+.shared-plan-notice {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px;
+    border-radius: 12px;
+    background: rgba(251, 191, 36, 0.07);
+    color: #fbbf24;
+    font-size: 12px;
+}
+
+.shared-plan-celebration-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: rgba(7, 7, 13, 0.82);
+    backdrop-filter: blur(6px);
+}
+
+.shared-plan-celebration {
+    position: relative;
+    width: 100%;
+    max-width: 340px;
+    box-sizing: border-box;
+    text-align: center;
+    padding: 36px 22px;
+    border-radius: 28px;
+    border: 1px solid rgba(167, 139, 250, 0.3);
+
+    background: radial-gradient(ellipse at top,
+            rgba(167, 139, 250, 0.2),
+            transparent 70%), var(--surface, #161a24);
+
+    color: var(--text, #fff);
+    box-shadow: 0 0 60px rgba(167, 139, 250, 0.16);
+}
+
+.shared-plan-celebration>button {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: grid;
+    place-items: center;
+    padding: 8px;
+    color: var(--text-muted, #aaa);
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+}
+
+.shared-plan-celebration-heart {
+    margin: 10px auto 25px;
+    color: #a78bfa;
+    filter: drop-shadow(0 0 24px rgba(167, 139, 250, 0.55));
+}
+
+.shared-plan-celebration h2 {
+    margin-bottom: 12px;
+}
+
+.shared-plan-celebration p {
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+.shared-plan-celebration small {
+    color: var(--text-muted, #aaa);
+}
+
+@media (max-width: 380px) {
+    .shared-plan-card {
+        padding: 12px;
+    }
+
+    .shared-plan-actions button {
+        padding: 8px;
+        font-size: 11px;
+    }
+
+    .shared-plan-badge {
+        font-size: 9px;
+    }
+}
+
+.shared-plans .shared-moments-refresh {
+    color: var(--plan-color);
+    border-color: color-mix(in srgb, var(--plan-color) 25%, transparent);
+    background: color-mix(in srgb, var(--plan-color) 8%, transparent);
+}
+
+.shared-plans .shared-moments-empty>svg {
+    color: var(--plan-color);
+}
+
+.shared-plan-sync-badge {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-size: 11px;
+    color: #fbbf24;
+    background: rgba(251, 191, 36, 0.09);
+    border: 1px solid rgba(251, 191, 36, 0.15);
+}
+
+.shared-plan-actions .plan-undo {
+    color: #fbbf24;
+    background: rgba(251, 191, 36, 0.07);
+    border-color: rgba(251, 191, 36, 0.2);
+}

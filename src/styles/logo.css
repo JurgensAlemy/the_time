@@ -1,0 +1,47 @@
+.thetime-logo {
+  display: block;
+  flex-shrink: 0;
+  overflow: visible;
+
+  --logo-color: var(--accent, #60a5fa);
+
+  --logo-light: color-mix(
+    in srgb, var(--logo-color) 85%, white
+  );
+
+  --logo-dark: color-mix(
+    in srgb, var(--logo-color) 45%, #080e25
+  );
+
+  --logo-main: color-mix(
+    in srgb, var(--logo-color) 90%, black
+  );
+
+  --logo-glow: color-mix(
+    in srgb, var(--logo-color) 25%, transparent
+  );
+
+  filter: drop-shadow(0 4px 12px var(--logo-glow));
+  transition: filter 0.3s ease;
+}
+
+.logo-gradient-light {
+  stop-color: var(--logo-light);
+}
+
+.logo-gradient-dark {
+  stop-color: var(--logo-dark);
+}
+
+.logo-gradient-main {
+  stop-color: var(--logo-main);
+}
+
+.logo-clock-arc {
+  stroke: var(--logo-light);
+}
+
+.thetime-logo path,
+.thetime-logo stop {
+  transition: stroke 0.3s ease, stop-color 0.3s ease;
+}

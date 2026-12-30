@@ -1,0 +1,989 @@
+/* ========================================
+   FORMULARIOS UNIVERSITARIOS
+======================================== */
+
+.university-form {
+    --uni-color: var(--accent);
+    --uni-soft: color-mix(in srgb, var(--uni-color) 12%, transparent);
+
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    color: var(--text);
+}
+
+.uf-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 28px;
+}
+
+.uf-heading-icon,
+.uf-dialog-icon {
+    display: grid;
+    place-items: center;
+    width: 55px;
+    height: 55px;
+    border-radius: 17px;
+    background: var(--uni-soft);
+    color: var(--uni-color);
+    flex-shrink: 0;
+}
+
+.uf-heading h2 {
+    font-size: 23px;
+    margin: 0 0 5px;
+}
+
+.uf-heading p {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+.uf-close {
+    display: grid;
+    place-items: center;
+    margin-left: auto;
+    padding: 9px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.university-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.uf-label {
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+.university-form input,
+.university-form textarea,
+.university-form select {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.university-form input:focus,
+.university-form textarea:focus,
+.university-form select:focus {
+    border-color: var(--uni-color);
+}
+
+.university-form textarea {
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.uf-date-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.uf-field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.uf-field label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.uf-field label svg {
+    color: var(--uni-color);
+    flex-shrink: 0;
+}
+
+.uf-field input[type="date"],
+.uf-field input[type="time"] {
+    color-scheme: dark;
+}
+
+[data-theme="light"] .uf-field input {
+    color-scheme: light;
+}
+
+.uf-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 17px;
+    margin-top: 10px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+}
+
+.uf-option-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--uni-soft);
+    color: var(--uni-color);
+    flex-shrink: 0;
+}
+
+.uf-option-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.uf-option-info h3 {
+    font-size: 13px;
+    margin: 0 0 6px;
+}
+
+.uf-option-info p {
+    font-size: 11px;
+    line-height: 1.6;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+.uf-switch {
+    position: relative;
+    width: 46px;
+    height: 26px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    background: var(--surface-hover);
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: background 0.25s;
+}
+
+.uf-switch span {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    transition: transform 0.25s;
+}
+
+.uf-switch.active {
+    background: var(--uni-color);
+    border-color: var(--uni-color);
+}
+
+.uf-switch.active span {
+    transform: translateX(20px);
+    background: #fff;
+}
+
+.uf-information {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px;
+    border-radius: 12px;
+    background: var(--uni-soft);
+    color: var(--primary);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.uf-information svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.uf-save {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 12px;
+    padding: 15px;
+    border: none;
+    border-radius: 14px;
+    background: var(--uni-color);
+    color: #10131c;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.uf-error {
+    color: var(--danger);
+    font-size: 13px;
+    margin: 0;
+}
+
+.uf-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 20000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(6px);
+}
+
+.uf-dialog {
+    width: 100%;
+    max-width: 360px;
+    box-sizing: border-box;
+    padding: 26px;
+    border-radius: 24px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    text-align: center;
+}
+
+.uf-dialog-icon {
+    margin: 0 auto 18px;
+}
+
+.uf-dialog h3 {
+    font-size: 20px;
+    margin: 0 0 12px;
+}
+
+.uf-dialog p {
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.uf-dialog-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.uf-dialog-actions button {
+    padding: 13px 8px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--background);
+    color: var(--text);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.uf-dialog-actions button:last-child {
+    background: var(--uni-color);
+    color: #10131c;
+    border-color: transparent;
+}
+
+.uf-dialog-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 380px) {
+    .uf-date-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ========================================
+   FORMULARIO DE CURSOS
+======================================== */
+
+.uf-cycle-reference {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 16px;
+    margin-bottom: 22px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: var(--surface);
+    color: var(--uni-color);
+}
+
+.uf-cycle-reference>div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.uf-cycle-reference small {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+}
+
+.uf-cycle-reference strong {
+    font-size: 16px;
+    color: var(--text);
+}
+
+.uf-icon-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.uf-icon-label svg {
+    color: var(--uni-color);
+}
+
+.uf-course-colors {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+    padding: 8px 4px;
+}
+
+.uf-course-colors button {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.uf-course-colors button.selected {
+    outline: 2px solid var(--uni-color);
+    outline-offset: 4px;
+    transform: scale(1.08);
+}
+
+.uf-course-preview {
+    padding: 18px;
+    margin-top: 12px;
+    border: 1px solid var(--uni-color);
+    border-radius: 18px;
+
+    background: linear-gradient(135deg,
+            color-mix(in srgb, var(--uni-color) 12%, var(--surface)),
+            var(--surface));
+}
+
+.uf-course-preview>small {
+    color: var(--text-muted);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.6px;
+}
+
+.uf-course-preview-content {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 16px;
+}
+
+.uf-course-preview-content>div:last-child {
+    flex: 1;
+    min-width: 0;
+}
+
+.uf-course-preview-icon {
+    display: grid;
+    place-items: center;
+    width: 53px;
+    height: 53px;
+    border-radius: 15px;
+    background: var(--uni-soft);
+    color: var(--uni-color);
+    flex-shrink: 0;
+}
+
+.uf-course-preview h3 {
+    font-size: 17px;
+    margin: 0 0 6px;
+    overflow-wrap: anywhere;
+}
+
+.uf-course-preview p {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.uf-course-preview span {
+    display: inline-block;
+    margin-top: 9px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: var(--uni-soft);
+    color: var(--uni-color);
+    font-size: 11px;
+}
+
+/* ========================================
+   PANEL PRINCIPAL DE UNIVERSIDAD
+======================================== */
+
+.university-page {
+    --uni-color: var(--accent);
+    --uni-soft: color-mix(in srgb, var(--uni-color) 12%, transparent);
+
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    color: var(--text);
+}
+
+.uni-dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* PRESENTACIÓN */
+
+.uni-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 27px 23px;
+    border-radius: 24px;
+    border: 1px solid color-mix(in srgb, var(--uni-color) 35%, transparent);
+
+    background: linear-gradient(135deg,
+            color-mix(in srgb, var(--uni-color) 23%, var(--surface)),
+            var(--surface));
+}
+
+.uni-hero-decoration {
+    position: absolute;
+    right: -22px;
+    top: 18px;
+    transform: rotate(-17deg);
+    color: var(--uni-color);
+    opacity: 0.12;
+    pointer-events: none;
+}
+
+.uni-hero-label {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+}
+
+.uni-hero h2 {
+    position: relative;
+    font-size: clamp(25px, 6vw, 34px);
+    line-height: 1.2;
+    margin: 17px 0 10px;
+}
+
+.uni-hero p {
+    position: relative;
+    max-width: 310px;
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--text-muted);
+}
+
+.uni-hero-status {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 13px;
+    padding: 8px 12px;
+    border-radius: 20px;
+    background: var(--uni-soft);
+    color: var(--primary);
+    font-size: 11px;
+}
+
+.uni-hero-status>span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--uni-color);
+}
+
+/* ESTADÍSTICAS */
+
+.uni-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.uni-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 17px 8px;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    background: var(--surface);
+}
+
+.uni-stat svg {
+    color: var(--uni-color);
+}
+
+.uni-stat strong {
+    font-size: 25px;
+}
+
+.uni-stat small {
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+/* ENCABEZADOS */
+
+.uni-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 7px;
+}
+
+.uni-section-heading h3 {
+    font-size: 18px;
+    margin: 0 0 5px;
+}
+
+.uni-section-heading p {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+.uni-section-heading>svg {
+    color: var(--uni-color);
+}
+
+.uni-add-button {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 10px 13px;
+    border: none;
+    border-radius: 12px;
+    background: var(--uni-soft);
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* ESTADOS VACÍOS */
+
+.uni-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 30px 20px;
+    border: 1px dashed var(--border);
+    border-radius: 20px;
+    background: var(--surface);
+    text-align: center;
+}
+
+.uni-empty>svg {
+    color: var(--uni-color);
+    margin-bottom: 5px;
+}
+
+.uni-empty h3 {
+    font-size: 16px;
+    margin: 0;
+}
+
+.uni-empty p {
+    max-width: 270px;
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+.uni-empty button {
+    padding: 11px 17px;
+    margin-top: 6px;
+    border: none;
+    border-radius: 12px;
+    background: var(--uni-soft);
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* CICLOS ACADÉMICOS */
+
+.uni-cycle-list,
+.uni-course-list,
+.uni-today-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.uni-cycle-card {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    background: var(--surface);
+}
+
+.uni-cycle-card.selected {
+    border-color: var(--uni-color);
+    background: color-mix(in srgb, var(--uni-color) 5%, var(--surface));
+}
+
+.uni-cycle-main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+    border: none;
+    padding: 0;
+    background: transparent;
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+}
+
+.uni-cycle-icon {
+    display: grid;
+    place-items: center;
+    width: 47px;
+    height: 47px;
+    border-radius: 14px;
+    background: var(--uni-soft);
+    color: var(--uni-color);
+    flex-shrink: 0;
+}
+
+.uni-cycle-info {
+    min-width: 0;
+}
+
+.uni-cycle-info h4,
+.uni-course-info h4 {
+    font-size: 15px;
+    margin: 0 0 6px;
+    overflow-wrap: anywhere;
+}
+
+.uni-cycle-info p {
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin: 0;
+}
+
+.uni-active-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 8px;
+    margin-top: 7px;
+    border-radius: 7px;
+    background: #34d39918;
+    color: var(--success);
+    font-size: 10px;
+}
+
+.uni-cycle-actions {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.uni-cycle-actions button,
+.uni-edit-course {
+    display: grid;
+    place-items: center;
+    width: 33px;
+    height: 33px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--background);
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.uni-cycle-actions button:hover,
+.uni-edit-course:hover {
+    color: var(--primary);
+}
+
+/* CURSOS */
+
+.uni-course-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 17px;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--course-color);
+    border-radius: 16px;
+    background: var(--surface);
+}
+
+.uni-course-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    color: var(--course-color);
+
+    background: color-mix(in srgb, var(--course-color) 14%, transparent);
+
+    flex-shrink: 0;
+}
+
+.uni-course-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.uni-course-info p {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--text-muted);
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.uni-course-info p svg {
+    flex-shrink: 0;
+}
+
+.uni-credit-tag {
+    display: inline-block;
+    margin-top: 9px;
+    padding: 5px 9px;
+    border-radius: 7px;
+    color: var(--course-color);
+    background: color-mix(in srgb, var(--course-color) 12%, transparent);
+    font-size: 10px;
+}
+
+.uni-course-info .uni-course-description {
+    margin-top: 10px;
+    white-space: pre-wrap;
+}
+
+.uni-edit-course {
+    flex-shrink: 0;
+}
+
+/* CLASES DEL DÍA */
+
+.uni-today-empty {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 19px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+}
+
+.uni-today-empty>svg {
+    color: var(--uni-color);
+    flex-shrink: 0;
+}
+
+.uni-today-empty h4 {
+    font-size: 13px;
+    margin: 0 0 6px;
+}
+
+.uni-today-empty p {
+    font-size: 11px;
+    line-height: 1.7;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+/* PIE DEL MÓDULO */
+
+.uni-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 14px 5px;
+    font-size: 11px;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.uni-footer svg {
+    color: var(--uni-color);
+    flex-shrink: 0;
+}
+
+@media (min-width: 650px) {
+    .uni-course-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 360px) {
+    .uni-cycle-actions {
+        flex-direction: column;
+    }
+
+    .uni-section-heading h3 {
+        font-size: 16px;
+    }
+}
+
+/* ========================================
+   ACCESO AL HORARIO SEMANAL
+======================================== */
+
+.uni-schedule-access {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    padding: 20px;
+    border-radius: 19px;
+    border: 1px solid color-mix(in srgb, var(--uni-color) 35%, transparent);
+
+    background: linear-gradient(135deg,
+            var(--uni-soft),
+            var(--surface));
+
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+}
+
+.uni-schedule-icon {
+    display: grid;
+    place-items: center;
+    width: 55px;
+    height: 55px;
+    border-radius: 16px;
+    background: var(--uni-soft);
+    color: var(--uni-color);
+    flex-shrink: 0;
+}
+
+.uni-schedule-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.uni-schedule-info h3 {
+    font-size: 16px;
+    margin: 0 0 6px;
+}
+
+.uni-schedule-info p {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin: 0 0 8px;
+}
+
+.uni-schedule-info small {
+    font-size: 11px;
+    color: var(--primary);
+}
+
+.uni-schedule-arrow {
+    font-size: 25px;
+    color: var(--uni-color);
+}
+
+/* Eliminación de ciclos y cursos */
+
+.uni-delete-button {
+    color: #f87171 !important;
+    background: rgba(248, 113, 113, 0.08) !important;
+    border: 1px solid rgba(248, 113, 113, 0.15) !important;
+    border-radius: 10px;
+    transition: all 0.2s ease;
+}
+
+.uni-delete-button:hover {
+    background: rgba(248, 113, 113, 0.18) !important;
+    transform: translateY(-2px);
+}
+
+.uni-delete-button:active {
+    transform: scale(0.92);
+}
+
+.uni-danger-icon {
+    color: #f87171 !important;
+    background: rgba(248, 113, 113, 0.12) !important;
+}
+
+.uni-delete-warning {
+    color: #f87171 !important;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.uf-dialog-actions .uni-confirm-delete {
+    background: #dc2626 !important;
+    color: white !important;
+    border: none !important;
+}
+
+.uf-dialog-actions .uni-confirm-delete:hover {
+    background: #b91c1c !important;
+}
+
+.uni-confirm-delete:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

@@ -1,0 +1,288 @@
+.ac-overlay {
+    --ac-color: #f472b6;
+
+    position: fixed;
+    inset: 0;
+    z-index: 20000;
+    display: flex;
+    align-items: safe center;
+    justify-content: center;
+    overflow-y: auto;
+    isolation: isolate;
+    box-sizing: border-box;
+    padding: 65px 24px 35px;
+    background: radial-gradient(
+        ellipse at 50% 30%,
+        color-mix(in srgb, var(--ac-color) 22%, #101018),
+        #0b0e17 75%
+    );
+    color: #ffffff;
+}
+
+/* Iluminación de fondo */
+
+.ac-background-glow {
+    position: fixed;
+    top: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: var(--ac-color);
+    filter: blur(120px);
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Corazones flotantes */
+
+.ac-particles {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.ac-particle {
+    position: absolute;
+    top: 0;
+    color: var(--ac-color);
+}
+
+.ac-particle:nth-child(3n) {
+    color: #fce7b2;
+}
+
+.ac-particle:nth-child(5n) {
+    color: #ffffff;
+}
+
+/* Botón cerrar */
+
+.ac-close {
+    position: fixed;
+    top: max(20px, env(safe-area-inset-top));
+    right: 20px;
+    z-index: 2;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #ffffff25;
+    border-radius: 50%;
+    background: #ffffff0c;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+/* Contenido principal */
+
+.ac-content {
+    width: 100%;
+    max-width: 420px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 18px;
+}
+
+.ac-label {
+    color: var(--ac-color);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+/* Corazón principal */
+
+.ac-heart-stage {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    display: grid;
+    place-items: center;
+}
+
+.ac-ring {
+    position: absolute;
+    width: 115px;
+    height: 115px;
+    border: 1px solid var(--ac-color);
+    border-radius: 50%;
+}
+
+.ac-main-heart {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 125px;
+    height: 125px;
+    border-radius: 50%;
+    color: var(--ac-color);
+    background: color-mix(
+        in srgb,
+        var(--ac-color) 12%,
+        transparent
+    );
+    box-shadow: 0 0 65px color-mix(
+        in srgb,
+        var(--ac-color) 35%,
+        transparent
+    );
+}
+
+.ac-main-heart svg {
+    filter: drop-shadow(
+        0 0 18px var(--ac-color)
+    );
+}
+
+/* Título y nombres */
+
+.ac-content h1 {
+    margin: 0;
+    font-size: clamp(28px, 8vw, 36px);
+    font-weight: 750;
+    line-height: 1.2;
+    color: #ffffff;
+}
+
+.ac-names {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    color: var(--ac-color);
+    font-size: 20px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* Años juntos */
+
+.ac-years {
+    width: 145px;
+    min-height: 110px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border-top: 1px solid #ffffff20;
+    border-bottom: 1px solid #ffffff20;
+    color: var(--ac-color);
+}
+
+.ac-years strong {
+    font-size: 58px;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.ac-years span {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* Mensajes */
+
+.ac-message {
+    max-width: 320px;
+    margin: 0;
+    color: #e4dce5;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.ac-dedication {
+    max-width: 300px;
+    margin: 0;
+    color: var(--ac-color);
+    font-size: 13px;
+    font-style: italic;
+    line-height: 1.7;
+}
+
+/* Botones */
+
+.ac-actions {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin-top: 12px;
+}
+
+.ac-continue {
+    width: 100%;
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 12px;
+    border: none;
+    border-radius: 17px;
+    background: var(--ac-color);
+    color: #101018;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 30px color-mix(
+        in srgb,
+        var(--ac-color) 25%,
+        transparent
+    );
+}
+
+.ac-sound {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 15px;
+    border: 1px solid #ffffff20;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--ac-color);
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.ac-footer {
+    margin-top: 10px;
+    color: #ffffff65;
+    font-size: 11px;
+    letter-spacing: 0.7px;
+}
+
+@media (max-height: 750px) {
+    .ac-content {
+        gap: 13px;
+    }
+
+    .ac-heart-stage {
+        height: 145px;
+    }
+
+    .ac-years {
+        min-height: 90px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ac-particles,
+    .ac-ring {
+        display: none;
+    }
+}

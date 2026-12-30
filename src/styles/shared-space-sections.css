@@ -1,0 +1,229 @@
+.shared-sections {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.shared-section-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    width: 100%;
+    padding: 15px;
+
+    border: 1px solid color-mix(in srgb,
+            var(--section-color) 22%,
+            var(--border));
+
+    border-radius: 17px;
+    background: var(--surface);
+    color: var(--text);
+
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.shared-section-icon {
+    display: grid;
+    place-items: center;
+
+    width: 49px;
+    height: 49px;
+    flex-shrink: 0;
+    border-radius: 13px;
+
+    background: color-mix(in srgb,
+            var(--section-color) 12%,
+            transparent);
+
+    color: var(--section-color);
+}
+
+.shared-section-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.shared-section-content strong {
+    font-size: 14px;
+}
+
+.shared-section-content small {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.shared-section-arrow {
+    flex-shrink: 0;
+    color: var(--section-color);
+}
+
+.shared-section-card:disabled {
+    cursor: default;
+    opacity: 0.7;
+}
+
+.shared-section-pending {
+    color: var(--text-muted);
+    font-size: 10px;
+}
+
+.shared-sections-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.shared-section-back {
+    display: flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 8px;
+
+    padding: 10px 13px;
+
+    border: 1px solid var(--border);
+    border-radius: 11px;
+
+    background: var(--surface);
+    color: var(--text);
+
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.shared-offline-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 15px;
+    border-radius: 15px;
+
+    border: 1px solid #fbbf2440;
+    background: #fbbf240b;
+    color: #fbbf24;
+}
+
+.shared-offline-banner>svg {
+    flex-shrink: 0;
+}
+
+.shared-offline-banner p {
+    margin: 6px 0 0;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--text-muted);
+}
+
+.shared-offline-photo {
+    display: block;
+    width: 100%;
+    max-height: 360px;
+
+    object-fit: contain;
+    border-radius: 11px;
+    background: #00000012;
+}
+
+.shared-offline-note {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.shared-offline-select {
+    width: 100%;
+    padding: 12px;
+
+    background: var(--surface);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    font: inherit;
+}
+
+.shared-history-toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: var(--surface);
+    color: var(--special-accent, #f472b6);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.shared-history-toggle div {
+    flex: 1;
+    display: grid;
+    gap: 4px;
+}
+
+.shared-history-toggle strong,
+.shared-history-notice strong {
+    color: var(--text);
+    font-size: 13px;
+}
+
+.shared-history-toggle small,
+.shared-history-notice small {
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+.shared-history-notice {
+    display: grid;
+    gap: 6px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+}
+
+.shared-notification-highlight {
+    scroll-margin-top: 90px;
+
+    outline: 2px solid var(--notification-accent,
+            #f472b6);
+
+    outline-offset: 3px;
+
+    animation: sharedNotificationGlow 3.5s ease-out;
+}
+
+@keyframes sharedNotificationGlow {
+
+    0%,
+    25% {
+        outline-color: var(--notification-accent,
+                #f472b6);
+
+        box-shadow: 0 0 22px color-mix(in srgb,
+                var(--notification-accent, #f472b6) 35%,
+                transparent);
+    }
+
+    100% {
+        outline-color: transparent;
+        box-shadow: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .shared-notification-highlight {
+        animation: none;
+    }
+}

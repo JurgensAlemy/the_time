@@ -1,0 +1,92 @@
+.tt-copy {min-width:0; overflow-wrap:anywhere; font-size:14px; line-height:1.55}
+.tt-copy fieldset,.tt-copy label,.tt-copy-info {display:grid; gap:12px; border:0; padding:0; margin:0; min-width:0; grid-template-columns:minmax(0,1fr)}
+.tt-copy label {gap:6px; font-weight:600}
+.tt-copy p {color:var(--text-muted); font-size:13px; margin:0 0 12px}
+.tt-copy strong,.tt-copy .ps-heading svg {color:var(--accent)}
+.tt-copy button,.tt-copy a,.tt-copy input {display:flex; align-items:center; justify-content:center; gap:8px; width:100%; box-sizing:border-box; min-height:46px; border-radius:13px; border:1px solid var(--border); padding:12px; font:inherit; background:var(--background); color:var(--text)}
+.tt-copy button,.tt-copy a {font-weight:650; cursor:pointer; text-decoration:none; background:var(--accent); color:#10131b}
+.tt-copy .outline,.tt-copy-info,.tt-copy [role] {background:var(--accent-soft); color:var(--accent)}
+.tt-copy-info,.tt-copy [role] {padding:14px; border-radius:14px; gap:4px; font-size:13px}
+.tt-copy-info {color:var(--text)}
+.tt-copy summary {cursor:pointer; color:var(--accent)}
+.tt-copy [role] {margin:14px 0 0}
+.tt-copy [role=alert],.tt-copy .danger {color:var(--danger,#fb7185); background:var(--background); border:1px solid currentColor}
+.tt-copy button:disabled {opacity:.5; cursor:default}
+.tt-copy :focus-visible {outline:2px solid var(--accent); outline-offset:2px}
+
+.tt-copy .tt-picker-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 68px;
+  padding: 12px 14px;
+  box-sizing: border-box;
+  border-radius: 15px;
+  border: 1px solid var(--border);
+  background: var(--accent-soft);
+  color: var(--accent);
+  transition: border-color .18s ease;
+}
+.tt-copy .tt-picker-copy {display: grid; gap: 3px; min-width: 0}
+.tt-copy .tt-picker-copy b {font-size: 14px; color: var(--text); overflow-wrap: anywhere}
+.tt-copy .tt-picker-copy small {font-size: 12px; font-weight: 500; color: var(--text-muted)}
+.tt-copy .tt-picker-row input[type=file] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.tt-copy .tt-picker-row input::file-selector-button {cursor: pointer}
+.tt-copy .tt-picker-row:hover {border-color: var(--accent)}
+.tt-copy .tt-picker-row:focus-within {outline: 2px solid var(--accent); outline-offset: 3px}
+.tt-copy fieldset:disabled .tt-picker-row {opacity: .55}
+
+.tt-copy dialog.tt-restore {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(400px, calc(100vw - 32px));
+  max-width: none;
+  max-height: 88dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 22px 75px #0005;
+}
+.tt-restore::backdrop {background:rgb(4 7 18 / 65%);backdrop-filter:blur(6px)}
+.tt-restore-body {display:grid;gap:14px;padding:clamp(18px,5vw,26px);text-align:center}
+.tt-restore-icon {
+  display:grid;place-items:center;justify-self:center;
+  width:56px;height:56px;border-radius:18px;
+  background:var(--accent-soft);color:var(--accent)
+}
+.tt-restore-body h3 {font-size:21px;line-height:1.25;margin:0}
+.tt-copy .tt-restore-body p {margin:0;font-size:14px}
+.tt-restore-body small {color:var(--text-muted)}
+.tt-restore-counts {
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+  padding:14px 4px;border-radius:16px;font-size:12px;
+  background:var(--accent-soft);color:var(--text-muted)
+}
+.tt-restore-counts b {display:block;font-size:25px;color:var(--text);line-height:1.3}
+.tt-restore-counts div:last-child b,.tt-restore-counts svg {color:var(--accent)}
+.tt-restore-actions {display:grid;grid-template-columns:1fr 1.35fr;gap:10px}
+.tt-copy .tt-restore-actions button {padding:10px 6px}
+.tt-copy .tt-restore-actions .outline {color:var(--text)}
+.tt-copy .tt-restore-actions .tt-replace {background:#ff909d;color:#330d18}
+@media(max-width:370px){.tt-restore-actions{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){
+  .tt-restore[open] {animation:tt-restore-in .2s ease-out}
+  @keyframes tt-restore-in {from{opacity:0;transform:translateY(8px)}}
+}

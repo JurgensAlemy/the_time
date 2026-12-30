@@ -1,0 +1,836 @@
+.shared-space {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 16px 0;
+    animation: sharedSpaceAppear 0.35s ease;
+}
+
+.shared-space-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.shared-space-header>svg {
+    color: #f472b6;
+    flex-shrink: 0;
+}
+
+.shared-space-header h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.shared-space-header p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    opacity: 0.65;
+}
+
+.couple-link,
+.shared-space-empty,
+.shared-space-connected,
+.shared-space-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 30px 20px;
+    border: 1px solid rgba(244, 114, 182, 0.2);
+    border-radius: 24px;
+    background: rgba(244, 114, 182, 0.045);
+    text-align: center;
+}
+
+.couple-link-icon {
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    border-radius: 26px;
+    background: rgba(244, 114, 182, 0.13);
+    color: #f472b6;
+}
+
+.couple-link h2,
+.shared-space-empty h3,
+.shared-space-connected h3 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.couple-link p,
+.shared-space-empty p,
+.shared-space-connected p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.65;
+    opacity: 0.75;
+}
+
+.couple-link-status,
+.couple-link-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 15px;
+    border-radius: 15px;
+    background: rgba(244, 114, 182, 0.08);
+    font-size: 13px;
+}
+
+.couple-link-status svg {
+    color: #f472b6;
+    flex-shrink: 0;
+}
+
+.couple-link-privacy {
+    padding-top: 16px;
+    border-top: 1px solid rgba(244, 114, 182, 0.15);
+    font-size: 12px;
+    line-height: 1.6;
+    opacity: 0.65;
+}
+
+.couple-link-error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.couple-link-error p {
+    color: #ef4444;
+}
+
+.couple-link button,
+.shared-space-connected button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 14px;
+    background: #db2777;
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.couple-link button:active,
+.shared-space-connected button:active {
+    transform: scale(0.97);
+}
+
+.shared-space-empty>svg,
+.shared-space-connected>svg {
+    color: #f472b6;
+}
+
+.shared-space-loading svg,
+.couple-link-loading svg {
+    animation: sharedSpaceSpin 1s linear infinite;
+}
+
+@keyframes sharedSpaceAppear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes sharedSpaceSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .shared-space,
+    .shared-space-loading svg,
+    .couple-link-loading svg {
+        animation: none;
+    }
+}
+
+.couple-invitation-card,
+.couple-cancel-confirm {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 22px 16px;
+    border: 1px solid rgba(244, 114, 182, 0.22);
+    border-radius: 20px;
+    background: rgba(244, 114, 182, 0.06);
+}
+
+.couple-invitation-card h3,
+.couple-cancel-confirm h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.couple-invitation-code {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 18px 12px;
+    border: 1px dashed rgba(244, 114, 182, 0.45);
+    border-radius: 14px;
+    background: rgba(244, 114, 182, 0.08);
+    color: inherit;
+    font-family: monospace;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.6;
+    letter-spacing: 0.5px;
+    overflow-wrap: anywhere;
+    user-select: text;
+    -webkit-user-select: text;
+}
+
+.couple-invitation-expiration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    font-size: 12px;
+    line-height: 1.5;
+    opacity: 0.75;
+}
+
+.couple-invitation-expiration svg {
+    color: #f472b6;
+    flex-shrink: 0;
+}
+
+.couple-invitation-card button,
+.couple-cancel-confirm button {
+    width: 100%;
+}
+
+.couple-cancel-confirm {
+    border-color: rgba(239, 68, 68, 0.25);
+    background: rgba(239, 68, 68, 0.05);
+}
+
+.couple-cancel-confirm button:first-of-type {
+    background: #dc2626;
+}
+
+.couple-cancel-confirm button:last-of-type,
+.couple-link>button:not(:first-of-type) {
+    background: rgba(244, 114, 182, 0.09);
+    color: inherit;
+    border: 1px solid rgba(244, 114, 182, 0.2);
+}
+
+.couple-link button:disabled,
+.shared-space-connected button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+@media (max-width: 480px) {
+
+    .couple-invitation-card,
+    .couple-cancel-confirm {
+        padding: 18px 12px;
+    }
+
+    .couple-invitation-code {
+        font-size: 12px;
+        letter-spacing: 0.2px;
+    }
+
+    .couple-link>button {
+        width: 100%;
+    }
+}
+
+/* Ingreso de invitaciones */
+
+.couple-join-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+}
+
+.couple-link .couple-join-button {
+    background: rgba(244, 114, 182, 0.08);
+    border: 1px solid rgba(244, 114, 182, 0.25);
+    color: inherit;
+}
+
+.couple-join-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    padding: 22px 16px;
+    box-sizing: border-box;
+    border: 1px solid rgba(244, 114, 182, 0.22);
+    border-radius: 20px;
+    background: rgba(244, 114, 182, 0.05);
+}
+
+.couple-join-card h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.couple-join-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+.couple-join-form input {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 15px 12px;
+    border: 1px solid rgba(244, 114, 182, 0.25);
+    border-radius: 13px;
+    background: rgba(244, 114, 182, 0.06);
+    color: inherit;
+    font-family: inherit;
+    font-size: 13px;
+    text-align: center;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.couple-join-form input:focus {
+    border-color: #f472b6;
+}
+
+.couple-join-form input::placeholder {
+    color: inherit;
+    opacity: 0.45;
+}
+
+.couple-join-preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 24px 14px;
+    box-sizing: border-box;
+    border-radius: 18px;
+    border: 1px solid rgba(244, 114, 182, 0.2);
+    background: rgba(244, 114, 182, 0.08);
+}
+
+.couple-preview-avatar {
+    display: grid;
+    place-items: center;
+    width: 68px;
+    height: 68px;
+    border-radius: 24px;
+    color: #ffffff;
+}
+
+.couple-link button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.couple-link button:disabled,
+.shared-space-connected button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.couple-join-form input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.couple-join-preview .couple-join-notice {
+    padding: 12px;
+    border-radius: 12px;
+    background: rgba(244, 114, 182, 0.07);
+    border: 1px solid rgba(244, 114, 182, 0.15);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.couple-join-preview button {
+    width: 100%;
+}
+
+/* Tarjeta de pareja vinculada */
+
+.shared-space-connected {
+    position: relative;
+    overflow: hidden;
+    gap: 20px;
+    padding: 28px 20px;
+}
+
+.shared-connected-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    border-radius: 30px;
+    background: rgba(52, 211, 153, 0.08);
+    border: 1px solid rgba(52, 211, 153, 0.18);
+    color: #34d399;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.shared-connected-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 8px rgba(52, 211, 153, 0.4);
+}
+
+.shared-partner-avatar {
+    display: grid;
+    place-items: center;
+    width: 86px;
+    height: 86px;
+    border-radius: 28px;
+    color: var(--partner-color);
+    background: color-mix(in srgb,
+            var(--partner-color) 12%,
+            transparent);
+    border: 1px solid color-mix(in srgb,
+            var(--partner-color) 30%,
+            transparent);
+}
+
+.shared-connected-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.shared-connected-heading h3 {
+    margin: 0;
+    font-size: 21px;
+}
+
+.shared-connected-heading p {
+    margin: 0;
+    line-height: 1.7;
+}
+
+.shared-connected-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 16px;
+    border-radius: 15px;
+    background: rgba(244, 114, 182, 0.06);
+    border: 1px solid rgba(244, 114, 182, 0.12);
+}
+
+.shared-connected-date span {
+    font-size: 11px;
+    opacity: 0.65;
+}
+
+.shared-connected-date strong {
+    font-size: 14px;
+}
+
+.shared-connected-message {
+    max-width: 280px;
+    font-size: 13px;
+    font-style: italic;
+    line-height: 1.7;
+    opacity: 0.65;
+}
+
+/* Identidad visual de la pareja */
+
+.shared-couple-avatars {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 80px minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+    width: 100%;
+    max-width: 420px;
+    padding: 12px 0;
+}
+
+.shared-couple-person {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.shared-couple-person .shared-partner-avatar {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    box-shadow: 0 0 24px color-mix(in srgb,
+            var(--partner-color) 15%,
+            transparent);
+}
+
+.shared-partner-avatar span {
+    font-size: 34px;
+    font-weight: 700;
+}
+
+.shared-couple-person strong {
+    max-width: 100%;
+    font-size: 15px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+
+.shared-couple-person small {
+    font-size: 11px;
+    opacity: 0.6;
+    text-align: center;
+}
+
+.shared-couple-connection {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    height: 88px;
+}
+
+.shared-couple-line {
+    flex: 1;
+    height: 1px;
+    background: rgba(244, 114, 182, 0.35);
+}
+
+.shared-couple-heart {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    color: #f472b6;
+    background: rgba(244, 114, 182, 0.1);
+    animation: sharedHeartBeat 2.8s ease-in-out infinite;
+}
+
+@keyframes sharedHeartBeat {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    15% {
+        transform: scale(1.13);
+    }
+
+    30% {
+        transform: scale(1);
+    }
+
+    45% {
+        transform: scale(1.08);
+    }
+
+    60% {
+        transform: scale(1);
+    }
+}
+
+/* Adaptación para celulares */
+
+@media (max-width: 480px) {
+    .shared-couple-avatars {
+        grid-template-columns: minmax(0, 1fr) 52px minmax(0, 1fr);
+        gap: 6px;
+    }
+
+    .shared-couple-person .shared-partner-avatar {
+        width: 68px;
+        height: 68px;
+    }
+
+    .shared-partner-avatar span {
+        font-size: 27px;
+    }
+
+    .shared-couple-connection {
+        height: 68px;
+    }
+
+    .shared-couple-heart {
+        width: 34px;
+        height: 34px;
+    }
+
+    .shared-couple-heart svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .shared-couple-person strong {
+        font-size: 13px;
+    }
+
+    .shared-couple-person small {
+        font-size: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .shared-couple-heart {
+        animation: none;
+    }
+}
+
+/* Aviso de conexión y sincronización */
+
+.shared-connection-warning {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    border-radius: 14px;
+    background: rgba(245, 158, 11, 0.07);
+    border: 1px solid rgba(245, 158, 11, 0.22);
+}
+
+.shared-connection-warning strong {
+    color: #d97706;
+    font-size: 13px;
+}
+
+.shared-connection-warning p {
+    margin: 0;
+    font-size: 12px;
+}
+
+.shared-connection-warning small {
+    font-size: 11px;
+    line-height: 1.6;
+    opacity: 0.7;
+}
+
+/* Desvinculación de pareja */
+
+.shared-unlink-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding-top: 18px;
+    border-top: 1px solid rgba(244, 114, 182, 0.12);
+}
+
+.shared-space-connected .shared-unlink-button {
+    background: transparent;
+    color: #ef4444;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 10px 14px;
+}
+
+.shared-unlink-confirm {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 22px 16px;
+    border-radius: 20px;
+    background: rgba(239, 68, 68, 0.045);
+    border: 1px solid rgba(239, 68, 68, 0.22);
+    animation: sharedSpaceAppear 0.25s ease;
+}
+
+.shared-unlink-icon {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 20px;
+    color: #ef4444;
+    background: rgba(239, 68, 68, 0.1);
+}
+
+.shared-unlink-confirm h3 {
+    font-size: 17px;
+}
+
+.shared-unlink-confirm p {
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.shared-unlink-notice {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    border-radius: 12px;
+    background: rgba(128, 128, 128, 0.07);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.shared-unlink-confirm button {
+    width: 100%;
+}
+
+.shared-space-connected .shared-unlink-keep {
+    background: rgba(244, 114, 182, 0.1);
+    color: inherit;
+    border: 1px solid rgba(244, 114, 182, 0.2);
+}
+
+.shared-space-connected .shared-unlink-confirm-button {
+    background: #dc2626;
+    color: #ffffff;
+}
+
+.shared-unlink-error {
+    color: #ef4444;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .shared-unlink-confirm {
+        animation: none;
+    }
+}
+
+/* Vinculación compacta */
+
+.shared-space-connected {
+    padding: 16px;
+    gap: 10px;
+    border-radius: 20px;
+}
+
+.shared-connected-status {
+    padding: 5px 10px;
+    font-size: 11px;
+}
+
+.shared-space-connected .shared-couple-avatars {
+    max-width: 360px;
+    grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr);
+    padding: 4px 0;
+    gap: 8px;
+}
+
+.shared-couple-person {
+    gap: 5px;
+}
+
+.shared-couple-person .shared-partner-avatar {
+    width: 48px;
+    height: 48px;
+}
+
+.shared-partner-avatar span {
+    font-size: 21px;
+}
+
+.shared-couple-person strong {
+    font-size: 12px;
+}
+
+.shared-couple-person small {
+    font-size: 10px;
+}
+
+.shared-couple-connection {
+    height: 48px;
+}
+
+.shared-couple-heart {
+    width: 30px;
+    height: 30px;
+}
+
+.shared-couple-heart svg {
+    width: 17px;
+    height: 17px;
+}
+
+.shared-connected-heading,
+.shared-connected-message {
+    display: none;
+}
+
+.shared-connected-date {
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 8px 10px;
+    gap: 8px;
+    border-radius: 10px;
+}
+
+.shared-connected-date strong {
+    font-size: 12px;
+}
+
+.shared-space-connected>button {
+    padding: 9px 14px;
+    font-size: 12px;
+    background: rgba(244, 114, 182, 0.12);
+    color: #f472b6;
+}
+
+.shared-unlink-section {
+    padding-top: 5px;
+    gap: 6px;
+}
+
+.shared-space-connected .shared-unlink-button {
+    padding: 7px 12px;
+    font-size: 11px;
+}
