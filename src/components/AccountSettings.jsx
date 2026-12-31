@@ -1,3 +1,4 @@
+import { uiT } from "../services/i18n";
 
 import { useEffect, useState } from 'react';
 import {
@@ -69,14 +70,14 @@ import {
 import '../styles/account-settings.css';
 
 const accountColors = [
-    { name: 'Lavanda', value: '#8b7cf6' },
-    { name: 'Rosa', value: '#f472b6' },
-    { name: 'Azul', value: '#60a5fa' },
-    { name: 'Verde', value: '#34d399' },
-    { name: 'Dorado', value: '#fbbf24' },
+    { name: uiT('Lavanda'), value: '#8b7cf6' },
+    { name: uiT('Rosa'), value: '#f472b6' },
+    { name: uiT('Azul'), value: '#60a5fa' },
+    { name: uiT('Verde'), value: '#34d399' },
+    { name: uiT('Dorado'), value: '#fbbf24' },
     { name: 'Coral', value: '#fb7185' },
-    { name: 'Turquesa', value: '#2dd4bf' },
-    { name: 'Naranja', value: '#fb923c' }
+    { name: uiT('Turquesa'), value: '#2dd4bf' },
+    { name: uiT('Naranja'), value: '#fb923c' }
 ];
 
 export default function AccountSettings({
@@ -286,7 +287,7 @@ export default function AccountSettings({
             })
             .catch(() => {
                 if (active) {
-                    setError('No se pudo consultar la sesión.');
+                    setError(uiT('No se pudo consultar la sesión.'));
                 }
             })
             .finally(() => {
@@ -378,17 +379,17 @@ export default function AccountSettings({
         setMessage('');
 
         if (online !== true) {
-            setError('Necesitas conexión a internet.');
+            setError(uiT('Necesitas conexión a internet.'));
             return;
         }
 
         if (mode === 'register' && !name.trim()) {
-            setError('Ingresa tu nombre.');
+            setError(uiT('Ingresa tu nombre.'));
             return;
         }
 
         if (password.length < 8) {
-            setError('Ingresa al menos 8 caracteres.');
+            setError(uiT('Ingresa al menos 8 caracteres.'));
             return;
         }
 
@@ -407,7 +408,7 @@ export default function AccountSettings({
                 } else {
                     setMode('login');
                     setMessage(
-                        'Si el registro fue aceptado, revisa tu correo para confirmar tu cuenta.'
+                        uiT('Si el registro fue aceptado, revisa tu correo para confirmar tu cuenta.')
                     );
                 }
             } else {
@@ -437,7 +438,7 @@ export default function AccountSettings({
 
             setError(
                 messages[err.code] ||
-                'No se pudo completar la solicitud. Inténtalo nuevamente.'
+                uiT('No se pudo completar la solicitud. Inténtalo nuevamente.')
             );
         } finally {
             setBusy(false);
@@ -849,9 +850,9 @@ export default function AccountSettings({
 
             setSession(null);
             setPassword('');
-            setMessage('Sesión cerrada correctamente.');
+            setMessage(uiT('Sesión cerrada correctamente.'));
         } catch {
-            setError('No se pudo cerrar la sesión.');
+            setError(uiT('No se pudo cerrar la sesión.'));
         } finally {
             setBusy(false);
         }
@@ -865,15 +866,13 @@ export default function AccountSettings({
                 </div>
 
                 <div>
-                    <h3>Mi cuenta</h3>
-                    <p>Tu identidad en The Time</p>
+                    <h3>{uiT("Mi cuenta")}</h3>
+                    <p>{uiT("Tu identidad en The Time")}</p>
                 </div>
             </div>
 
             {loading ? (
-                <p className="account-description">
-                    Consultando sesión...
-                </p>
+                <p className="account-description">{uiT("Consultando sesión...")}</p>
             ) : session ? (
                 <div className="account-profile-content">
 
@@ -901,23 +900,21 @@ export default function AccountSettings({
                             )}
 
                             {online === null
-                                ? 'Comprobando conexión...'
+                                ? uiT('Comprobando conexión...')
                                 : online
-                                    ? 'Sesión iniciada'
-                                    : 'Sesión local · Sin conexión'}
+                                    ? uiT('Sesión iniciada')
+                                    : uiT('Sesión local · Sin conexión')}
                         </span>
                     </div>
 
                     {profileLoading && cloudProfile?.id !== accountId ? (
                         <div className="account-profile-loading">
-                            <RefreshCw size={19} />
-                            Cargando tu perfil...
-                        </div>
+                            <RefreshCw size={19} />{uiT("Cargando tu perfil...")}</div>
                     ) : profileError ? (
                         <div className="account-profile-editor">
                             <div className="account-error">
                                 {!online && profileLinked
-                                    ? 'Estás sin conexión. Puedes seguir modificando tu nombre y color desde tus ajustes personales.'
+                                    ? uiT('Estás sin conexión. Puedes seguir modificando tu nombre y color desde tus ajustes personales.')
                                     : profileError}
                             </div>
 
@@ -928,9 +925,7 @@ export default function AccountSettings({
                                     setProfileReload(value => value + 1)
                                 }
                             >
-                                <RefreshCw size={18} />
-                                Reintentar
-                            </button>
+                                <RefreshCw size={18} />{uiT("Reintentar")}</button>
                         </div>
                     ) : (
                         <form
@@ -939,25 +934,16 @@ export default function AccountSettings({
                         >
                             <div className="account-profile-title">
                                 <UserRound size={19} />
-                                <h4>Personaliza tu perfil</h4>
+                                <h4>{uiT("Personaliza tu perfil")}</h4>
                             </div>
 
-                            <p className="account-description">
-                                Este perfil te identificará en los
-                                espacios compartidos de The Time.
-                            </p>
+                            <p className="account-description">{uiT("Este perfil te identificará en los espacios compartidos de The Time.")}</p>
 
                             {!cloudProfile && (
-                                <p className="account-description">
-                                    Guarda tus preferencias para
-                                    completar tu perfil de cuenta.
-                                </p>
+                                <p className="account-description">{uiT("Guarda tus preferencias para completar tu perfil de cuenta.")}</p>
                             )}
 
-                            <label>
-                                Nombre de cuenta
-
-                                <div className="account-input">
+                            <label>{uiT("Nombre de cuenta")}<div className="account-input">
                                     <UserRound size={18} />
 
                                     <input
@@ -966,7 +952,7 @@ export default function AccountSettings({
                                             setCloudName(event.target.value);
                                             setProfileMessage('');
                                         }}
-                                        placeholder="Tu nombre"
+                                        placeholder={uiT("Tu nombre")}
                                         maxLength={80}
                                         required
                                         disabled={
@@ -981,9 +967,7 @@ export default function AccountSettings({
                             </label>
 
                             <div className="account-color-heading">
-                                <Palette size={18} />
-                                Color de tu perfil
-                            </div>
+                                <Palette size={18} />{uiT("Color de tu perfil")}</div>
 
                             <div className="account-color-picker">
                                 {accountColors.map(color => (
@@ -1036,8 +1020,8 @@ export default function AccountSettings({
                                 <Save size={18} />
 
                                 {profileSaving
-                                    ? 'Guardando...'
-                                    : 'Guardar perfil'}
+                                    ? uiT('Guardando...')
+                                    : uiT('Guardar perfil')}
                             </button>
 
                             {profileMessage && (
@@ -1058,17 +1042,14 @@ export default function AccountSettings({
                             </div>
 
                             <div className="account-link-info">
-                                <h4>Vincular perfiles</h4>
-                                <p>
-                                    Usa el mismo nombre y color en tu perfil
-                                    personal y en tu cuenta de The Time.
-                                </p>
+                                <h4>{uiT("Vincular perfiles")}</h4>
+                                <p>{uiT("Usa el mismo nombre y color en tu perfil personal y en tu cuenta de The Time.")}</p>
                             </div>
 
                             <button
                                 type="button"
                                 role="switch"
-                                aria-label="Vincular perfiles"
+                                aria-label={uiT("Vincular perfiles")}
                                 aria-checked={profileLinked}
                                 disabled={
                                     busy ||
@@ -1088,12 +1069,12 @@ export default function AccountSettings({
 
                         <p className="account-link-description">
                             {linkLoading
-                                ? 'Consultando preferencias...'
+                                ? uiT('Consultando preferencias...')
                                 : linkError
                                     ? linkError
                                     : profileLinked
-                                        ? 'Vinculación configurada.'
-                                        : 'Tus perfiles permanecen independientes.'}
+                                        ? uiT('Vinculación configurada.')
+                                        : uiT('Tus perfiles permanecen independientes.')}
                         </p>
                     </div>
 
@@ -1122,28 +1103,28 @@ export default function AccountSettings({
                                 <div className="account-sync-info">
                                     <h4>
                                         {syncing
-                                            ? 'Sincronizando perfil...'
+                                            ? uiT('Sincronizando perfil...')
                                             : pendingSync
-                                                ? 'Sincronización pendiente'
+                                                ? uiT('Sincronización pendiente')
                                                 : online === null
-                                                    ? 'Comprobando conexión...'
+                                                    ? uiT('Comprobando conexión...')
                                                     : !online
-                                                        ? 'Sin conexión'
+                                                        ? uiT('Sin conexión')
                                                         : isProfileSynchronized
-                                                            ? 'Perfil sincronizado'
+                                                            ? uiT('Perfil sincronizado')
                                                             : hasProfileConflict
-                                                                ? 'Diferencias entre perfiles'
-                                                                : 'Pendiente de verificación'}
+                                                                ? uiT('Diferencias entre perfiles')
+                                                                : uiT('Pendiente de verificación')}
                                     </h4>
 
                                     <p>
                                         {syncing
-                                            ? 'Actualizando tu nombre y color.'
+                                            ? uiT('Actualizando tu nombre y color.')
                                             : pendingSync
-                                                ? 'Tus cambios están guardados en este dispositivo.'
+                                                ? uiT('Tus cambios están guardados en este dispositivo.')
                                                 : !online
-                                                    ? 'Podrás verificar tu perfil al recuperar internet.'
-                                                    : 'Estado de vinculación de tu perfil personal y tu cuenta.'}
+                                                    ? uiT('Podrás verificar tu perfil al recuperar internet.')
+                                                    : uiT('Estado de vinculación de tu perfil personal y tu cuenta.')}
                                     </p>
                                 </div>
                             </div>
@@ -1158,9 +1139,7 @@ export default function AccountSettings({
                                         setShowReconcileDialog(true);
                                     }}
                                 >
-                                    <RefreshCw size={15} />
-                                    Resolver diferencias
-                                </button>
+                                    <RefreshCw size={15} />{uiT("Resolver diferencias")}</button>
                             )}
 
                             {pendingSync && online && !syncing && (
@@ -1170,9 +1149,7 @@ export default function AccountSettings({
                                     disabled={linkSaving || busy}
                                     onClick={handleRetrySync}
                                 >
-                                    <RefreshCw size={15} />
-                                    Reintentar sincronización
-                                </button>
+                                    <RefreshCw size={15} />{uiT("Reintentar sincronización")}</button>
                             )}
                         </div>
                     )}
@@ -1188,8 +1165,8 @@ export default function AccountSettings({
                         <LogOut size={18} />
 
                         {busy
-                            ? 'Cerrando sesión...'
-                            : 'Cerrar sesión'}
+                            ? uiT('Cerrando sesión...')
+                            : uiT('Cerrar sesión')}
                     </button>
 
                 </div>
@@ -1201,18 +1178,14 @@ export default function AccountSettings({
                             disabled={busy}
                             className={mode === 'login' ? 'active' : ''}
                             onClick={() => changeMode('login')}
-                        >
-                            Iniciar sesión
-                        </button>
+                        >{uiT("Iniciar sesión")}</button>
 
                         <button
                             type="button"
                             disabled={busy}
                             className={mode === 'register' ? 'active' : ''}
                             onClick={() => changeMode('register')}
-                        >
-                            Crear cuenta
-                        </button>
+                        >{uiT("Crear cuenta")}</button>
                     </div>
 
                     <form
@@ -1220,14 +1193,12 @@ export default function AccountSettings({
                         onSubmit={handleSubmit}
                     >
                         {mode === 'register' && (
-                            <label>
-                                Nombre
-                                <div className="account-input">
+                            <label>{uiT("Nombre")}<div className="account-input">
                                     <UserRound size={18} />
                                     <input
                                         value={name}
                                         onChange={(e) => setName(e.target.value)}
-                                        placeholder="Tu nombre"
+                                        placeholder={uiT("Tu nombre")}
                                         autoComplete="name"
                                         required
                                         disabled={busy}
@@ -1237,15 +1208,13 @@ export default function AccountSettings({
                             </label>
                         )}
 
-                        <label>
-                            Correo electrónico
-                            <div className="account-input">
+                        <label>{uiT("Correo electrónico")}<div className="account-input">
                                 <Mail size={18} />
                                 <input
                                     type="email"
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
-                                    placeholder="correo@ejemplo.com"
+                                    placeholder={uiT("correo@ejemplo.com")}
                                     autoComplete="email"
                                     required
                                     disabled={busy}
@@ -1253,15 +1222,13 @@ export default function AccountSettings({
                             </div>
                         </label>
 
-                        <label>
-                            Contraseña
-                            <div className="account-input">
+                        <label>{uiT("Contraseña")}<div className="account-input">
                                 <LockKeyhole size={18} />
                                 <input
                                     type={showPassword ? 'text' : 'password'}
                                     value={password}
                                     onChange={(e) => setPassword(e.target.value)}
-                                    placeholder="Mínimo 8 caracteres"
+                                    placeholder={uiT("Mínimo 8 caracteres")}
                                     autoComplete={
                                         mode === 'register'
                                             ? 'new-password'
@@ -1277,8 +1244,8 @@ export default function AccountSettings({
                                     className="account-password-toggle"
                                     aria-label={
                                         showPassword
-                                            ? 'Ocultar contraseña'
-                                            : 'Mostrar contraseña'
+                                            ? uiT('Ocultar contraseña')
+                                            : uiT('Mostrar contraseña')
                                     }
                                     onClick={() => setShowPassword(!showPassword)}
                                 >
@@ -1299,10 +1266,10 @@ export default function AccountSettings({
                                 : <UserPlus size={18} />}
 
                             {busy
-                                ? 'Procesando...'
+                                ? uiT('Procesando...')
                                 : mode === 'login'
-                                    ? 'Iniciar sesión'
-                                    : 'Crear mi cuenta'}
+                                    ? uiT('Iniciar sesión')
+                                    : uiT('Crear mi cuenta')}
                         </button>
                     </form>
                 </>
@@ -1334,14 +1301,14 @@ export default function AccountSettings({
 
                         <h3 id="link-dialog-title">
                             {showReconcileDialog
-                                ? 'Sincronizar tus perfiles'
-                                : 'Vincular tus perfiles'}
+                                ? uiT('Sincronizar tus perfiles')
+                                : uiT('Vincular tus perfiles')}
                         </h3>
 
                         <p className="account-description">
                             {showReconcileDialog
-                                ? 'Detectamos diferencias entre tus perfiles. Elige qué nombre y color deseas conservar.'
-                                : 'Elige qué nombre y color quieres utilizar en ambos perfiles.'}
+                                ? uiT('Detectamos diferencias entre tus perfiles. Elige qué nombre y color deseas conservar.')
+                                : uiT('Elige qué nombre y color quieres utilizar en ambos perfiles.')}
                         </p>
 
                         <button
@@ -1368,11 +1335,9 @@ export default function AccountSettings({
                             </span>
 
                             <span className="account-link-choice-info">
-                                <strong>Conservar perfil personal</strong>
+                                <strong>{uiT("Conservar perfil personal")}</strong>
                                 <span>{personalProfile?.name}</span>
-                                <small>
-                                    Usar los datos de este dispositivo.
-                                </small>
+                                <small>{uiT("Usar los datos de este dispositivo.")}</small>
                             </span>
 
                             <span className="account-link-radio">
@@ -1406,11 +1371,9 @@ export default function AccountSettings({
                             </span>
 
                             <span className="account-link-choice-info">
-                                <strong>Conservar perfil de cuenta</strong>
+                                <strong>{uiT("Conservar perfil de cuenta")}</strong>
                                 <span>{cloudProfile?.display_name}</span>
-                                <small>
-                                    Usar los datos guardados en la nube.
-                                </small>
+                                <small>{uiT("Usar los datos guardados en la nube.")}</small>
                             </span>
 
                             <span className="account-link-radio">
@@ -1423,11 +1386,7 @@ export default function AccountSettings({
                         <div className="account-link-notice">
                             <ShieldCheck size={20} />
 
-                            <p>
-                                Solo se vincularán tu nombre y color.
-                                Tus actividades, notas y recuerdos
-                                no se modificarán.
-                            </p>
+                            <p>{uiT("Solo se vincularán tu nombre y color. Tus actividades, notas y recuerdos no se modificarán.")}</p>
                         </div>
 
                         {linkError && (
@@ -1443,7 +1402,7 @@ export default function AccountSettings({
                                 disabled={linkSaving}
                                 onClick={closeLinkDialog}
                             >
-                                {showReconcileDialog ? 'Ahora no' : 'Cancelar'}
+                                {showReconcileDialog ? uiT('Ahora no') : uiT('Cancelar')}
                             </button>
 
                             <button
@@ -1458,11 +1417,11 @@ export default function AccountSettings({
                             >
                                 {linkSaving
                                     ? showReconcileDialog
-                                        ? 'Sincronizando...'
-                                        : 'Vinculando...'
+                                        ? uiT('Sincronizando...')
+                                        : uiT('Vinculando...')
                                     : showReconcileDialog
-                                        ? 'Sincronizar perfiles'
-                                        : 'Vincular perfiles'}
+                                        ? uiT('Sincronizar perfiles')
+                                        : uiT('Vincular perfiles')}
                             </button>
                         </div>
                     </div>
@@ -1471,10 +1430,10 @@ export default function AccountSettings({
 
             <ConfirmDialog
                 open={showUnlinkDialog && Boolean(accountId)}
-                title="¿Desvincular tus perfiles?"
-                message="Tu perfil personal y tu cuenta volverán a ser independientes."
-                confirmText="Desvincular"
-                cancelText="Cancelar"
+                title={uiT("¿Desvincular tus perfiles?")}
+                message={uiT("Tu perfil personal y tu cuenta volverán a ser independientes.")}
+                confirmText={uiT("Desvincular")}
+                cancelText={uiT("Cancelar")}
                 danger={false}
                 onConfirm={handleConfirmUnlink}
                 onCancel={() => setShowUnlinkDialog(false)}
@@ -1486,28 +1445,22 @@ export default function AccountSettings({
                     fontSize: '13px'
                 }}>
                     <div style={{ display: 'flex', gap: '10px' }}>
-                        <Check size={18} color="#34d399" />
-                        Ambos conservarán su nombre y color actuales.
-                    </div>
+                        <Check size={18} color="#34d399" />{uiT("Ambos conservarán su nombre y color actuales.")}</div>
 
                     <div style={{ display: 'flex', gap: '10px' }}>
-                        <Check size={18} color="#34d399" />
-                        No se eliminará ninguna información.
-                    </div>
+                        <Check size={18} color="#34d399" />{uiT("No se eliminará ninguna información.")}</div>
 
                     <div style={{ display: 'flex', gap: '10px' }}>
-                        <Check size={18} color="#34d399" />
-                        Podrás volver a vincularlos cuando quieras.
-                    </div>
+                        <Check size={18} color="#34d399" />{uiT("Podrás volver a vincularlos cuando quieras.")}</div>
                 </div>
             </ConfirmDialog>
 
             <ConfirmDialog
                 open={showReplaceLinkDialog && Boolean(accountId)}
-                title="¿Cambiar la cuenta vinculada?"
-                message="Tu perfil personal ya está vinculado a otra cuenta de The Time."
-                confirmText="Continuar"
-                cancelText="Cancelar"
+                title={uiT("¿Cambiar la cuenta vinculada?")}
+                message={uiT("Tu perfil personal ya está vinculado a otra cuenta de The Time.")}
+                confirmText={uiT("Continuar")}
+                cancelText={uiT("Cancelar")}
                 danger={false}
                 onConfirm={() => {
                     setShowReplaceLinkDialog(false);
@@ -1525,19 +1478,13 @@ export default function AccountSettings({
                     fontSize: '13px'
                 }}>
                     <div style={{ display: 'flex', gap: '10px' }}>
-                        <Check size={18} color="#34d399" />
-                        La vinculación anterior se desactivará.
-                    </div>
+                        <Check size={18} color="#34d399" />{uiT("La vinculación anterior se desactivará.")}</div>
 
                     <div style={{ display: 'flex', gap: '10px' }}>
-                        <Check size={18} color="#34d399" />
-                        Tus actividades, notas y recuerdos permanecerán intactos.
-                    </div>
+                        <Check size={18} color="#34d399" />{uiT("Tus actividades, notas y recuerdos permanecerán intactos.")}</div>
 
                     <div style={{ display: 'flex', gap: '10px' }}>
-                        <Check size={18} color="#34d399" />
-                        No se eliminará ninguna de tus cuentas.
-                    </div>
+                        <Check size={18} color="#34d399" />{uiT("No se eliminará ninguna de tus cuentas.")}</div>
 
                     {otherProfileLink?.hasPendingChanges && (
                         <div style={{
@@ -1546,11 +1493,7 @@ export default function AccountSettings({
                             background: 'rgba(251, 191, 36, 0.10)',
                             color: '#d9a52c',
                             lineHeight: '1.6'
-                        }}>
-                            La cuenta anterior tiene cambios pendientes
-                            de sincronización. Si completas la nueva
-                            vinculación, esos cambios pendientes se descartarán.
-                        </div>
+                        }}>{uiT("La cuenta anterior tiene cambios pendientes de sincronización. Si completas la nueva vinculación, esos cambios pendientes se descartarán.")}</div>
                     )}
                 </div>
             </ConfirmDialog>
@@ -1558,10 +1501,7 @@ export default function AccountSettings({
             <div className="account-privacy">
                 <ShieldCheck size={20} />
 
-                <p>
-                    Crear una cuenta es opcional. Tus actividades,
-                    notas y recuerdos permanecen en tu dispositivo.
-                </p>
+                <p>{uiT("Crear una cuenta es opcional. Tus actividades, notas y recuerdos permanecen en tu dispositivo.")}</p>
             </div>
         </section>
     );

@@ -1,3 +1,4 @@
+import { uiT, uiLocale } from "../services/i18n";
 import { useState, useEffect } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { motion, AnimatePresence } from 'motion/react';
@@ -114,7 +115,7 @@ export default function SpecialDates({
     : pastDates;
 
   function formatDate(date) {
-    return date.toLocaleDateString('es-PE', {
+    return date.toLocaleDateString(uiLocale(), {
       day: 'numeric',
       month: 'long',
       year: 'numeric'
@@ -149,10 +150,10 @@ export default function SpecialDates({
   async function handleSave(data) {
     if (editing) {
       await updateSpecialDate(editing.id, data);
-      setToast('Fecha actualizada correctamente');
+      setToast(uiT('Fecha actualizada correctamente'));
     } else {
       await createSpecialDate(data);
-      setToast('Fecha guardada correctamente');
+      setToast(uiT('Fecha guardada correctamente'));
     }
 
     const result = calculateNextDate(
@@ -175,9 +176,9 @@ export default function SpecialDates({
       await deleteSpecialDate(deleting.id);
 
       setDeleting(null);
-      setToast('Fecha eliminada correctamente');
+      setToast(uiT('Fecha eliminada correctamente'));
     } catch {
-      setError('No se pudo eliminar la fecha.');
+      setError(uiT('No se pudo eliminar la fecha.'));
     } finally {
       setBusy(false);
     }
@@ -198,14 +199,14 @@ export default function SpecialDates({
             <button
               className="sd-close"
               onClick={onBack}
-              aria-label="Volver"
+              aria-label={uiT("Volver")}
             >
               <ArrowLeft size={21} />
             </button>
 
             <div>
-              <h2>Fechas especiales</h2>
-              <p>Días que merecen ser recordados.</p>
+              <h2>{uiT("Fechas especiales")}</h2>
+              <p>{uiT("Días que merecen ser recordados.")}</p>
             </div>
           </div>
 
@@ -235,13 +236,13 @@ export default function SpecialDates({
 
               <span className="sd-anniversary-label">
                 {anniversary.isToday
-                  ? 'HOY ES NUESTRO ANIVERSARIO'
-                  : 'NUESTRO PRÓXIMO ANIVERSARIO'}
+                  ? uiT('HOY ES NUESTRO ANIVERSARIO')
+                  : uiT('NUESTRO PRÓXIMO ANIVERSARIO')}
               </span>
 
               <div className="sd-countdown">
                 {anniversary.isToday ? (
-                  <strong>¡Feliz aniversario!</strong>
+                  <strong>{uiT("¡Feliz aniversario!")}</strong>
                 ) : (
                   <>
                     <strong>
@@ -250,8 +251,8 @@ export default function SpecialDates({
 
                     <span>
                       {anniversary.daysRemaining === 1
-                        ? 'día'
-                        : 'días'}
+                        ? uiT('día')
+                        : uiT('días')}
                     </span>
                   </>
                 )}
@@ -261,9 +262,7 @@ export default function SpecialDates({
                 {formatDate(anniversary.nextDate)}
               </h3>
 
-              <p>
-                Otro año escribiendo nuestra historia.
-              </p>
+              <p>{uiT("Otro año escribiendo nuestra historia.")}</p>
 
               <div className="sd-anniversary-hearts">
                 <Heart size={12} fill="currentColor" />
@@ -281,7 +280,7 @@ export default function SpecialDates({
 
               <strong>{upcomingDates.length}</strong>
 
-              <span>Próximas</span>
+              <span>{uiT("Próximas")}</span>
             </div>
 
             <div>
@@ -291,7 +290,7 @@ export default function SpecialDates({
                 {dates.filter(item => item.annual).length}
               </strong>
 
-              <span>Anuales</span>
+              <span>{uiT("Anuales")}</span>
             </div>
 
             <div>
@@ -299,7 +298,7 @@ export default function SpecialDates({
 
               <strong>{dates.length}</strong>
 
-              <span>Registradas</span>
+              <span>{uiT("Registradas")}</span>
             </div>
           </div>
 
@@ -308,9 +307,7 @@ export default function SpecialDates({
             whileTap={{ scale: 0.97 }}
             onClick={openCreate}
           >
-            <Plus size={21} />
-            Agregar fecha especial
-          </motion.button>
+            <Plus size={21} />{uiT("Agregar fecha especial")}</motion.button>
 
           {/* Filtros */}
 
@@ -321,9 +318,7 @@ export default function SpecialDates({
               }
               onClick={() => setFilter('upcoming')}
               aria-pressed={filter === 'upcoming'}
-            >
-              Próximas fechas
-            </button>
+            >{uiT("Próximas fechas")}</button>
 
             <button
               className={
@@ -331,9 +326,7 @@ export default function SpecialDates({
               }
               onClick={() => setFilter('past')}
               aria-pressed={filter === 'past'}
-            >
-              Fechas pasadas
-            </button>
+            >{uiT("Fechas pasadas")}</button>
           </div>
 
           {/* Lista de fechas */}
@@ -344,14 +337,14 @@ export default function SpecialDates({
 
               <h3>
                 {filter === 'upcoming'
-                  ? 'Días por recordar'
-                  : 'Sin fechas pasadas'}
+                  ? uiT('Días por recordar')
+                  : uiT('Sin fechas pasadas')}
               </h3>
 
               <p>
                 {filter === 'upcoming'
-                  ? 'Agrega los días que tienen un significado especial para ustedes.'
-                  : 'Aquí aparecerán las fechas únicas que ya pasaron.'}
+                  ? uiT('Agrega los días que tienen un significado especial para ustedes.')
+                  : uiT('Aquí aparecerán las fechas únicas que ya pasaron.')}
               </p>
             </div>
           ) : (
@@ -407,24 +400,18 @@ export default function SpecialDates({
 
                       {item.isToday && (
                         <div className="sd-today-message">
-                          <Sparkles size={16} />
-                          ¡Hoy es un día especial!
-                        </div>
+                          <Sparkles size={16} />{uiT("¡Hoy es un día especial!")}</div>
                       )}
 
                       <div className="sd-card-tags">
                         {item.annual && (
                           <span>
-                            <Repeat size={13} />
-                            Cada año
-                          </span>
+                            <Repeat size={13} />{uiT("Cada año")}</span>
                         )}
 
                         {item.reminderEnabled && (
                           <span>
-                            <Bell size={13} />
-                            Aviso configurado
-                          </span>
+                            <Bell size={13} />{uiT("Aviso configurado")}</span>
                         )}
                       </div>
 
@@ -432,9 +419,7 @@ export default function SpecialDates({
                         <button
                           onClick={() => openEdit(item)}
                         >
-                          <Pencil size={15} />
-                          Editar
-                        </button>
+                          <Pencil size={15} />{uiT("Editar")}</button>
 
                         <button
                           className="sd-delete"
@@ -443,9 +428,7 @@ export default function SpecialDates({
                             setDeleting(item);
                           }}
                         >
-                          <Trash2 size={15} />
-                          Eliminar
-                        </button>
+                          <Trash2 size={15} />{uiT("Eliminar")}</button>
                       </div>
                     </motion.article>
                   );
@@ -455,9 +438,7 @@ export default function SpecialDates({
           )}
 
           <div className="sd-footer">
-            <Heart size={14} />
-            Hay días que el corazón nunca olvida.
-          </div>
+            <Heart size={14} />{uiT("Hay días que el corazón nunca olvida.")}</div>
         </>
       )}
 
@@ -477,16 +458,13 @@ export default function SpecialDates({
               animate={{ scale: 1 }}
               role="dialog"
               aria-modal="true"
-              aria-label="Eliminar fecha"
+              aria-label={uiT("Eliminar fecha")}
             >
               <Trash2 size={32} />
 
-              <h3>¿Eliminar fecha especial?</h3>
+              <h3>{uiT("¿Eliminar fecha especial?")}</h3>
 
-              <p>
-                Se eliminará "{deleting.title}"
-                permanentemente.
-              </p>
+              <p>{uiT("Se eliminará \"")}{deleting.title}{uiT("\" permanentemente.")}</p>
 
               {error && (
                 <p className="sd-error">{error}</p>
@@ -496,16 +474,14 @@ export default function SpecialDates({
                 <button
                   disabled={busy}
                   onClick={() => setDeleting(null)}
-                >
-                  Cancelar
-                </button>
+                >{uiT("Cancelar")}</button>
 
                 <button
                   className="sd-confirm-delete"
                   disabled={busy}
                   onClick={handleDelete}
                 >
-                  {busy ? 'Eliminando...' : 'Eliminar'}
+                  {busy ? uiT('Eliminando...') : uiT('Eliminar')}
                 </button>
               </div>
             </motion.div>

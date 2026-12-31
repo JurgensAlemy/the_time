@@ -1,3 +1,4 @@
+import { uiT } from "../services/i18n";
 
 import { useState } from 'react';
 import { motion } from 'motion/react';
@@ -21,15 +22,15 @@ import {
 } from '../services/academicTaskService';
 
 const reminderOptions = [
-    { value: 0, label: 'A la hora indicada' },
-    { value: 5, label: '5 minutos antes' },
-    { value: 15, label: '15 minutos antes' },
-    { value: 30, label: '30 minutos antes' },
-    { value: 60, label: '1 hora antes' },
-    { value: 120, label: '2 horas antes' },
-    { value: 1440, label: '1 día antes' },
-    { value: 2880, label: '2 días antes' },
-    { value: 10080, label: '1 semana antes' }
+    { value: 0, label: uiT('A la hora indicada') },
+    { value: 5, label: uiT('5 minutos antes') },
+    { value: 15, label: uiT('15 minutos antes') },
+    { value: 30, label: uiT('30 minutos antes') },
+    { value: 60, label: uiT('1 hora antes') },
+    { value: 120, label: uiT('2 horas antes') },
+    { value: 1440, label: uiT('1 día antes') },
+    { value: 2880, label: uiT('2 días antes') },
+    { value: 10080, label: uiT('1 semana antes') }
 ];
 
 export default function AcademicTaskForm({
@@ -80,7 +81,7 @@ export default function AcademicTaskForm({
         if (saving) return;
 
         if (!form.title.trim() || !form.courseId || !form.dueDate) {
-            setError('Completa los campos obligatorios.');
+            setError(uiT('Completa los campos obligatorios.'));
             return;
         }
 
@@ -96,7 +97,7 @@ export default function AcademicTaskForm({
             });
         } catch (error) {
             setError(
-                error.message || 'No se pudo guardar la actividad.'
+                error.message || uiT('No se pudo guardar la actividad.')
             );
         } finally {
             setSaving(false);
@@ -115,18 +116,15 @@ export default function AcademicTaskForm({
 
                 <h2>
                     {initialData
-                        ? 'Editar actividad'
-                        : 'Nueva actividad académica'}
+                        ? uiT('Editar actividad')
+                        : uiT('Nueva actividad académica')}
                 </h2>
 
-                <p>
-                    Organiza tus pendientes y sincronízalos
-                    con tu agenda.
-                </p>
+                <p>{uiT("Organiza tus pendientes y sincronízalos con tu agenda.")}</p>
             </div>
 
             <div className="form-field">
-                <span>Tipo de actividad</span>
+                <span>{uiT("Tipo de actividad")}</span>
 
                 <div className="at-type-grid">
                     {academicTaskTypes.map(type => (
@@ -150,12 +148,12 @@ export default function AcademicTaskForm({
             </div>
 
             <label className="form-field">
-                <span>Título *</span>
+                <span>{uiT("Título *")}</span>
 
                 <input
                     required
                     maxLength={150}
-                    placeholder="¿Qué necesitas realizar?"
+                    placeholder={uiT("¿Qué necesitas realizar?")}
                     value={form.title}
                     onChange={e => update('title', e.target.value)}
                 />
@@ -163,8 +161,7 @@ export default function AcademicTaskForm({
 
             <label className="form-field">
                 <span>
-                    <BookOpen size={16} /> Curso *
-                </span>
+                    <BookOpen size={16} />{uiT(" Curso *")}</span>
 
                 <select
                     required
@@ -174,7 +171,7 @@ export default function AcademicTaskForm({
                         Number(e.target.value)
                     )}
                 >
-                    <option value="">Selecciona un curso</option>
+                    <option value="">{uiT("Selecciona un curso")}</option>
 
                     {courses.map(course => (
                         <option key={course.id} value={course.id}>
@@ -186,12 +183,11 @@ export default function AcademicTaskForm({
 
             <label className="form-field">
                 <span>
-                    <FileText size={16} /> Descripción
-                </span>
+                    <FileText size={16} />{uiT(" Descripción")}</span>
 
                 <textarea
                     rows={4}
-                    placeholder="Indicaciones, temas o detalles..."
+                    placeholder={uiT("Indicaciones, temas o detalles...")}
                     value={form.description}
                     onChange={e =>
                         update('description', e.target.value)
@@ -202,8 +198,7 @@ export default function AcademicTaskForm({
             <div className="form-grid">
                 <label className="form-field">
                     <span>
-                        <CalendarDays size={16} /> Fecha *
-                    </span>
+                        <CalendarDays size={16} />{uiT(" Fecha *")}</span>
 
                     <input
                         type="date"
@@ -217,8 +212,7 @@ export default function AcademicTaskForm({
 
                 <label className="form-field">
                     <span>
-                        <Clock size={16} /> Hora
-                    </span>
+                        <Clock size={16} />{uiT(" Hora")}</span>
 
                     <input
                         type="time"
@@ -232,11 +226,10 @@ export default function AcademicTaskForm({
 
             <label className="form-field">
                 <span>
-                    <MapPin size={16} /> Ubicación
-                </span>
+                    <MapPin size={16} />{uiT(" Ubicación")}</span>
 
                 <input
-                    placeholder="Aula, plataforma o lugar"
+                    placeholder={uiT("Aula, plataforma o lugar")}
                     value={form.location}
                     onChange={e =>
                         update('location', e.target.value)
@@ -246,8 +239,7 @@ export default function AcademicTaskForm({
 
             <label className="form-field">
                 <span>
-                    <Flag size={16} /> Prioridad
-                </span>
+                    <Flag size={16} />{uiT(" Prioridad")}</span>
 
                 <select
                     value={form.priority}
@@ -255,16 +247,15 @@ export default function AcademicTaskForm({
                         update('priority', e.target.value)
                     }
                 >
-                    <option value="low">Baja</option>
+                    <option value="low">{uiT("Baja")}</option>
                     <option value="normal">Normal</option>
-                    <option value="high">Alta</option>
+                    <option value="high">{uiT("Alta")}</option>
                 </select>
             </label>
 
             <div className="form-field">
                 <span>
-                    <Bell size={16} /> Recordatorios
-                </span>
+                    <Bell size={16} />{uiT(" Recordatorios")}</span>
 
                 <div className="reminder-grid">
                     {reminderOptions.map(option => (
@@ -292,10 +283,7 @@ export default function AcademicTaskForm({
                 </div>
 
                 {!form.dueTime && (
-                    <p className="form-hint">
-                        Sin una hora indicada, los recordatorios
-                        utilizarán las 9:00 a. m. como referencia.
-                    </p>
+                    <p className="form-hint">{uiT("Sin una hora indicada, los recordatorios utilizarán las 9:00 a. m. como referencia.")}</p>
                 )}
             </div>
 
@@ -303,12 +291,9 @@ export default function AcademicTaskForm({
                 <CalendarDays size={22} />
 
                 <div>
-                    <strong>Sincronización con tu agenda</strong>
+                    <strong>{uiT("Sincronización con tu agenda")}</strong>
 
-                    <p>
-                        Esta actividad también aparecerá
-                        automáticamente en tu calendario personal.
-                    </p>
+                    <p>{uiT("Esta actividad también aparecerá automáticamente en tu calendario personal.")}</p>
                 </div>
             </div>
 
@@ -325,7 +310,7 @@ export default function AcademicTaskForm({
             >
                 <Check size={19} />
 
-                {saving ? 'Guardando...' : 'Guardar actividad'}
+                {saving ? uiT('Guardando...') : uiT('Guardar actividad')}
             </button>
 
             <button
@@ -334,9 +319,7 @@ export default function AcademicTaskForm({
                 onClick={onCancel}
                 disabled={saving}
             >
-                <ArrowLeft size={18} />
-                Cancelar
-            </button>
+                <ArrowLeft size={18} />{uiT("Cancelar")}</button>
         </motion.form>
     );
 }

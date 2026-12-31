@@ -1,3 +1,4 @@
+import { uiT, uiFmt, uiLocale } from "../services/i18n";
 import { useEffect, useState, useRef } from 'react';
 import {
     Camera,
@@ -47,7 +48,7 @@ function formatMomentDate(value) {
 
     if (Number.isNaN(date.getTime())) return 'Sin fecha';
 
-    return date.toLocaleDateString('es-PE', {
+    return date.toLocaleDateString(uiLocale(), {
         day: 'numeric',
         month: 'long',
         year: 'numeric'
@@ -313,8 +314,8 @@ export default function SharedMoments({
                 </div>
 
                 <div className="shared-moments-heading">
-                    <h3>Recuerdos compartidos</h3>
-                    <p>Momentos de nuestra historia</p>
+                    <h3>{uiT("Recuerdos compartidos")}</h3>
+                    <p>{uiT("Momentos de nuestra historia")}</p>
                 </div>
 
                 <button
@@ -326,7 +327,7 @@ export default function SharedMoments({
                         showForm ||
                         Boolean(editingMomentId)
                     }
-                    aria-label="Actualizar recuerdos"
+                    aria-label={uiT("Actualizar recuerdos")}
                 >
                     <RefreshCw
                         size={19}
@@ -348,16 +349,16 @@ export default function SharedMoments({
             {conflictChoice && (
                 <ConfirmDialog
                     open={true}
-                    title="Resolver conflicto"
+                    title={uiT("Resolver conflicto")}
                     message={
                         conflictChoice.decision === 'copy'
-                            ? 'Se conservará el recuerdo original y tus cambios de texto se guardarán en otro recuerdo.'
-                            : 'Tus cambios locales serán descartados y se conservará la versión compartida.'
+                            ? uiT('Se conservará el recuerdo original y tus cambios de texto se guardarán en otro recuerdo.')
+                            : uiT('Tus cambios locales serán descartados y se conservará la versión compartida.')
                     }
                     confirmText={
                         conflictChoice.decision === 'copy'
-                            ? 'Guardar copia'
-                            : 'Conservar versión compartida'
+                            ? uiT('Guardar copia')
+                            : uiT('Conservar versión compartida')
                     }
                     danger={conflictChoice.decision !== 'copy'}
                     onConfirm={resolveConflict}
@@ -370,7 +371,7 @@ export default function SharedMoments({
                     {conflictChoice.operation.payload && (
                         <div className="moment-pending-entry">
 
-                            <small>Tu cambio local</small>
+                            <small>{uiT("Tu cambio local")}</small>
 
                             <strong>
                                 {conflictChoice.operation.payload.title}
@@ -388,7 +389,7 @@ export default function SharedMoments({
             {pendingOperations.length > 0 && (
                 <div className="moment-pending-panel">
 
-                    <strong>Cambios sin sincronizar</strong>
+                    <strong>{uiT("Cambios sin sincronizar")}</strong>
 
                     {pendingOperations.map(op => (
                         <div
@@ -400,13 +401,13 @@ export default function SharedMoments({
                                     moments.find(
                                         moment => moment.id === op.entityId
                                     )?.title ||
-                                    'Recuerdo pendiente'}
+                                    uiT('Recuerdo pendiente')}
                             </span>
 
                             <small>
                                 {op.status === 'conflict'
-                                    ? 'Requiere revisión'
-                                    : 'Pendiente de sincronización'}
+                                    ? uiT('Requiere revisión')
+                                    : uiT('Pendiente de sincronización')}
                             </small>
 
                             {op.status === 'conflict' && (
@@ -419,9 +420,7 @@ export default function SharedMoments({
                                             operation: op,
                                             decision: 'server'
                                         })}
-                                    >
-                                        Conservar versión compartida
-                                    </button>
+                                    >{uiT("Conservar versión compartida")}</button>
 
                                     {op.payload && (
                                         <button
@@ -431,9 +430,7 @@ export default function SharedMoments({
                                                 operation: op,
                                                 decision: 'copy'
                                             })}
-                                        >
-                                            Guardar mis cambios como copia
-                                        </button>
+                                        >{uiT("Guardar mis cambios como copia")}</button>
                                     )}
 
                                 </div>
@@ -447,9 +444,7 @@ export default function SharedMoments({
                         onClick={refreshMoments}
                         disabled={showForm || Boolean(editingMomentId)}
                     >
-                        <RefreshCw size={15} />
-                        Reintentar sincronización
-                    </button>
+                        <RefreshCw size={15} />{uiT("Reintentar sincronización")}</button>
 
                 </div>
             )}
@@ -474,12 +469,10 @@ export default function SharedMoments({
                 }
                 onClick={() => setShowForm(true)}
             >
-                <Plus size={19} />
-                Nuevo recuerdo
-            </button>
+                <Plus size={19} />{uiT("Nuevo recuerdo")}</button>
 
             {showForm && (
-                <SharedEditorCard title="Nuevo recuerdo">
+                <SharedEditorCard title={uiT("Nuevo recuerdo")}>
 
                     <SharedMomentForm
                         accountId={accountId}
@@ -512,7 +505,7 @@ export default function SharedMoments({
             {loading ? (
 
                 <div className="shared-moments-empty">
-                    <p>Cargando nuestros recuerdos...</p>
+                    <p>{uiT("Cargando nuestros recuerdos...")}</p>
                 </div>
 
             ) : result.error ? (
@@ -529,11 +522,9 @@ export default function SharedMoments({
                 <div className="shared-moments-empty">
                     <Heart size={36} />
 
-                    <h4>Nuestra historia comienza aquí</h4>
+                    <h4>{uiT("Nuestra historia comienza aquí")}</h4>
 
-                    <p>
-                        Todavía no tienen recuerdos compartidos.
-                    </p>
+                    <p>{uiT("Todavía no tienen recuerdos compartidos.")}</p>
                 </div>
 
             ) : (
@@ -542,8 +533,8 @@ export default function SharedMoments({
 
                     {visibleMoments.length === 0 && (
                         <div className="shared-moments-empty">
-                            <h4>No encontramos recuerdos</h4>
-                            <p>Prueba con otra búsqueda o cambia las fechas.</p>
+                            <h4>{uiT("No encontramos recuerdos")}</h4>
+                            <p>{uiT("Prueba con otra búsqueda o cambia las fechas.")}</p>
                         </div>
                     )}
 
@@ -560,7 +551,7 @@ export default function SharedMoments({
                             </div>
 
                             <h4>
-                                {moment.title || 'Sin título'}
+                                {moment.title || uiT('Sin título')}
                             </h4>
 
                             {moment.description && (
@@ -598,8 +589,8 @@ export default function SharedMoments({
                                 <Heart size={13} />
 
                                 {moment.author_id === accountId
-                                    ? 'Compartido por ti'
-                                    : `Compartido por ${partnerName}`}
+                                    ? uiT('Compartido por ti')
+                                    : uiFmt("Compartido por {{0}}",(partnerName))}
                             </div>
 
                             {moment.author_id === accountId &&
@@ -619,9 +610,7 @@ export default function SharedMoments({
                                                     setEditingMomentId(moment.id)
                                                 }
                                             >
-                                                <Pencil size={15} />
-                                                Editar
-                                            </button>
+                                                <Pencil size={15} />{uiT("Editar")}</button>
 
                                             <SharedMomentDelete
                                                 moment={moment}
@@ -645,7 +634,7 @@ export default function SharedMoments({
 
                                         {editingMomentId === moment.id && (
 
-                                            <SharedEditorCard title="Editar recuerdo">
+                                            <SharedEditorCard title={uiT("Editar recuerdo")}>
 
                                                 <SharedMomentForm
                                                     key={`edit-${moment.id}`}

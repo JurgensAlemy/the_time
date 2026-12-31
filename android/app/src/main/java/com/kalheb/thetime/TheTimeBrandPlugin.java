@@ -2,6 +2,8 @@ package com.kalheb.thetime;
 
 import android.content.ComponentName;
 import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
 import android.content.pm.PackageManager;
 import android.os.Build;
 import com.getcapacitor.JSObject;
@@ -21,6 +23,26 @@ public class TheTimeBrandPlugin extends Plugin {
         int state = pm.getComponentEnabledSetting(component);
         return state == PackageManager.COMPONENT_ENABLED_STATE_ENABLED
             || (state == PackageManager.COMPONENT_ENABLED_STATE_DEFAULT && index == 0);
+    }
+
+    // Only open a release asset of this project in the system browser.
+    @PluginMethod
+    public void openUpdateDownload(PluginCall call) {
+        String version = call.getString("version", "");
+        if (!version.matches("[0-9]+\\.[0-9]+\\.[0-9]+")) {
+            call.reject("Versión de actualización no válida.");
+            return;
+        }
+        String url = "https://github.com/JurgensAlemy/the_time/releases/download/v"
+            + version + "/TheTime-" + version + ".apk";
+        try {
+            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+            intent.addCategory(Intent.CATEGORY_BROWSABLE);
+            getActivity().startActivity(intent);
+            call.resolve();
+        } catch (Exception e) {
+            call.reject("No se pudo abrir la descarga en el navegador.", e);
+        }
     }
 
     @PluginMethod

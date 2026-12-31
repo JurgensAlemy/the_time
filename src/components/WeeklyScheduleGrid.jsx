@@ -1,3 +1,4 @@
+import { uiT, uiFmt } from "../services/i18n";
 import { CalendarDays, Clock, MapPin } from 'lucide-react';
 import { motion } from 'motion/react';
 
@@ -42,13 +43,13 @@ function getClassLayout(item, schedules) {
 }
 
 const days = [
-    { id: 1, name: 'Lunes', short: 'Lun' },
-    { id: 2, name: 'Martes', short: 'Mar' },
-    { id: 3, name: 'Miércoles', short: 'Mié' },
-    { id: 4, name: 'Jueves', short: 'Jue' },
-    { id: 5, name: 'Viernes', short: 'Vie' },
-    { id: 6, name: 'Sábado', short: 'Sáb' },
-    { id: 0, name: 'Domingo', short: 'Dom' }
+    { id: 1, name: uiT('Lunes'), short: 'Lun' },
+    { id: 2, name: uiT('Martes'), short: 'Mar' },
+    { id: 3, name: uiT('Miércoles'), short: 'Mié' },
+    { id: 4, name: uiT('Jueves'), short: 'Jue' },
+    { id: 5, name: uiT('Viernes'), short: 'Vie' },
+    { id: 6, name: uiT('Sábado'), short: 'Sáb' },
+    { id: 0, name: uiT('Domingo'), short: 'Dom' }
 ];
 
 export default function WeeklyScheduleGrid({
@@ -96,16 +97,16 @@ export default function WeeklyScheduleGrid({
                 <CalendarDays size={22} />
 
                 <div>
-                    <h3>Tu semana de un vistazo</h3>
-                    <p>Consulta la distribución de tus clases.</p>
+                    <h3>{uiT("Tu semana de un vistazo")}</h3>
+                    <p>{uiT("Consulta la distribución de tus clases.")}</p>
                 </div>
             </div>
 
             {validSchedules.length === 0 ? (
                 <div className="wsg-empty">
                     <CalendarDays size={38} />
-                    <h4>Tu semana está libre</h4>
-                    <p>Registra una clase para visualizarla aquí.</p>
+                    <h4>{uiT("Tu semana está libre")}</h4>
+                    <p>{uiT("Registra una clase para visualizarla aquí.")}</p>
                 </div>
             ) : (
                 <>
@@ -126,7 +127,7 @@ export default function WeeklyScheduleGrid({
                                         <strong>{day.short}</strong>
 
                                         {day.id === today && (
-                                            <small>Hoy</small>
+                                            <small>{uiT("Hoy")}</small>
                                         )}
                                     </div>
                                 ))}
@@ -190,7 +191,7 @@ export default function WeeklyScheduleGrid({
                                                         key={item.id}
                                                         className={`wsg-class ${height < 65 ? 'compact' : ''}`}
                                                         onClick={() => onSelect?.(item)}
-                                                        aria-label={`${course?.name || item.course}, ${item.startTime} a ${item.endTime}`}
+                                                        aria-label={uiFmt("{{0}}, {{1}} a {{2}}",(course?.name || item.course),(item.startTime),(item.endTime))}
                                                         style={{
                                                             ...getClassLayout(item, validSchedules),
                                                             top: top + 2,
@@ -222,10 +223,7 @@ export default function WeeklyScheduleGrid({
                         </div>
                     </div>
 
-                    <p className="wsg-hint">
-                        Desliza horizontalmente para ver toda la semana.
-                        Toca una clase para consultar sus detalles.
-                    </p>
+                    <p className="wsg-hint">{uiT("Desliza horizontalmente para ver toda la semana. Toca una clase para consultar sus detalles.")}</p>
 
                     <div className="wsg-legend">
                         {courses

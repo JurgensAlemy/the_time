@@ -9,6 +9,9 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'dist-pwa');
 const templates = path.join(root, 'scripts', 'thetime-pwa');
 const prefix = '[The Time PWA]';
+const release = JSON.parse(fs.readFileSync(path.join(root,'src/config/release.json'),'utf8'));
+const semver = /^\d+\.\d+\.\d+$/;
+if(!semver.test(release.pwaVersion)||!semver.test(release.publishedAndroidVersion))throw new Error('Versión no válida en src/config/release.json');
 const blocked = /(?:^|\/)(?:\.env(?:\.|$)|google-services\.json|service[-_]?account[^/]*\.json|jk-model(?:\/|$)|jk-asr(?:\/|$)|jk-voice(?:\/|$))|\.(?:gguf|onnx|apk|aab|jks|keystore|pem|p12|key)$/i;
 const allowed = /\.(?:html|js|mjs|css|json|webmanifest|png|jpe?g|webp|gif|svg|ico|woff2?|ttf|otf|wasm|mp3|wav|ogg|mp4)$/i;
 
@@ -32,6 +35,7 @@ export function preparePwaOutput(dir = out, source = templates) {
   const head = [
     '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
     '<meta name="theme-color" content="#111019">',
+    '<meta name="the-time-version" content="'+release.pwaVersion+'">',
     '<meta name="apple-mobile-web-app-capable" content="yes">',
     '<meta name="mobile-web-app-capable" content="yes">',
     '<meta name="apple-mobile-web-app-title" content="The Time">',
@@ -71,6 +75,10 @@ export function preparePwaOutput(dir = out, source = templates) {
   const urls=assets.map(f=>'/'+f.split('/').map(encodeURIComponent).join('/'));
   const sw=worker.replace('__THE_TIME_CACHE_VERSION__',JSON.stringify(version)).replace('__THE_TIME_STATIC_ASSETS__',JSON.stringify(urls));
   fs.writeFileSync(path.join(dir,'sw.js'),sw,'utf8');
+  // The digest is computed before inserting it in index.html to avoid a hash cycle.
+  fs.writeFileSync(index,html.replace(/<\/head\s*>/i,'<meta name="the-time-build" content="'+version+'">\n</head>'),'utf8');
+  // Deliberately excluded from the precache: always query the live deployment.
+  fs.writeFileSync(path.join(dir,'the-time-version.json'),JSON.stringify({version:release.pwaVersion,build:version})+'\n','utf8');
   console.log(prefix,'Salida instalable:',dir);
   console.log(prefix,assets.length,'archivos estáticos ·', (total/1024/1024).toFixed(2),'MiB de precaché · versión',version);
   return {version,urls,total};
@@ -89,6 +97,10 @@ function build() {
   const portalTarget = path.join(out, 'descargar');
   if (fs.existsSync(portalTarget)) throw new Error('Colisión: dist-pwa/descargar ya existe.');
   fs.cpSync(path.join(root, 'scripts', 'thetime-descargas'), portalTarget, { recursive: true, errorOnExist: true, force: false });
+  // The portal keeps the last APK that actually exists until the maintainer changes this value.
+  const portalIndex=path.join(portalTarget,'index.html');
+  const portalHtml=fs.readFileSync(portalIndex,'utf8').replaceAll('1.0.1',release.publishedAndroidVersion);
+  fs.writeFileSync(portalIndex,portalHtml,'utf8');
   console.log(prefix, 'Portal de descarga: /descargar/index.html');
 }
 if (process.argv[1] && path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){

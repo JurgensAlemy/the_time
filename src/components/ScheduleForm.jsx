@@ -1,3 +1,4 @@
+import { uiT } from "../services/i18n";
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 
@@ -19,8 +20,8 @@ const reminderOptions = [
     { value: 5, label: '5 min' },
     { value: 15, label: '15 min' },
     { value: 30, label: '30 min' },
-    { value: 60, label: '1 hora' },
-    { value: 120, label: '2 horas' }
+    { value: 60, label: uiT('1 hora') },
+    { value: 120, label: uiT('2 horas') }
 ];
 
 export default function ScheduleForm({
@@ -91,24 +92,24 @@ export default function ScheduleForm({
         setError('');
 
         if (!selectedCourse) {
-            setError('Selecciona un curso.');
+            setError(uiT('Selecciona un curso.'));
             return;
         }
 
         if (!startTime || !endTime) {
-            setError('Selecciona las horas de inicio y fin.');
+            setError(uiT('Selecciona las horas de inicio y fin.'));
             return;
         }
 
         if (endTime <= startTime) {
             setError(
-                'La hora final debe ser posterior a la inicial.'
+                uiT('La hora final debe ser posterior a la inicial.')
             );
             return;
         }
 
         if (reminderEnabled && reminders.length === 0) {
-            setError('Selecciona al menos un recordatorio.');
+            setError(uiT('Selecciona al menos un recordatorio.'));
             return;
         }
 
@@ -137,7 +138,7 @@ export default function ScheduleForm({
             setConfirming(false);
         } catch (error) {
             setError(
-                error.message || 'No se pudo guardar el horario.'
+                error.message || uiT('No se pudo guardar el horario.')
             );
 
             setConfirming(false);
@@ -163,17 +164,17 @@ export default function ScheduleForm({
 
                 <div>
                     <h2>
-                        {initialData ? 'Editar horario' : 'Nuevo horario'}
+                        {initialData ? uiT('Editar horario') : uiT('Nuevo horario')}
                     </h2>
 
-                    <p>Organiza tus clases semanales.</p>
+                    <p>{uiT("Organiza tus clases semanales.")}</p>
                 </div>
 
                 <button
                     type="button"
                     className="uf-close"
                     onClick={onCancel}
-                    aria-label="Cerrar formulario"
+                    aria-label={uiT("Cerrar formulario")}
                 >
                     <X size={22} />
                 </button>
@@ -183,23 +184,21 @@ export default function ScheduleForm({
                 <GraduationCap size={23} />
 
                 <div>
-                    <small>CICLO ACADÉMICO</small>
-                    <strong>{cycle?.name || 'Sin ciclo'}</strong>
+                    <small>{uiT("CICLO ACADÉMICO")}</small>
+                    <strong>{cycle?.name || uiT('Sin ciclo')}</strong>
                 </div>
             </div>
 
             <form onSubmit={handleSubmit}>
 
-                <label className="uf-label" htmlFor="schedule-course">
-                    Curso
-                </label>
+                <label className="uf-label" htmlFor="schedule-course">{uiT("Curso")}</label>
 
                 <select
                     id="schedule-course"
                     value={courseId}
                     onChange={event => setCourseId(event.target.value)}
                 >
-                    <option value="">Seleccionar curso</option>
+                    <option value="">{uiT("Seleccionar curso")}</option>
 
                     {courses.map(course => (
                         <option key={course.id} value={course.id}>
@@ -208,7 +207,7 @@ export default function ScheduleForm({
                     ))}
                 </select>
 
-                <div className="uf-label">Día de la semana</div>
+                <div className="uf-label">{uiT("Día de la semana")}</div>
 
                 <div className="sf-days">
                     {weekDays.map(item => (
@@ -230,9 +229,7 @@ export default function ScheduleForm({
                 <div className="uf-date-grid">
                     <div className="uf-field">
                         <label htmlFor="schedule-start">
-                            <Clock size={16} />
-                            Hora de inicio
-                        </label>
+                            <Clock size={16} />{uiT("Hora de inicio")}</label>
 
                         <input
                             id="schedule-start"
@@ -246,9 +243,7 @@ export default function ScheduleForm({
 
                     <div className="uf-field">
                         <label htmlFor="schedule-end">
-                            <Clock size={16} />
-                            Hora de finalización
-                        </label>
+                            <Clock size={16} />{uiT("Hora de finalización")}</label>
 
                         <input
                             id="schedule-end"
@@ -261,7 +256,7 @@ export default function ScheduleForm({
                     </div>
                 </div>
 
-                <div className="uf-label">Modalidad</div>
+                <div className="uf-label">{uiT("Modalidad")}</div>
 
                 <div className="sf-option-grid">
                     <button
@@ -272,9 +267,7 @@ export default function ScheduleForm({
                         }
                         onClick={() => setModality('presential')}
                     >
-                        <Building2 size={23} />
-                        Presencial
-                    </button>
+                        <Building2 size={23} />{uiT("Presencial")}</button>
 
                     <button
                         type="button"
@@ -284,12 +277,10 @@ export default function ScheduleForm({
                         }
                         onClick={() => setModality('virtual')}
                     >
-                        <Monitor size={23} />
-                        Virtual
-                    </button>
+                        <Monitor size={23} />{uiT("Virtual")}</button>
                 </div>
 
-                <div className="uf-label">Tipo de clase</div>
+                <div className="uf-label">{uiT("Tipo de clase")}</div>
 
                 <div className="sf-option-grid">
                     <button
@@ -300,9 +291,7 @@ export default function ScheduleForm({
                         }
                         onClick={() => setClassType('theory')}
                     >
-                        <BookOpen size={23} />
-                        Teoría
-                    </button>
+                        <BookOpen size={23} />{uiT("Teoría")}</button>
 
                     <button
                         type="button"
@@ -312,9 +301,7 @@ export default function ScheduleForm({
                         }
                         onClick={() => setClassType('practice')}
                     >
-                        <FlaskConical size={23} />
-                        Práctica / Laboratorio
-                    </button>
+                        <FlaskConical size={23} />{uiT("Práctica / Laboratorio")}</button>
                 </div>
 
                 <label
@@ -324,8 +311,8 @@ export default function ScheduleForm({
                     <MapPin size={16} />
 
                     {modality === 'virtual'
-                        ? 'Enlace o plataforma (opcional)'
-                        : 'Aula o salón (opcional)'}
+                        ? uiT('Enlace o plataforma (opcional)')
+                        : uiT('Aula o salón (opcional)')}
                 </label>
 
                 <input
@@ -334,8 +321,8 @@ export default function ScheduleForm({
                     onChange={event => setRoom(event.target.value)}
                     placeholder={
                         modality === 'virtual'
-                            ? 'Ej. Zoom, Meet, Teams...'
-                            : 'Ej. Aula A-305'
+                            ? uiT('Ej. Zoom, Meet, Teams...')
+                            : uiT('Ej. Aula A-305')
                     }
                 />
 
@@ -345,17 +332,15 @@ export default function ScheduleForm({
                     </div>
 
                     <div className="uf-option-info">
-                        <h3>Recordatorios de clase</h3>
+                        <h3>{uiT("Recordatorios de clase")}</h3>
 
-                        <p>
-                            Configura avisos antes de cada clase.
-                        </p>
+                        <p>{uiT("Configura avisos antes de cada clase.")}</p>
                     </div>
 
                     <button
                         type="button"
                         role="switch"
-                        aria-label="Recordatorios de clase"
+                        aria-label={uiT("Recordatorios de clase")}
                         aria-checked={reminderEnabled}
                         className={`uf-switch ${reminderEnabled ? 'active' : ''
                             }`}
@@ -375,7 +360,7 @@ export default function ScheduleForm({
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0 }}
                         >
-                            <p>¿Con cuánto tiempo de anticipación?</p>
+                            <p>{uiT("¿Con cuánto tiempo de anticipación?")}</p>
 
                             <div className="sf-reminder-options">
                                 {reminderOptions.map(option => (
@@ -399,18 +384,13 @@ export default function ScheduleForm({
                                 ))}
                             </div>
 
-                            <small>
-                                Recibirás notificaciones antes de cada clase
-                                durante el ciclo académico activo.
-                                Los avisos requieren permisos de notificación
-                                en tu dispositivo móvil.
-                            </small>
+                            <small>{uiT("Recibirás notificaciones antes de cada clase durante el ciclo académico activo. Los avisos requieren permisos de notificación en tu dispositivo móvil.")}</small>
                         </motion.div>
                     )}
                 </AnimatePresence>
 
                 <div className="uf-course-preview">
-                    <small>VISTA PREVIA DE LA CLASE</small>
+                    <small>{uiT("VISTA PREVIA DE LA CLASE")}</small>
 
                     <div className="uf-course-preview-content">
                         <div className="uf-course-preview-icon">
@@ -419,7 +399,7 @@ export default function ScheduleForm({
 
                         <div>
                             <h3>
-                                {selectedCourse?.name || 'Selecciona un curso'}
+                                {selectedCourse?.name || uiT('Selecciona un curso')}
                             </h3>
 
                             <p>
@@ -432,12 +412,12 @@ export default function ScheduleForm({
 
                             <span>
                                 {modality === 'virtual'
-                                    ? 'Virtual'
-                                    : 'Presencial'}
+                                    ? uiT('Virtual')
+                                    : uiT('Presencial')}
                                 {' · '}
                                 {classType === 'theory'
-                                    ? 'Teoría'
-                                    : 'Práctica'}
+                                    ? uiT('Teoría')
+                                    : uiT('Práctica')}
                             </span>
                         </div>
                     </div>
@@ -451,8 +431,8 @@ export default function ScheduleForm({
                     <Save size={19} />
 
                     {initialData
-                        ? 'Guardar cambios'
-                        : 'Guardar horario'}
+                        ? uiT('Guardar cambios')
+                        : uiT('Guardar horario')}
                 </button>
             </form>
 
@@ -468,7 +448,7 @@ export default function ScheduleForm({
                             className="uf-dialog"
                             role="dialog"
                             aria-modal="true"
-                            aria-label="Confirmar horario"
+                            aria-label={uiT("Confirmar horario")}
                             initial={{ scale: 0.9 }}
                             animate={{ scale: 1 }}
                         >
@@ -478,8 +458,8 @@ export default function ScheduleForm({
 
                             <h3>
                                 {initialData
-                                    ? '¿Guardar los cambios?'
-                                    : '¿Registrar esta clase?'}
+                                    ? uiT('¿Guardar los cambios?')
+                                    : uiT('¿Registrar esta clase?')}
                             </h3>
 
                             <p>{selectedCourse?.name}</p>
@@ -494,15 +474,13 @@ export default function ScheduleForm({
                                 <button
                                     disabled={saving}
                                     onClick={() => setConfirming(false)}
-                                >
-                                    Cancelar
-                                </button>
+                                >{uiT("Cancelar")}</button>
 
                                 <button
                                     disabled={saving}
                                     onClick={confirmSave}
                                 >
-                                    {saving ? 'Guardando...' : 'Confirmar'}
+                                    {saving ? uiT('Guardando...') : uiT('Confirmar')}
                                 </button>
                             </div>
                         </motion.div>

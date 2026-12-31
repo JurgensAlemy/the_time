@@ -1,3 +1,4 @@
+import { uiT } from "../services/i18n";
 import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
@@ -58,7 +59,7 @@ export default function ConfirmDialog({
                         <button
                             type="button"
                             className="cd-close"
-                            aria-label="Cerrar"
+                            aria-label={uiT("Cerrar")}
                             onClick={onCancel}
                         >
                             <X size={20} />

@@ -1,3 +1,4 @@
+import { uiT } from "../services/i18n";
 import { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import {
@@ -15,22 +16,22 @@ import '../styles/global-search.css';
 
 const groups = {
     agenda: {
-        label: 'Mi agenda',
+        label: uiT('Mi agenda'),
         icon: CalendarDays,
         color: 'var(--accent)'
     },
     notes: {
-        label: 'Mis notas',
+        label: uiT('Mis notas'),
         icon: StickyNote,
         color: '#fbbf24'
     },
     studies: {
-        label: 'Mis estudios',
+        label: uiT('Mis estudios'),
         icon: GraduationCap,
         color: '#60a5fa'
     },
     special: {
-        label: 'Persona especial',
+        label: uiT('Persona especial'),
         icon: Heart,
         color: 'var(--special-accent)'
     }
@@ -97,7 +98,7 @@ export default function GlobalSearch({
                 }
             } catch (err) {
                 if (!cancelled) {
-                    setError('No se pudo realizar la búsqueda.');
+                    setError(uiT('No se pudo realizar la búsqueda.'));
                     console.error(err);
                 }
             } finally {
@@ -132,16 +133,11 @@ export default function GlobalSearch({
                     <Search size={30} />
                 </div>
 
-                <span className="gs-eyebrow">
-                    TODO EN UN SOLO LUGAR
-                </span>
+                <span className="gs-eyebrow">{uiT("TODO EN UN SOLO LUGAR")}</span>
 
-                <h2>Encuentra lo que buscas.</h2>
+                <h2>{uiT("Encuentra lo que buscas.")}</h2>
 
-                <p>
-                    Tus actividades, ideas y recuerdos,
-                    siempre a tu alcance.
-                </p>
+                <p>{uiT("Tus actividades, ideas y recuerdos, siempre a tu alcance.")}</p>
             </div>
 
             <div className="gs-search-box">
@@ -149,8 +145,8 @@ export default function GlobalSearch({
 
                 <input
                     type="search"
-                    aria-label="Buscar en The Time"
-                    placeholder="¿Qué estás buscando?"
+                    aria-label={uiT("Buscar en The Time")}
+                    placeholder={uiT("¿Qué estás buscando?")}
                     value={query}
                     onChange={e => setQuery(e.target.value)}
                 />
@@ -158,7 +154,7 @@ export default function GlobalSearch({
                 {query && (
                     <button
                         type="button"
-                        aria-label="Limpiar búsqueda"
+                        aria-label={uiT("Limpiar búsqueda")}
                         onClick={() => setQuery('')}
                     >
                         <X size={19} />
@@ -186,7 +182,7 @@ export default function GlobalSearch({
 
             {!query.trim() ? (
                 <div className="gs-discover">
-                    <h3>Explora tus espacios</h3>
+                    <h3>{uiT("Explora tus espacios")}</h3>
 
                     <div className="gs-discover-grid">
                         {Object.entries(groups)
@@ -218,16 +214,14 @@ export default function GlobalSearch({
                                                 : group.label}
                                         </strong>
 
-                                        <span>Buscar en este espacio</span>
+                                        <span>{uiT("Buscar en este espacio")}</span>
                                     </button>
                                 );
                             })}
                     </div>
 
                     <p className="gs-private">
-                        <LockKeyhole size={14} />
-                        Tus búsquedas se realizan en tu dispositivo.
-                    </p>
+                        <LockKeyhole size={14} />{uiT("Tus búsquedas se realizan en tu dispositivo.")}</p>
                 </div>
             ) : loading ? (
                 <div className="gs-empty" role="status">
@@ -235,30 +229,27 @@ export default function GlobalSearch({
                         size={34}
                         className="gs-spinner"
                     />
-                    <h3>Buscando...</h3>
-                    <p>Explorando tus espacios.</p>
+                    <h3>{uiT("Buscando...")}</h3>
+                    <p>{uiT("Explorando tus espacios.")}</p>
                 </div>
             ) : error ? (
                 <div className="gs-empty" role="alert">
                     <SearchX size={38} />
-                    <h3>Algo salió mal</h3>
+                    <h3>{uiT("Algo salió mal")}</h3>
                     <p>{error}</p>
                 </div>
             ) : results.length === 0 ? (
                 <div className="gs-empty">
                     <SearchX size={38} />
-                    <h3>No encontramos resultados</h3>
-                    <p>
-                        Prueba con otras palabras o cambia el filtro.
-                    </p>
+                    <h3>{uiT("No encontramos resultados")}</h3>
+                    <p>{uiT("Prueba con otras palabras o cambia el filtro.")}</p>
                 </div>
             ) : (
                 <div className="gs-results">
                     <div className="gs-result-count">
-                        <strong>Resultados</strong>
+                        <strong>{uiT("Resultados")}</strong>
                         <span>
-                            {results.length} coincidencia(s)
-                        </span>
+                            {results.length}{uiT(" coincidencia(s)")}</span>
                     </div>
 
                     {groupedResults.map(group => {
@@ -309,13 +300,11 @@ export default function GlobalSearch({
                                         <div className="gs-result-content">
                                             <span className="gs-result-type">
                                                 {item.label}
-                                                {item.archived && ' · Archivado'}
+                                                {item.archived && uiT(' · Archivado')}
                                             </span>
 
                                             {item.archived && (
-                                                <small>
-                                                    Restaura este registro desde Almacenamiento.
-                                                </small>
+                                                <small>{uiT("Restaura este registro desde Almacenamiento.")}</small>
                                             )}
 
                                             <strong>{item.title}</strong>

@@ -1,3 +1,4 @@
+import { uiT } from "../services/i18n";
 import {
     useCallback,
     useEffect,
@@ -72,7 +73,7 @@ export default function SharedMomentFeedback({
             <button
                 type="button"
                 onClick={onClose}
-                aria-label="Cerrar aviso"
+                aria-label={uiT("Cerrar aviso")}
             >
                 <X size={17} />
             </button>

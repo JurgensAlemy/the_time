@@ -1,3 +1,4 @@
+import { uiT } from "../services/i18n";
 import {
     useEffect,
     useLayoutEffect,
@@ -258,7 +259,7 @@ export default function LetterFlightReader({
             className="tlf-overlay"
             role="dialog"
             aria-modal="true"
-            aria-label="Lectura de carta"
+            aria-label={uiT("Lectura de carta")}
             style={{
                 '--tlf-paper': template.paper,
                 '--tlf-ink': template.ink,
@@ -273,7 +274,7 @@ export default function LetterFlightReader({
                     ref={closeRef}
                     type="button"
                     className="tlf-close"
-                    aria-label="Cerrar carta"
+                    aria-label={uiT("Cerrar carta")}
                     onClick={onClose}
                 >
                     <X size={22} />
@@ -384,7 +385,7 @@ export default function LetterFlightReader({
                             }
                         }}
                         tabIndex={flying ? -1 : 0}
-                        aria-label="Contenido de la carta"
+                        aria-label={uiT("Contenido de la carta")}
                         onScroll={event => {
                             const element =
                                 event.currentTarget;
@@ -420,8 +421,7 @@ export default function LetterFlightReader({
 
                                 <div className="tlf-divider" />
 
-                                <p className="tlf-recipient">
-                                    Para {letter.recipient}:
+                                <p className="tlf-recipient">{uiT("Para ")}{letter.recipient}:
                                 </p>
 
                                 <div
@@ -439,7 +439,7 @@ export default function LetterFlightReader({
 
                                 {phase === 'done' && (
                                     <div className="tlf-signature">
-                                        <span>Con cariño,</span>
+                                        <span>{uiT("Con cariño,")}</span>
                                         <strong>
                                             {letter.sender}
                                         </strong>
@@ -466,13 +466,9 @@ export default function LetterFlightReader({
                         className="tlf-skip"
                         onClick={skipAnimation}
                     >
-                        <FastForward size={16} />
-                        Leer directamente
-                    </button>
+                        <FastForward size={16} />{uiT("Leer directamente")}</button>
                 ) : (
-                    <span>
-                        Desliza el papel para seguir leyendo
-                    </span>
+                    <span>{uiT("Desliza el papel para seguir leyendo")}</span>
                 )}
 
             </footer>

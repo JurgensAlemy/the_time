@@ -1,3 +1,4 @@
+import { uiT } from "../services/i18n";
 import { useState, useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
 import {
@@ -85,7 +86,7 @@ export default function MomentForm({
     if (saving || processing) return;
 
     if (!title.trim() || !date) {
-      setError('Completa el título y la fecha.');
+      setError(uiT('Completa el título y la fecha.'));
       return;
     }
 
@@ -103,7 +104,7 @@ export default function MomentForm({
           : 0
       });
     } catch (error) {
-      setError('No se pudo guardar el recuerdo.');
+      setError(uiT('No se pudo guardar el recuerdo.'));
     } finally {
       setSaving(false);
     }
@@ -120,13 +121,11 @@ export default function MomentForm({
         <div>
           <h2>
             {initialData
-              ? 'Editar recuerdo'
-              : 'Nuevo recuerdo'}
+              ? uiT('Editar recuerdo')
+              : uiT('Nuevo recuerdo')}
           </h2>
 
-          <p>
-            Guarda un pedacito de nuestra historia.
-          </p>
+          <p>{uiT("Guarda un pedacito de nuestra historia.")}</p>
         </div>
 
         <button
@@ -134,7 +133,7 @@ export default function MomentForm({
           className="moment-close"
           onClick={onCancel}
           disabled={saving || processing}
-          aria-label="Cerrar formulario"
+          aria-label={uiT("Cerrar formulario")}
         >
           <X size={22} />
         </button>
@@ -153,7 +152,7 @@ export default function MomentForm({
           <>
             <img
               src={preview}
-              alt="Vista previa del recuerdo"
+              alt={uiT("Vista previa del recuerdo")}
               className="moment-photo-preview"
             />
 
@@ -163,18 +162,14 @@ export default function MomentForm({
                 disabled={processing || saving}
                 onClick={() => fileInput.current.click()}
               >
-                <Camera size={17} />
-                Cambiar
-              </button>
+                <Camera size={17} />{uiT("Cambiar")}</button>
 
               <button
                 type="button"
                 disabled={processing || saving}
                 onClick={() => setPhoto(null)}
               >
-                <X size={17} />
-                Quitar
-              </button>
+                <X size={17} />{uiT("Quitar")}</button>
             </div>
           </>
         ) : (
@@ -195,32 +190,30 @@ export default function MomentForm({
 
             <strong>
               {processing
-                ? 'Preparando fotografía...'
-                : 'Agregar fotografía'}
+                ? uiT('Preparando fotografía...')
+                : uiT('Agregar fotografía')}
             </strong>
 
-            <span>
-              Selecciona una imagen de tu galería
-            </span>
+            <span>{uiT("Selecciona una imagen de tu galería")}</span>
           </button>
         )}
       </div>
 
       <label className="moment-field">
-        <span>Título del recuerdo</span>
+        <span>{uiT("Título del recuerdo")}</span>
 
         <input
           type="text"
           value={title}
           onChange={e => setTitle(e.target.value)}
-          placeholder="Ej. Nuestra primera cita"
+          placeholder={uiT("Ej. Nuestra primera cita")}
           maxLength={100}
           required
         />
       </label>
 
       <label className="moment-field">
-        <span>Fecha del recuerdo</span>
+        <span>{uiT("Fecha del recuerdo")}</span>
 
         <input
           type="date"
@@ -231,12 +224,12 @@ export default function MomentForm({
       </label>
 
       <label className="moment-field">
-        <span>Nuestra historia</span>
+        <span>{uiT("Nuestra historia")}</span>
 
         <textarea
           value={description}
           onChange={e => setDescription(e.target.value)}
-          placeholder="¿Qué hizo especial ese día?"
+          placeholder={uiT("¿Qué hizo especial ese día?")}
           rows={5}
           maxLength={3000}
         />
@@ -264,15 +257,13 @@ export default function MomentForm({
         )}
 
         {saving
-          ? 'Guardando...'
+          ? uiT('Guardando...')
           : initialData
-            ? 'Guardar cambios'
-            : 'Guardar recuerdo'}
+            ? uiT('Guardar cambios')
+            : uiT('Guardar recuerdo')}
       </motion.button>
 
-      <p className="moment-form-footer">
-        Cada momento tiene una historia.
-      </p>
+      <p className="moment-form-footer">{uiT("Cada momento tiene una historia.")}</p>
     </motion.form>
   );
 }

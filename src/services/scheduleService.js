@@ -1,3 +1,4 @@
+import { uiT } from './i18n';
 import { db } from './database';
 import {
     scheduleClassNotifications,
@@ -5,13 +6,13 @@ import {
 } from './scheduleNotificationService';
 
 export const weekDays = [
-    { id: 1, name: 'Lunes', short: 'Lun' },
-    { id: 2, name: 'Martes', short: 'Mar' },
-    { id: 3, name: 'Miércoles', short: 'Mié' },
-    { id: 4, name: 'Jueves', short: 'Jue' },
-    { id: 5, name: 'Viernes', short: 'Vie' },
-    { id: 6, name: 'Sábado', short: 'Sáb' },
-    { id: 0, name: 'Domingo', short: 'Dom' }
+    { id: 1, name: uiT('Lunes'), short: uiT('Lun') },
+    { id: 2, name: uiT('Martes'), short: uiT('Mar') },
+    { id: 3, name: uiT('Miércoles'), short: uiT('Mié') },
+    { id: 4, name: uiT('Jueves'), short: uiT('Jue') },
+    { id: 5, name: uiT('Viernes'), short: uiT('Vie') },
+    { id: 6, name: uiT('Sábado'), short: uiT('Sáb') },
+    { id: 0, name: uiT('Domingo'), short: uiT('Dom') }
 ];
 
 async function validateSchedule(data, excludeId = null) {

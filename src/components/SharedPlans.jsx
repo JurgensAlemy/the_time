@@ -1,3 +1,4 @@
+import { uiT, uiFmt, uiLocale } from "../services/i18n";
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion } from 'motion/react';
@@ -54,7 +55,7 @@ function formatDate(value) {
     if (!value) return 'Sin fecha objetivo';
 
     return new Date(`${value.slice(0, 10)}T00:00:00`)
-        .toLocaleDateString('es-PE', {
+        .toLocaleDateString(uiLocale(), {
             day: 'numeric',
             month: 'long',
             year: 'numeric'
@@ -102,8 +103,8 @@ export default function SharedPlans({
 }) {
     const isWish = kind === 'wish';
 
-    const singular = isWish ? 'deseo' : 'fecha especial';
-    const plural = isWish ? 'deseos' : 'fechas especiales';
+    const singular = isWish ? uiT('deseo') : uiT('fecha especial');
+    const plural = isWish ? uiT('deseos') : uiT('fechas especiales');
 
     const categories = isWish
         ? wishCategories
@@ -406,7 +407,7 @@ export default function SharedPlans({
             {
                 celebrate: completed,
                 wishTitle: row.title,
-                title: 'Deseo actualizado'
+                title: uiT('Deseo actualizado')
             }
         ).catch(() => { });
     }
@@ -424,7 +425,7 @@ export default function SharedPlans({
                 row,
                 operation: 'delete'
             }),
-            { title: 'Registro eliminado' }
+            { title: uiT('Registro eliminado') }
         ).catch(() => { });
     }
 
@@ -434,7 +435,7 @@ export default function SharedPlans({
                 ...context,
                 planId: op.entityId
             }),
-            { title: 'Cambio deshecho' }
+            { title: uiT('Cambio deshecho') }
         ).catch(() => { });
     }
 
@@ -451,7 +452,7 @@ export default function SharedPlans({
                 planId: operation.entityId,
                 decision
             }),
-            { title: 'Conflicto resuelto' }
+            { title: uiT('Conflicto resuelto') }
         ).catch(() => { });
     }
 
@@ -504,14 +505,14 @@ export default function SharedPlans({
                 <div className="shared-moments-heading">
                     <h3>
                         {isWish
-                            ? 'Nuestros deseos'
-                            : 'Fechas especiales'}
+                            ? uiT('Nuestros deseos')
+                            : uiT('Fechas especiales')}
                     </h3>
 
                     <p>
                         {isWish
-                            ? 'Sueños que queremos cumplir juntos'
-                            : 'Días importantes para los dos'}
+                            ? uiT('Sueños que queremos cumplir juntos')
+                            : uiT('Días importantes para los dos')}
                     </p>
                 </div>
 
@@ -519,7 +520,7 @@ export default function SharedPlans({
                     <button
                         type="button"
                         className="shared-moments-refresh"
-                        aria-label="Actualizar"
+                        aria-label={uiT("Actualizar")}
                         disabled={
                             busy || view.loading || Boolean(form)
                         }
@@ -543,8 +544,8 @@ export default function SharedPlans({
                     <WifiOff size={17} />
 
                     {readOnly || !view.editable
-                        ? 'Copia local · Solo lectura'
-                        : 'Sin conexión · Tus cambios se guardan en este dispositivo.'}
+                        ? uiT('Copia local · Solo lectura')
+                        : uiT('Sin conexión · Tus cambios se guardan en este dispositivo.')}
                 </div>
             )}
 
@@ -553,27 +554,27 @@ export default function SharedPlans({
 
                     <strong>
                         {view.operations.length === 1
-                            ? '1 cambio sin sincronizar'
-                            : `${view.operations.length} cambios sin sincronizar`}
+                            ? uiT('1 cambio sin sincronizar')
+                            : uiFmt("{{0}} cambios sin sincronizar",(view.operations.length))}
                     </strong>
 
                     {view.operations.map(op => (
                         <div key={op.id} className="moment-pending-entry">
 
                             <strong>
-                                {op.title || 'Registro pendiente'}
+                                {op.title || uiT('Registro pendiente')}
                             </strong>
 
                             <small>
                                 {op.status === 'conflict'
-                                    ? 'Requiere revisión'
+                                    ? uiT('Requiere revisión')
                                     : op.attemptedAt
-                                        ? 'Pendiente de confirmación'
+                                        ? uiT('Pendiente de confirmación')
                                         : op.operation === 'create'
-                                            ? 'Creación pendiente'
+                                            ? uiT('Creación pendiente')
                                             : op.operation === 'delete'
-                                                ? 'Eliminación pendiente'
-                                                : 'Edición pendiente'}
+                                                ? uiT('Eliminación pendiente')
+                                                : uiT('Edición pendiente')}
                             </small>
 
                             {op.status === 'conflict' ? (
@@ -589,9 +590,7 @@ export default function SharedPlans({
                                                 decision: 'server'
                                             })
                                         }
-                                    >
-                                        Conservar versión compartida
-                                    </button>
+                                    >{uiT("Conservar versión compartida")}</button>
 
                                     {op.payload && (
                                         <button
@@ -604,9 +603,7 @@ export default function SharedPlans({
                                                     decision: 'copy'
                                                 })
                                             }
-                                        >
-                                            Guardar mis cambios como copia
-                                        </button>
+                                        >{uiT("Guardar mis cambios como copia")}</button>
                                     )}
 
                                 </div>
@@ -617,9 +614,7 @@ export default function SharedPlans({
                                     disabled={actionsDisabled}
                                     onClick={() => undoChange(op)}
                                 >
-                                    <RotateCcw size={15} />
-                                    Deshacer cambio
-                                </button>
+                                    <RotateCcw size={15} />{uiT("Deshacer cambio")}</button>
                             )}
 
                         </div>
@@ -632,9 +627,7 @@ export default function SharedPlans({
                             disabled={actionsDisabled}
                             onClick={refresh}
                         >
-                            <RefreshCw size={15} />
-                            Reintentar sincronización
-                        </button>
+                            <RefreshCw size={15} />{uiT("Reintentar sincronización")}</button>
                     )}
 
                 </div>
@@ -643,8 +636,8 @@ export default function SharedPlans({
             {isWish && (
                 <div className="shared-plan-progress">
                     <div>
-                        <strong>{completedCount} de {view.items.length}</strong>
-                        <span>Deseos cumplidos</span>
+                        <strong>{completedCount}{uiT(" de ")}{view.items.length}</strong>
+                        <span>{uiT("Deseos cumplidos")}</span>
                     </div>
 
                     <strong>{progress}%</strong>
@@ -652,7 +645,7 @@ export default function SharedPlans({
                     <div
                         className="shared-plan-progress-track"
                         role="progressbar"
-                        aria-label="Deseos cumplidos"
+                        aria-label={uiT("Deseos cumplidos")}
                         aria-valuenow={progress}
                         aria-valuemin={0}
                         aria-valuemax={100}
@@ -675,8 +668,8 @@ export default function SharedPlans({
                     <Plus size={19} />
 
                     {isWish
-                        ? 'Nuevo deseo'
-                        : 'Nueva fecha especial'}
+                        ? uiT('Nuevo deseo')
+                        : uiT('Nueva fecha especial')}
                 </button>
             )}
 
@@ -684,10 +677,10 @@ export default function SharedPlans({
                 <SharedEditorCard
                     title={
                         form.row
-                            ? `Editar ${singular}`
+                            ? uiFmt("Editar {{0}}",(singular))
                             : isWish
-                                ? 'Nuevo deseo'
-                                : 'Nueva fecha especial'
+                                ? uiT('Nuevo deseo')
+                                : uiT('Nueva fecha especial')
                     }
                     accent={
                         isWish
@@ -720,8 +713,8 @@ export default function SharedPlans({
                     defaultFilters={DEFAULT_PLAN_FILTERS}
                     categoryOptions={categories}
                     statusOptions={isWish ? [
-                        { id: 'pending', label: 'Pendientes' },
-                        { id: 'completed', label: 'Cumplidos' }
+                        { id: 'pending', label: uiT('Pendientes') },
+                        { id: 'completed', label: uiT('Cumplidos') }
                     ] : []}
                 />
             )}
@@ -733,8 +726,7 @@ export default function SharedPlans({
             )}
 
             {view.loading && !view.items.length && (
-                <p className="shared-moments-empty">
-                    Cargando {plural}...
+                <p className="shared-moments-empty">{uiT("Cargando ")}{plural}...
                 </p>
             )}
 
@@ -745,20 +737,20 @@ export default function SharedPlans({
 
                         <h4>
                             {view.items.length
-                                ? 'Sin resultados'
+                                ? uiT('Sin resultados')
                                 : offline && !view.cachedAt
-                                    ? 'Todavía no hay una copia local'
+                                    ? uiT('Todavía no hay una copia local')
                                     : isWish
-                                        ? 'Todo comienza con un deseo'
-                                        : 'Hay días que merecen recordarse'}
+                                        ? uiT('Todo comienza con un deseo')
+                                        : uiT('Hay días que merecen recordarse')}
                         </h4>
 
                         <p>
                             {view.items.length
-                                ? 'Prueba con otros filtros.'
+                                ? uiT('Prueba con otros filtros.')
                                 : offline && !view.cachedAt
-                                    ? 'Abre este apartado con internet para descargarlo.'
-                                    : `Todavía no tienen ${plural}.`}
+                                    ? uiT('Abre este apartado con internet para descargarlo.')
+                                    : uiFmt("Todavía no tienen {{0}}.",(plural))}
                         </p>
                     </div>
                 )
@@ -813,8 +805,8 @@ export default function SharedPlans({
                                     }`}>
                                     {isWish
                                         ? completed
-                                            ? 'Cumplido'
-                                            : 'Pendiente'
+                                            ? uiT('Cumplido')
+                                            : uiT('Pendiente')
                                         : dateCountdown(row)}
                                 </span>
 
@@ -835,15 +827,12 @@ export default function SharedPlans({
 
                                 {!isWish && row.annual && (
                                     <span>
-                                        <Repeat size={15} />
-                                        Cada año
-                                    </span>
+                                        <Repeat size={15} />{uiT("Cada año")}</span>
                                 )}
 
                                 {!isWish && row.reminder_enabled && (
                                     <span>
-                                        <Bell size={15} />
-                                        Aviso configurado: {row.reminder_time}
+                                        <Bell size={15} />{uiT("Aviso configurado: ")}{row.reminder_time}
                                     </span>
                                 )}
 
@@ -853,12 +842,12 @@ export default function SharedPlans({
                                 <span className="shared-plan-sync-badge">
 
                                     {pending.status === 'conflict'
-                                        ? 'Requiere revisión'
+                                        ? uiT('Requiere revisión')
                                         : pending.operation === 'create'
-                                            ? 'Creación pendiente'
+                                            ? uiT('Creación pendiente')
                                             : pending.operation === 'delete'
-                                                ? 'Eliminación pendiente'
-                                                : 'Edición pendiente'}
+                                                ? uiT('Eliminación pendiente')
+                                                : uiT('Edición pendiente')}
 
                                 </span>
                             )}
@@ -867,8 +856,8 @@ export default function SharedPlans({
                                 <Heart size={13} />
 
                                 {row.author_id === accountId
-                                    ? 'Compartido por ti'
-                                    : `Compartido por ${partnerName}`}
+                                    ? uiT('Compartido por ti')
+                                    : uiFmt("Compartido por {{0}}",(partnerName))}
                             </div>
 
                             {canWrite &&
@@ -888,8 +877,8 @@ export default function SharedPlans({
                                                 }
 
                                                 {completed
-                                                    ? 'Reabrir'
-                                                    : 'Cumplir deseo'}
+                                                    ? uiT('Reabrir')
+                                                    : uiT('Cumplir deseo')}
                                             </button>
                                         )}
 
@@ -898,9 +887,7 @@ export default function SharedPlans({
                                             disabled={actionsDisabled || rowLocked}
                                             onClick={() => setForm({ row })}
                                         >
-                                            <Pencil size={15} />
-                                            Editar
-                                        </button>
+                                            <Pencil size={15} />{uiT("Editar")}</button>
 
                                         <button
                                             type="button"
@@ -908,9 +895,7 @@ export default function SharedPlans({
                                             disabled={actionsDisabled || rowLocked}
                                             onClick={() => setDeleting(row)}
                                         >
-                                            <Trash2 size={15} />
-                                            Eliminar
-                                        </button>
+                                            <Trash2 size={15} />{uiT("Eliminar")}</button>
 
                                         {pending?.status === 'pending' &&
                                             !pending.attemptedAt && (
@@ -920,9 +905,7 @@ export default function SharedPlans({
                                                     disabled={actionsDisabled}
                                                     onClick={() => undoChange(pending)}
                                                 >
-                                                    <RotateCcw size={15} />
-                                                    Deshacer
-                                                </button>
+                                                    <RotateCcw size={15} />{uiT("Deshacer")}</button>
                                             )
                                         }
 
@@ -938,16 +921,16 @@ export default function SharedPlans({
             {conflictChoice && (
                 <ConfirmDialog
                     open={true}
-                    title="Resolver conflicto"
+                    title={uiT("Resolver conflicto")}
                     message={
                         conflictChoice.decision === 'copy'
-                            ? 'Se conservará la versión compartida y tus cambios se guardarán como un nuevo registro.'
-                            : 'Se descartarán tus cambios locales y se conservará la versión compartida.'
+                            ? uiT('Se conservará la versión compartida y tus cambios se guardarán como un nuevo registro.')
+                            : uiT('Se descartarán tus cambios locales y se conservará la versión compartida.')
                     }
                     confirmText={
                         conflictChoice.decision === 'copy'
-                            ? 'Guardar copia'
-                            : 'Conservar versión compartida'
+                            ? uiT('Guardar copia')
+                            : uiT('Conservar versión compartida')
                     }
                     danger={conflictChoice.decision !== 'copy'}
                     onConfirm={resolveConflict}
@@ -955,7 +938,7 @@ export default function SharedPlans({
                 >
                     {conflictChoice.operation.payload && (
                         <div className="moment-pending-entry">
-                            <small>Tu versión local</small>
+                            <small>{uiT("Tu versión local")}</small>
 
                             <strong>
                                 {conflictChoice.operation.payload.title}
@@ -972,9 +955,9 @@ export default function SharedPlans({
             {deleting && (
                 <ConfirmDialog
                     open={true}
-                    title={`Eliminar ${singular}`}
-                    message={`¿Deseas eliminar "${deleting.title}" del espacio compartido?`}
-                    confirmText="Eliminar"
+                    title={uiFmt("Eliminar {{0}}",(singular))}
+                    message={uiFmt("¿Deseas eliminar \"{{0}}\" del espacio compartido?",(deleting.title))}
+                    confirmText={uiT("Eliminar")}
                     onConfirm={confirmDelete}
                     onCancel={() => setDeleting(null)}
                 />
@@ -988,11 +971,11 @@ export default function SharedPlans({
                         animate={{ opacity: 1, scale: 1 }}
                         role="dialog"
                         aria-modal="true"
-                        aria-label="Deseo cumplido"
+                        aria-label={uiT("Deseo cumplido")}
                     >
                         <button
                             type="button"
-                            aria-label="Cerrar celebración"
+                            aria-label={uiT("Cerrar celebración")}
                             onClick={() => setCelebration(null)}
                         >
                             <X size={20} />
@@ -1008,9 +991,9 @@ export default function SharedPlans({
                             <Heart size={58} fill="currentColor" />
                         </motion.div>
 
-                        <h2>¡Lo conseguimos!</h2>
+                        <h2>{uiT("¡Lo conseguimos!")}</h2>
                         <p>{celebration.title}</p>
-                        <small>Un sueño menos, un recuerdo más.</small>
+                        <small>{uiT("Un sueño menos, un recuerdo más.")}</small>
                     </motion.div>
                 </div>,
                 document.body

@@ -1,3 +1,4 @@
+import { uiT } from "../services/i18n";
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 
@@ -42,17 +43,17 @@ export default function CycleForm({
     setError('');
 
     if (!name.trim()) {
-      setError('Escribe el nombre del ciclo académico.');
+      setError(uiT('Escribe el nombre del ciclo académico.'));
       return;
     }
 
     if (!startDate || !endDate) {
-      setError('Selecciona las fechas de inicio y fin.');
+      setError(uiT('Selecciona las fechas de inicio y fin.'));
       return;
     }
 
     if (endDate <= startDate) {
-      setError('La fecha final debe ser posterior a la inicial.');
+      setError(uiT('La fecha final debe ser posterior a la inicial.'));
       return;
     }
 
@@ -77,7 +78,7 @@ export default function CycleForm({
       setConfirming(false);
     } catch (error) {
       setError(
-        error.message || 'No se pudo guardar el ciclo.'
+        error.message || uiT('No se pudo guardar el ciclo.')
       );
 
       setConfirming(false);
@@ -99,41 +100,37 @@ export default function CycleForm({
 
         <div>
           <h2>
-            {initialData ? 'Editar ciclo' : 'Nuevo ciclo'}
+            {initialData ? uiT('Editar ciclo') : uiT('Nuevo ciclo')}
           </h2>
 
-          <p>Organiza una nueva etapa académica.</p>
+          <p>{uiT("Organiza una nueva etapa académica.")}</p>
         </div>
 
         <button
           type="button"
           className="uf-close"
           onClick={onCancel}
-          aria-label="Cerrar formulario"
+          aria-label={uiT("Cerrar formulario")}
         >
           <X size={22} />
         </button>
       </div>
 
       <form onSubmit={handleSubmit}>
-        <label className="uf-label" htmlFor="cycle-name">
-          Nombre del ciclo
-        </label>
+        <label className="uf-label" htmlFor="cycle-name">{uiT("Nombre del ciclo")}</label>
 
         <input
           id="cycle-name"
           value={name}
           onChange={event => setName(event.target.value)}
-          placeholder="Ej. 2027 - I"
+          placeholder={uiT("Ej. 2027 - I")}
           maxLength={60}
         />
 
         <div className="uf-date-grid">
           <div className="uf-field">
             <label htmlFor="cycle-start">
-              <CalendarDays size={16} />
-              Fecha de inicio
-            </label>
+              <CalendarDays size={16} />{uiT("Fecha de inicio")}</label>
 
             <input
               id="cycle-start"
@@ -147,9 +144,7 @@ export default function CycleForm({
 
           <div className="uf-field">
             <label htmlFor="cycle-end">
-              <CalendarDays size={16} />
-              Fecha de finalización
-            </label>
+              <CalendarDays size={16} />{uiT("Fecha de finalización")}</label>
 
             <input
               id="cycle-end"
@@ -163,9 +158,7 @@ export default function CycleForm({
           </div>
         </div>
 
-        <label className="uf-label" htmlFor="cycle-description">
-          Descripción (opcional)
-        </label>
+        <label className="uf-label" htmlFor="cycle-description">{uiT("Descripción (opcional)")}</label>
 
         <textarea
           id="cycle-description"
@@ -173,7 +166,7 @@ export default function CycleForm({
           onChange={event =>
             setDescription(event.target.value)
           }
-          placeholder="Metas, objetivos o información del ciclo..."
+          placeholder={uiT("Metas, objetivos o información del ciclo...")}
           rows={4}
         />
 
@@ -183,18 +176,15 @@ export default function CycleForm({
           </div>
 
           <div className="uf-option-info">
-            <h3>Establecer como ciclo activo</h3>
+            <h3>{uiT("Establecer como ciclo activo")}</h3>
 
-            <p>
-              Utilizar este ciclo para organizar
-              tus próximas clases y actividades.
-            </p>
+            <p>{uiT("Utilizar este ciclo para organizar tus próximas clases y actividades.")}</p>
           </div>
 
           <button
             type="button"
             role="switch"
-            aria-label="Establecer como ciclo activo"
+            aria-label={uiT("Establecer como ciclo activo")}
             aria-checked={active}
             className={`uf-switch ${active ? 'active' : ''}`}
             onClick={() => setActive(previous => !previous)}
@@ -207,10 +197,7 @@ export default function CycleForm({
           <div className="uf-information">
             <GraduationCap size={18} />
 
-            <span>
-              Si tienes otro ciclo activo, dejará de estar
-              activo, pero conservará toda su información.
-            </span>
+            <span>{uiT("Si tienes otro ciclo activo, dejará de estar activo, pero conservará toda su información.")}</span>
           </div>
         )}
 
@@ -222,8 +209,8 @@ export default function CycleForm({
           <Save size={19} />
 
           {initialData
-            ? 'Guardar cambios'
-            : 'Guardar ciclo'}
+            ? uiT('Guardar cambios')
+            : uiT('Guardar ciclo')}
         </button>
       </form>
 
@@ -239,7 +226,7 @@ export default function CycleForm({
               className="uf-dialog"
               role="dialog"
               aria-modal="true"
-              aria-label="Confirmar guardado"
+              aria-label={uiT("Confirmar guardado")}
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
             >
@@ -249,20 +236,15 @@ export default function CycleForm({
 
               <h3>
                 {initialData
-                  ? '¿Guardar los cambios?'
-                  : '¿Crear este ciclo académico?'}
+                  ? uiT('¿Guardar los cambios?')
+                  : uiT('¿Crear este ciclo académico?')}
               </h3>
 
-              <p>
-                Confirma que deseas guardar el ciclo
-                «{name}».
+              <p>{uiT("Confirma que deseas guardar el ciclo «")}{name}».
               </p>
 
               {active && (
-                <p>
-                  Este será tu ciclo activo.
-                  Los ciclos anteriores se conservarán.
-                </p>
+                <p>{uiT("Este será tu ciclo activo. Los ciclos anteriores se conservarán.")}</p>
               )}
 
               <div className="uf-dialog-actions">
@@ -270,16 +252,14 @@ export default function CycleForm({
                   type="button"
                   disabled={saving}
                   onClick={() => setConfirming(false)}
-                >
-                  Cancelar
-                </button>
+                >{uiT("Cancelar")}</button>
 
                 <button
                   type="button"
                   disabled={saving}
                   onClick={confirmSave}
                 >
-                  {saving ? 'Guardando...' : 'Confirmar'}
+                  {saving ? uiT('Guardando...') : uiT('Confirmar')}
                 </button>
               </div>
             </motion.div>

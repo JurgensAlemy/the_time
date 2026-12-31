@@ -1,3 +1,4 @@
+import { uiT } from "../services/i18n";
 import { useState } from 'react';
 import { motion } from 'motion/react';
 import {
@@ -9,11 +10,11 @@ import {
 import '../styles/special-dates.css';
 
 export const specialDateCategories = [
-  { id: 'anniversary', label: 'Aniversario', icon: Heart },
-  { id: 'birthday', label: 'Cumpleaños', icon: Cake },
-  { id: 'romantic', label: 'Romántica', icon: CalendarHeart },
-  { id: 'celebration', label: 'Celebración', icon: Gift },
-  { id: 'other', label: 'Otros', icon: Sparkles }
+  { id: 'anniversary', label: uiT('Aniversario'), icon: Heart },
+  { id: 'birthday', label: uiT('Cumpleaños'), icon: Cake },
+  { id: 'romantic', label: uiT('Romántica'), icon: CalendarHeart },
+  { id: 'celebration', label: uiT('Celebración'), icon: Gift },
+  { id: 'other', label: uiT('Otros'), icon: Sparkles }
 ];
 
 function getToday() {
@@ -67,10 +68,10 @@ export default function SpecialDateForm({
   const [error, setError] = useState('');
 
   const reminderOptions = [
-    { value: 0, label: 'El mismo día' },
-    { value: 1, label: '1 día antes' },
-    { value: 3, label: '3 días antes' },
-    { value: 7, label: '1 semana antes' }
+    { value: 0, label: uiT('El mismo día') },
+    { value: 1, label: uiT('1 día antes') },
+    { value: 3, label: uiT('3 días antes') },
+    { value: 7, label: uiT('1 semana antes') }
   ];
 
   function toggleReminder(value) {
@@ -87,7 +88,7 @@ export default function SpecialDateForm({
     if (saving) return;
 
     if (!title.trim() || !date) {
-      setError('Completa el nombre y la fecha.');
+      setError(uiT('Completa el nombre y la fecha.'));
       return;
     }
 
@@ -95,7 +96,7 @@ export default function SpecialDateForm({
       reminderEnabled &&
       (!reminderDays.length || !reminderTime)
     ) {
-      setError('Configura al menos un recordatorio y su hora.');
+      setError(uiT('Configura al menos un recordatorio y su hora.'));
       return;
     }
 
@@ -114,7 +115,7 @@ export default function SpecialDateForm({
         reminderDays
       });
     } catch {
-      setError('No se pudo guardar la fecha especial.');
+      setError(uiT('No se pudo guardar la fecha especial.'));
     } finally {
       setSaving(false);
     }
@@ -131,11 +132,11 @@ export default function SpecialDateForm({
         <div>
           <h2>
             {initialData
-              ? 'Editar fecha especial'
-              : 'Nueva fecha especial'}
+              ? uiT('Editar fecha especial')
+              : uiT('Nueva fecha especial')}
           </h2>
 
-          <p>Hay días que nunca queremos olvidar.</p>
+          <p>{uiT("Hay días que nunca queremos olvidar.")}</p>
         </div>
 
         <button
@@ -143,7 +144,7 @@ export default function SpecialDateForm({
           className="sd-close"
           onClick={onCancel}
           disabled={saving}
-          aria-label="Cerrar formulario"
+          aria-label={uiT("Cerrar formulario")}
         >
           <X size={22} />
         </button>
@@ -164,24 +165,24 @@ export default function SpecialDateForm({
           <CalendarHeart size={43} />
         </motion.div>
 
-        <span>Un día para recordar</span>
+        <span>{uiT("Un día para recordar")}</span>
       </div>
 
       <label className="sd-field">
-        <span>Nombre de la fecha</span>
+        <span>{uiT("Nombre de la fecha")}</span>
 
         <input
           type="text"
           value={title}
           onChange={e => setTitle(e.target.value)}
-          placeholder="Ej. Nuestro primer beso"
+          placeholder={uiT("Ej. Nuestro primer beso")}
           maxLength={100}
           required
         />
       </label>
 
       <label className="sd-field">
-        <span>Fecha especial</span>
+        <span>{uiT("Fecha especial")}</span>
 
         <input
           type="date"
@@ -192,7 +193,7 @@ export default function SpecialDateForm({
       </label>
 
       <div className="sd-field">
-        <span>Categoría</span>
+        <span>{uiT("Categoría")}</span>
 
         <div className="sd-categories">
           {specialDateCategories.map(({
@@ -229,8 +230,8 @@ export default function SpecialDateForm({
         </div>
 
         <div className="sd-option-content">
-          <strong>Repetir cada año</strong>
-          <small>Recordar esta fecha anualmente.</small>
+          <strong>{uiT("Repetir cada año")}</strong>
+          <small>{uiT("Recordar esta fecha anualmente.")}</small>
         </div>
 
         <div className={`sd-switch ${annual ? 'active' : ''}`}>
@@ -255,8 +256,8 @@ export default function SpecialDateForm({
           </div>
 
           <div className="sd-option-content">
-            <strong>Activar recordatorios</strong>
-            <small>No olvides ese día especial.</small>
+            <strong>{uiT("Activar recordatorios")}</strong>
+            <small>{uiT("No olvides ese día especial.")}</small>
           </div>
 
           <div
@@ -275,7 +276,7 @@ export default function SpecialDateForm({
             animate={{ opacity: 1, y: 0 }}
           >
             <div className="sd-field">
-              <span>¿Cuándo quieres recibir el aviso?</span>
+              <span>{uiT("¿Cuándo quieres recibir el aviso?")}</span>
 
               <div className="sd-reminder-options">
                 {reminderOptions.map(option => (
@@ -302,7 +303,7 @@ export default function SpecialDateForm({
             </div>
 
             <label className="sd-field">
-              <span>Hora del recordatorio</span>
+              <span>{uiT("Hora del recordatorio")}</span>
 
               <input
                 type="time"
@@ -318,12 +319,12 @@ export default function SpecialDateForm({
       </div>
 
       <label className="sd-field">
-        <span>Mensaje o descripción (opcional)</span>
+        <span>{uiT("Mensaje o descripción (opcional)")}</span>
 
         <textarea
           value={description}
           onChange={e => setDescription(e.target.value)}
-          placeholder="¿Por qué este día es tan especial?"
+          placeholder={uiT("¿Por qué este día es tan especial?")}
           rows={5}
           maxLength={2000}
         />
@@ -351,15 +352,13 @@ export default function SpecialDateForm({
         )}
 
         {saving
-          ? 'Guardando...'
+          ? uiT('Guardando...')
           : initialData
-            ? 'Guardar cambios'
-            : 'Guardar fecha especial'}
+            ? uiT('Guardar cambios')
+            : uiT('Guardar fecha especial')}
       </motion.button>
 
-      <p className="sd-form-footer">
-        Los mejores días merecen ser recordados.
-      </p>
+      <p className="sd-form-footer">{uiT("Los mejores días merecen ser recordados.")}</p>
     </motion.form>
   );
 }

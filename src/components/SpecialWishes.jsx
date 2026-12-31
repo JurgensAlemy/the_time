@@ -1,3 +1,4 @@
+import { uiT, uiLocale } from "../services/i18n";
 import { useState, useEffect } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { motion, AnimatePresence } from 'motion/react';
@@ -22,9 +23,9 @@ import '../styles/special-wishes.css';
 import { playCelebrationSound } from '../services/soundService';
 
 const filters = [
-    { id: 'all', label: 'Todos' },
-    { id: 'pending', label: 'Pendientes' },
-    { id: 'completed', label: 'Cumplidos' }
+    { id: 'all', label: uiT('Todos') },
+    { id: 'pending', label: uiT('Pendientes') },
+    { id: 'completed', label: uiT('Cumplidos') }
 ];
 
 export default function SpecialWishes({
@@ -123,10 +124,10 @@ export default function SpecialWishes({
     async function handleSave(data) {
         if (editing) {
             await updateWish(editing.id, data);
-            setToast('Deseo actualizado correctamente');
+            setToast(uiT('Deseo actualizado correctamente'));
         } else {
             await createWish(data);
-            setToast('Deseo guardado correctamente');
+            setToast(uiT('Deseo guardado correctamente'));
             setFilter('all');
         }
 
@@ -142,14 +143,14 @@ export default function SpecialWishes({
         try {
             if (wish.status === 'completed') {
                 await reopenWish(wish.id);
-                setToast('Deseo marcado como pendiente');
+                setToast(uiT('Deseo marcado como pendiente'));
             } else {
                 void playCelebrationSound();
                 await completeWish(wish.id);
                 setCelebration(wish);
             }
         } catch {
-            setError('No se pudo actualizar el deseo.');
+            setError(uiT('No se pudo actualizar el deseo.'));
         } finally {
             setBusy(false);
         }
@@ -164,9 +165,9 @@ export default function SpecialWishes({
         try {
             await deleteWish(deleting.id);
             setDeleting(null);
-            setToast('Deseo eliminado correctamente');
+            setToast(uiT('Deseo eliminado correctamente'));
         } catch {
-            setError('No se pudo eliminar el deseo.');
+            setError(uiT('No se pudo eliminar el deseo.'));
         } finally {
             setBusy(false);
         }
@@ -175,7 +176,7 @@ export default function SpecialWishes({
     function formatDate(date) {
         return new Date(
             `${date}T12:00:00`
-        ).toLocaleDateString('es-PE', {
+        ).toLocaleDateString(uiLocale(), {
             day: 'numeric',
             month: 'long',
             year: 'numeric'
@@ -197,14 +198,14 @@ export default function SpecialWishes({
                         <button
                             className="wish-close"
                             onClick={onBack}
-                            aria-label="Volver"
+                            aria-label={uiT("Volver")}
                         >
                             <ArrowLeft size={21} />
                         </button>
 
                         <div>
-                            <h2>Nuestros deseos</h2>
-                            <p>Sueños y planes por cumplir.</p>
+                            <h2>{uiT("Nuestros deseos")}</h2>
+                            <p>{uiT("Sueños y planes por cumplir.")}</p>
                         </div>
                     </div>
 
@@ -217,12 +218,9 @@ export default function SpecialWishes({
                             <Gift size={35} />
                         </div>
 
-                        <h3>Soñemos juntos</h3>
+                        <h3>{uiT("Soñemos juntos")}</h3>
 
-                        <p>
-                            Todo gran recuerdo comienza
-                            con un pequeño deseo.
-                        </p>
+                        <p>{uiT("Todo gran recuerdo comienza con un pequeño deseo.")}</p>
 
                         <div className="wishes-stats">
                             {[
@@ -240,14 +238,14 @@ export default function SpecialWishes({
                         </div>
 
                         <div className="wishes-progress-label">
-                            <span>Nuestro progreso</span>
+                            <span>{uiT("Nuestro progreso")}</span>
                             <strong>{progress}%</strong>
                         </div>
 
                         <div
                             className="wishes-progress"
                             role="progressbar"
-                            aria-label="Deseos cumplidos"
+                            aria-label={uiT("Deseos cumplidos")}
                             aria-valuenow={progress}
                             aria-valuemin={0}
                             aria-valuemax={100}
@@ -265,9 +263,7 @@ export default function SpecialWishes({
                         whileTap={{ scale: 0.97 }}
                         onClick={openCreate}
                     >
-                        <Plus size={21} />
-                        Agregar deseo
-                    </motion.button>
+                        <Plus size={21} />{uiT("Agregar deseo")}</motion.button>
 
                     <div className="wishes-filters">
                         {filters.map(({ id, label }) => (
@@ -296,16 +292,16 @@ export default function SpecialWishes({
 
                             <h3>
                                 {filter === 'completed'
-                                    ? 'Sueños por hacerse realidad'
+                                    ? uiT('Sueños por hacerse realidad')
                                     : filter === 'pending'
-                                        ? 'No hay deseos pendientes'
-                                        : 'Una lista por comenzar'}
+                                        ? uiT('No hay deseos pendientes')
+                                        : uiT('Una lista por comenzar')}
                             </h3>
 
                             <p>
                                 {filter === 'all'
-                                    ? 'Agrega esos sueños que quieren cumplir juntos.'
-                                    : 'Aquí aparecerán los deseos de esta categoría.'}
+                                    ? uiT('Agrega esos sueños que quieren cumplir juntos.')
+                                    : uiT('Aquí aparecerán los deseos de esta categoría.')}
                             </p>
                         </div>
                     ) : (
@@ -363,8 +359,8 @@ export default function SpecialWishes({
                                                     disabled={busy}
                                                     aria-label={
                                                         done
-                                                            ? 'Marcar como pendiente'
-                                                            : 'Marcar como cumplido'
+                                                            ? uiT('Marcar como pendiente')
+                                                            : uiT('Marcar como cumplido')
                                                     }
                                                 >
                                                     {done
@@ -375,9 +371,7 @@ export default function SpecialWishes({
 
                                             {done && (
                                                 <div className="wish-completed-label">
-                                                    <Sparkles size={14} />
-                                                    Sueño cumplido
-                                                </div>
+                                                    <Sparkles size={14} />{uiT("Sueño cumplido")}</div>
                                             )}
 
                                             <div className="wish-card-actions">
@@ -386,18 +380,14 @@ export default function SpecialWishes({
                                                         disabled={busy}
                                                         onClick={() => handleToggle(wish)}
                                                     >
-                                                        <RotateCcw size={15} />
-                                                        Reabrir
-                                                    </button>
+                                                        <RotateCcw size={15} />{uiT("Reabrir")}</button>
                                                 )}
 
                                                 <button
                                                     disabled={busy}
                                                     onClick={() => openEdit(wish)}
                                                 >
-                                                    <Pencil size={15} />
-                                                    Editar
-                                                </button>
+                                                    <Pencil size={15} />{uiT("Editar")}</button>
 
                                                 <button
                                                     className="wish-delete"
@@ -407,9 +397,7 @@ export default function SpecialWishes({
                                                         setDeleting(wish);
                                                     }}
                                                 >
-                                                    <Trash2 size={15} />
-                                                    Eliminar
-                                                </button>
+                                                    <Trash2 size={15} />{uiT("Eliminar")}</button>
                                             </div>
                                         </motion.article>
                                     );
@@ -419,9 +407,7 @@ export default function SpecialWishes({
                     )}
 
                     <div className="wishes-footer">
-                        <Heart size={14} />
-                        Un sueño más cerca de hacerse realidad.
-                    </div>
+                        <Heart size={14} />{uiT("Un sueño más cerca de hacerse realidad.")}</div>
                 </>
             )}
 
@@ -448,13 +434,13 @@ export default function SpecialWishes({
                             }}
                             role="dialog"
                             aria-modal="true"
-                            aria-label="Deseo cumplido"
+                            aria-label={uiT("Deseo cumplido")}
                             onClick={e => e.stopPropagation()}
                         >
                             <button
                                 className="wish-celebration-close"
                                 onClick={() => setCelebration(null)}
-                                aria-label="Cerrar celebración"
+                                aria-label={uiT("Cerrar celebración")}
                             >
                                 <X size={20} />
                             </button>
@@ -561,9 +547,7 @@ export default function SpecialWishes({
                                 initial={{ opacity: 0, y: 15 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.65 }}
-                            >
-                                ¡Lo conseguimos!
-                            </motion.h2>
+                            >{uiT("¡Lo conseguimos!")}</motion.h2>
 
                             <motion.p
                                 initial={{ opacity: 0, y: 12 }}
@@ -577,9 +561,7 @@ export default function SpecialWishes({
                                 initial={{ opacity: 0 }}
                                 animate={{ opacity: 1 }}
                                 transition={{ delay: 1.3, duration: 0.8 }}
-                            >
-                                Un sueño cumplido, un recuerdo para siempre.
-                            </motion.span>
+                            >{uiT("Un sueño cumplido, un recuerdo para siempre.")}</motion.span>
 
                             <motion.div
                                 className="wish-celebration-decoration"
@@ -622,16 +604,13 @@ export default function SpecialWishes({
                             animate={{ scale: 1 }}
                             role="dialog"
                             aria-modal="true"
-                            aria-label="Eliminar deseo"
+                            aria-label={uiT("Eliminar deseo")}
                         >
                             <Trash2 size={32} />
 
-                            <h3>¿Eliminar deseo?</h3>
+                            <h3>{uiT("¿Eliminar deseo?")}</h3>
 
-                            <p>
-                                Se eliminará "{deleting.title}"
-                                permanentemente.
-                            </p>
+                            <p>{uiT("Se eliminará \"")}{deleting.title}{uiT("\" permanentemente.")}</p>
 
                             {error && (
                                 <p className="wish-error">{error}</p>
@@ -641,16 +620,14 @@ export default function SpecialWishes({
                                 <button
                                     disabled={busy}
                                     onClick={() => setDeleting(null)}
-                                >
-                                    Cancelar
-                                </button>
+                                >{uiT("Cancelar")}</button>
 
                                 <button
                                     className="wish-confirm-delete"
                                     disabled={busy}
                                     onClick={handleDelete}
                                 >
-                                    {busy ? 'Eliminando...' : 'Eliminar'}
+                                    {busy ? uiT('Eliminando...') : uiT('Eliminar')}
                                 </button>
                             </div>
                         </motion.div>

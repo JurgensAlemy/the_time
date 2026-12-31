@@ -69,7 +69,7 @@ public class JKVoicePlugin extends Plugin {
         if(previewJob!=null)previewJob.cancel();
         previewJob=null;previewKey=null;previewToken=null;
     }
-    private String previewKey(String text,String id,float speed){return id+"|"+speed+"|"+text;}
+    private String previewKey(String text,String id,float speed,String language){return language+"|"+id+"|"+speed+"|"+text;}
     @PluginMethod public void cancelPreparation(PluginCall call){
         main.post(()->{cancelPreview();call.resolve();});
     }
@@ -80,21 +80,23 @@ public class JKVoicePlugin extends Plugin {
             }
             try{
                 String text=call.getString("text","").trim();
+                final String language=JKSpanishStreaming.language(call.getString("language","es"));
                 String selected=call.getString("voiceId","");
+                if("en".equals(language)&&!JKNeuralVoice.isSuper(selected))selected="";
                 String id=selected;
-                if(selected.isEmpty())id=JKNeuralVoice.superAvailable(getContext())?JKNeuralVoice.superId(8):JKNeuralVoice.ID;
-                boolean installed=JKNeuralVoice.isSuper(id)?JKNeuralVoice.superAvailable(getContext()):JKNeuralVoice.ID.equals(id)&&JKNeuralVoice.available(getContext());
+                if(selected.isEmpty())id=JKNeuralVoice.superAvailable(getContext())?JKNeuralVoice.superId(8):("en".equals(language)?"":JKNeuralVoice.ID);
+                boolean installed=JKNeuralVoice.isSuper(id)?JKNeuralVoice.superAvailable(getContext()):"es".equals(language)&&JKNeuralVoice.ID.equals(id)&&JKNeuralVoice.available(getContext());
                 if(text.isEmpty()||text.length()>180||!installed){
                     JSObject result=new JSObject();result.put("ready",false);call.resolve(result);return;
                 }
                 float speed=Math.max(.8f,Math.min(1.2f,call.getDouble("rate",.95).floatValue()));
-                String key=previewKey(text,id,speed);
+                String key=previewKey(text,id,speed,language);
                 cancelPreview();
                 previewKey=key;
                 // Identity token prevents an old cancelled task from clearing a newer one.
                 final Object token=new Object();
                 previewToken=token;
-                previewJob=JKNeuralVoice.prepare(getContext(),text,speed,id,new JKNeuralVoice.Listener(){
+                previewJob=JKNeuralVoice.prepare(getContext(),text,speed,id,language,new JKNeuralVoice.Listener(){
                     public void started(){}
                     public void finished(boolean cancelled,String error){
                         main.post(()->{
@@ -126,14 +128,14 @@ public class JKVoicePlugin extends Plugin {
         }
     }
 
-    private List<Voice> localSpanishVoices() {
+    private List<Voice> localVoices(String language) {
         List<Voice> result = new ArrayList<>();
         if (!ttsInitialized || tts == null) return result;
         Set<Voice> all = tts.getVoices();
         if (all != null) {
             for (Voice voice : all) {
                 if (voice == null || voice.getLocale() == null) continue;
-                if (!"es".equals(voice.getLocale().getLanguage())) continue;
+                if (!language.equals(voice.getLocale().getLanguage())) continue;
                 if (voice.isNetworkConnectionRequired()) continue;
                 Set<String> features = voice.getFeatures();
                 if (features != null && features.contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)) continue;
@@ -148,16 +150,17 @@ public class JKVoicePlugin extends Plugin {
 
     private void resolveStatus(PluginCall call) {
         try {
-            List<Voice> voices = localSpanishVoices();
+            final String language=JKSpanishStreaming.language(call.getString("language","es"));
+            List<Voice> voices = localVoices(language);
             JSArray items = new JSArray();
             // THE_TIME_SUPERTONIC_V2
-            boolean neural=JKNeuralVoice.available(getContext());
+            boolean neural="es".equals(language)&&JKNeuralVoice.available(getContext());
             boolean superVoice=JKNeuralVoice.superAvailable(getContext());
             if(superVoice){
                 for(int sid=5;sid<10;sid++){
                     JSObject item=new JSObject();
                     item.put("id",JKNeuralVoice.superId(sid));
-                    item.put("language","es");
+                    item.put("language",language);
                     item.put("label","Supertonic · voz "+sid+" (M"+(sid-4)+")");
                     item.put("engine","supertonic");
                     items.put(item);
@@ -165,7 +168,7 @@ public class JKVoicePlugin extends Plugin {
                 for(int sid=0;sid<5;sid++){
                     JSObject item=new JSObject();
                     item.put("id",JKNeuralVoice.superId(sid));
-                    item.put("language","es");
+                    item.put("language",language);
                     item.put("label","Supertonic · voz "+sid+" (F"+(sid+1)+")");
                     item.put("engine","supertonic");
                     items.put(item);
@@ -188,14 +191,18 @@ public class JKVoicePlugin extends Plugin {
             }
             JSObject result = new JSObject();
             result.put("androidApi", Build.VERSION.SDK_INT);
-            boolean bundled=JKSpanishStreaming.assetsAvailable(getContext());
-            if(bundled&&!paused&&!destroyed)JKSpanishStreaming.warmUp(getContext());
-            result.put("deviceRecognitionAvailable", bundled || hasOnDeviceRecognizer());
-            result.put("spanishStreamingAvailable", bundled);
-            result.put("androidRecognitionAvailable", hasOnDeviceRecognizer());
+            boolean bundled=JKSpanishStreaming.assetsAvailable(getContext(),language);
+            if(bundled&&!paused&&!destroyed)JKSpanishStreaming.warmUp(getContext(),language);
+            // English is always bundled ASR, never Android's Spanish recognizer nor network.
+            boolean androidRecognition="es".equals(language)&&hasOnDeviceRecognizer();
+            result.put("deviceRecognitionAvailable", bundled || androidRecognition);
+            result.put("spanishStreamingAvailable", "es".equals(language)&&bundled);
+            result.put("englishStreamingAvailable", "en".equals(language)&&bundled);
+            result.put("language",language);
+            result.put("androidRecognitionAvailable", androidRecognition);
             result.put("ttsReady", ttsInitialized);
             result.put("neuralVoiceAvailable",neural);
-            result.put("neuralVoiceBundled",JKNeuralVoice.bundled(getContext()));
+            result.put("neuralVoiceBundled","es".equals(language)&&JKNeuralVoice.bundled(getContext()));
             result.put("superVoiceAvailable",superVoice);
             result.put("superVoiceBundled",JKNeuralVoice.superBundled(getContext()));
             result.put("localVoiceAvailable", superVoice||neural||!voices.isEmpty());
@@ -308,7 +315,13 @@ public class JKVoicePlugin extends Plugin {
             return;
         }
         cancelPreview();
-        final boolean useStreaming=!"android".equals(call.getString("backend", "")) && JKSpanishStreaming.assetsAvailable(getContext());
+        final String language=JKSpanishStreaming.language(call.getString("language","es"));
+        final boolean english="en".equals(language);
+        final boolean useStreaming=(english||!"android".equals(call.getString("backend", ""))) && JKSpanishStreaming.assetsAvailable(getContext(),language);
+        if(english&&!useStreaming){
+            call.reject("The offline English recognition model is not bundled.");
+            return;
+        }
         if (!useStreaming && !hasOnDeviceRecognizer()) {
             call.reject("Este dispositivo no ofrece reconocimiento de voz local mediante Android. No se usará la nube.");
             return;
@@ -322,10 +335,10 @@ public class JKVoicePlugin extends Plugin {
         stopRequested = false;
         reviewRequired = false;
         recognitionLanguage = verifiedLanguage != null ? verifiedLanguage : "es-PE";
-        activeBackend=useStreaming?JKSpanishStreaming.BACKEND:"android";
+        activeBackend=useStreaming?JKSpanishStreaming.backend(language):"android";
         if(useStreaming){
-            recognitionLanguage="es";
-            startStreaming(call);
+            recognitionLanguage=language;
+            startStreaming(call,language);
             return;
         }
         final PluginCall logicalCall = call;
@@ -338,9 +351,9 @@ public class JKVoicePlugin extends Plugin {
         startSegment(verifiedLanguage == null);
     }
 
-    private void startStreaming(PluginCall call) {
+    private void startStreaming(PluginCall call,String language) {
         emitVoiceState("preparing");
-        final JKSpanishStreaming session=new JKSpanishStreaming(getContext(), new JKSpanishStreaming.Listener(){
+        final JKSpanishStreaming session=new JKSpanishStreaming(getContext(), language, new JKSpanishStreaming.Listener(){
             public void onReady(){ main.post(()->{if(listenCall==call)emitVoiceState("listening");}); }
             public void onPartial(String text){ main.post(()->{if(listenCall==call)emitPartial(text);}); }
             public void onLevel(double level){ main.post(()->{if(listenCall==call){JSObject value=new JSObject();value.put("level",level);notifyListeners("voiceLevel",value);}}); }
@@ -643,8 +656,11 @@ public class JKVoicePlugin extends Plugin {
                 if(text.isEmpty()||text.length()>2000){
                     call.reject("El texto para voz debe contener entre 1 y 2000 caracteres.");return;
                 }
-                String selected=call.getString("voiceId","");
-                boolean neural=JKNeuralVoice.available(getContext());
+                final String language=JKSpanishStreaming.language(call.getString("language","es"));
+                String chosen=call.getString("voiceId","");
+                // Spanish Piper cannot synthesize English. Keep speaker IDs for Supertonic.
+                final String selected="en".equals(language)&&JKNeuralVoice.ID.equals(chosen)?"":chosen;
+                boolean neural="es".equals(language)&&JKNeuralVoice.available(getContext());
                 boolean superVoice=JKNeuralVoice.superAvailable(getContext());
                 boolean explicitSuper=JKNeuralVoice.isSuper(selected);
                 String neuralId=explicitSuper?selected:JKNeuralVoice.ID;
@@ -659,11 +675,11 @@ public class JKVoicePlugin extends Plugin {
                     boolean isPreview="yes".equals(call.getString("preview","no"))&&text.length()<=180;
                     // If the same preview is already being generated, use it instead
                     // of starting a second computation. Other speech cancels it.
-                    if(!isPreview||!previewKey(text,neuralId,speed).equals(previewKey))cancelPreview();
+                    if(!isPreview||!previewKey(text,neuralId,speed,language).equals(previewKey))cancelPreview();
                     speakCall=call;
                     utteranceId=UUID.randomUUID().toString();
                     final String id=utteranceId;
-                    neuralJob=JKNeuralVoice.start(getContext(),text,speed,tone,neuralId,isPreview,new JKNeuralVoice.Listener(){
+                    neuralJob=JKNeuralVoice.start(getContext(),text,speed,tone,neuralId,language,isPreview,new JKNeuralVoice.Listener(){
                         @Override public void started(){main.post(()->{if(id.equals(utteranceId))emitVoiceState("speaking");});}
                         @Override public void finished(boolean cancelled,String error){main.post(()->{if(id.equals(utteranceId)){neuralJob=null;finishSpeech(id,cancelled,error);}});}
                     });
@@ -673,8 +689,8 @@ public class JKVoicePlugin extends Plugin {
                     return;
                 }
                 cancelPreview();
-                List<Voice> voices=localSpanishVoices();
-                if(voices.isEmpty()||tts==null){call.reject("No hay una voz española instalada que funcione sin red.");return;}
+                List<Voice> voices=localVoices(language);
+                if(voices.isEmpty()||tts==null){call.reject("en".equals(language)?"No offline English voice is installed.":"No hay una voz española instalada que funcione sin red.");return;}
                 Voice voice = voices.stream().filter(v -> v.getName().equals(selected)).findFirst().orElse(voices.get(0));
                 if (tts.setVoice(voice) != TextToSpeech.SUCCESS) {
                     call.reject("No se pudo activar esa voz local.");

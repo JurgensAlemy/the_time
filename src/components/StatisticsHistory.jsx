@@ -1,3 +1,4 @@
+import { uiT, uiLocale } from "../services/i18n";
 import { useState } from 'react';
 import {
     Archive,
@@ -64,30 +65,24 @@ export default function StatisticsHistory({
                 className="sth-back"
                 onClick={onClose}
             >
-                <ArrowLeft size={19} />
-                Volver a estadísticas
-            </button>
+                <ArrowLeft size={19} />{uiT("Volver a estadísticas")}</button>
 
             <div className="sth-header">
                 <CalendarDays size={28} />
 
                 <h2>{titles[filter]}</h2>
 
-                <p>{label || 'Historial de actividades'}</p>
+                <p>{label || uiT('Historial de actividades')}</p>
 
                 <div className="sth-counts">
-                    <span>{filtered.length} actividades</span>
-                    <span>{archivedCount} archivadas</span>
+                    <span>{filtered.length}{uiT(" actividades")}</span>
+                    <span>{archivedCount}{uiT(" archivadas")}</span>
                 </div>
             </div>
 
             <div className="sth-notice">
                 <Archive size={18} />
-                <span>
-                    Esta vista es de solo lectura.
-                    Puedes restaurar tus actividades
-                    archivadas desde Almacenamiento.
-                </span>
+                <span>{uiT("Esta vista es de solo lectura. Puedes restaurar tus actividades archivadas desde Almacenamiento.")}</span>
             </div>
 
             <div className="sth-list">
@@ -95,8 +90,8 @@ export default function StatisticsHistory({
                 {visible.length === 0 && (
                     <div className="sth-empty">
                         <CalendarDays size={32} />
-                        <h3>No hay actividades</h3>
-                        <p>No existen registros en este periodo.</p>
+                        <h3>{uiT("No hay actividades")}</h3>
+                        <p>{uiT("No existen registros en este periodo.")}</p>
                     </div>
                 )}
 
@@ -141,11 +136,11 @@ export default function StatisticsHistory({
                                     {new Date(
                                         `${event.date}T12:00:00`
                                     ).toLocaleDateString(
-                                        'es-PE'
+                                        uiLocale()
                                     )}
                                     {' · '}
                                     {event.allDay || !event.time
-                                        ? 'Todo el día'
+                                        ? uiT('Todo el día')
                                         : event.time}
                                 </small>
 
@@ -159,9 +154,7 @@ export default function StatisticsHistory({
                                     </span>
 
                                     {event.archivedAt && (
-                                        <span className="archived">
-                                            Archivada
-                                        </span>
+                                        <span className="archived">{uiT("Archivada")}</span>
                                     )}
                                 </div>
                             </div>
@@ -174,7 +167,7 @@ export default function StatisticsHistory({
                 <div className="sth-pagination">
                     <button
                         type="button"
-                        aria-label="Página anterior"
+                        aria-label={uiT("Página anterior")}
                         disabled={currentPage === 1}
                         onClick={() => setPage(currentPage - 1)}
                     >
@@ -185,7 +178,7 @@ export default function StatisticsHistory({
 
                     <button
                         type="button"
-                        aria-label="Página siguiente"
+                        aria-label={uiT("Página siguiente")}
                         disabled={currentPage === pageCount}
                         onClick={() => setPage(currentPage + 1)}
                     >

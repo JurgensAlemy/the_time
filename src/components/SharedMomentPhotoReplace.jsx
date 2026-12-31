@@ -1,3 +1,4 @@
+import { uiT } from "../services/i18n";
 import { compressSharedPushImage } from '../services/sharedPushImageService';
 import { useEffect, useRef, useState } from 'react';
 import { ImagePlus, X, Check } from 'lucide-react';
@@ -86,7 +87,7 @@ export default function SharedMomentPhotoReplace({
         } catch (err) {
             setError(
                 err.message ||
-                'No se pudo procesar la fotografía.'
+                uiT('No se pudo procesar la fotografía.')
             );
 
         } finally {
@@ -121,7 +122,7 @@ export default function SharedMomentPhotoReplace({
         } catch (err) {
             setError(
                 err.message ||
-                'No se pudo cambiar la fotografía.'
+                uiT('No se pudo cambiar la fotografía.')
             );
 
         } finally {
@@ -140,12 +141,10 @@ export default function SharedMomentPhotoReplace({
                     setExpectedPath(moment.photo_path)
                 }
             >
-                <ImagePlus size={17} />
-                Cambiar fotografía
-            </button>
+                <ImagePlus size={17} />{uiT("Cambiar fotografía")}</button>
 
             {expectedPath !== null && (
-                <SharedEditorCard title="Cambiar fotografía">
+                <SharedEditorCard title={uiT("Cambiar fotografía")}>
 
                     <div className="shared-photo-replace">
 
@@ -156,15 +155,15 @@ export default function SharedMomentPhotoReplace({
                             </div>
 
                             <div className="shared-photo-heading-text">
-                                <h3>Cambiar fotografía</h3>
-                                <p>Renueva la imagen de tu recuerdo</p>
+                                <h3>{uiT("Cambiar fotografía")}</h3>
+                                <p>{uiT("Renueva la imagen de tu recuerdo")}</p>
                             </div>
 
                             <button
                                 type="button"
                                 disabled={busy}
                                 onClick={close}
-                                aria-label="Cerrar"
+                                aria-label={uiT("Cerrar")}
                             >
                                 <X size={21} />
                             </button>
@@ -186,7 +185,7 @@ export default function SharedMomentPhotoReplace({
                                 <>
                                     <img
                                         src={preview}
-                                        alt="Nueva fotografía"
+                                        alt={uiT("Nueva fotografía")}
                                     />
 
                                     <button
@@ -197,9 +196,7 @@ export default function SharedMomentPhotoReplace({
                                             inputRef.current?.click()
                                         }
                                     >
-                                        <ImagePlus size={17} />
-                                        Elegir otra fotografía
-                                    </button>
+                                        <ImagePlus size={17} />{uiT("Elegir otra fotografía")}</button>
                                 </>
                             ) : (
                                 <div className="shared-photo-placeholder">
@@ -208,13 +205,9 @@ export default function SharedMomentPhotoReplace({
                                         <ImagePlus size={32} />
                                     </div>
 
-                                    <strong>
-                                        Selecciona una fotografía
-                                    </strong>
+                                    <strong>{uiT("Selecciona una fotografía")}</strong>
 
-                                    <p>
-                                        Elige una imagen de tu galería
-                                    </p>
+                                    <p>{uiT("Elige una imagen de tu galería")}</p>
 
                                     <button
                                         type="button"
@@ -224,19 +217,14 @@ export default function SharedMomentPhotoReplace({
                                             inputRef.current?.click()
                                         }
                                     >
-                                        <ImagePlus size={17} />
-                                        Elegir fotografía
-                                    </button>
+                                        <ImagePlus size={17} />{uiT("Elegir fotografía")}</button>
 
                                 </div>
                             )}
 
                         </div>
 
-                        <div className="shared-photo-info">
-                            Tu fotografía anterior se conservará hasta
-                            guardar la nueva.
-                        </div>
+                        <div className="shared-photo-info">{uiT("Tu fotografía anterior se conservará hasta guardar la nueva.")}</div>
 
                         {error && (
                             <p
@@ -254,9 +242,7 @@ export default function SharedMomentPhotoReplace({
                                 className="shared-photo-cancel"
                                 disabled={busy}
                                 onClick={close}
-                            >
-                                Cancelar
-                            </button>
+                            >{uiT("Cancelar")}</button>
 
                             <button
                                 type="button"
@@ -267,8 +253,8 @@ export default function SharedMomentPhotoReplace({
                                 <Check size={18} />
 
                                 {busy
-                                    ? 'Procesando...'
-                                    : 'Guardar fotografía'}
+                                    ? uiT('Procesando...')
+                                    : uiT('Guardar fotografía')}
                             </button>
 
                         </div>

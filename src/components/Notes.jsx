@@ -1,3 +1,4 @@
+import { uiT, uiLocale } from "../services/i18n";
 import { useState, useEffect } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { motion, AnimatePresence } from 'motion/react';
@@ -52,19 +53,19 @@ function NoteReminderBadge({ note }) {
     const configurations = {
         scheduled: {
             icon: Bell,
-            label: 'Recordatorio programado'
+            label: uiT('Recordatorio programado')
         },
         configured: {
             icon: Bell,
-            label: 'Recordatorio configurado'
+            label: uiT('Recordatorio configurado')
         },
         expired: {
             icon: Clock,
-            label: 'Recordatorio vencido'
+            label: uiT('Recordatorio vencido')
         },
         error: {
             icon: AlertTriangle,
-            label: 'Error de recordatorio'
+            label: uiT('Error de recordatorio')
         }
     };
 
@@ -82,13 +83,13 @@ function NoteReminderBadge({ note }) {
 
                 {!invalid && (
                     <small>
-                        {date.toLocaleDateString('es-PE', {
+                        {date.toLocaleDateString(uiLocale(), {
                             day: 'numeric',
                             month: 'short',
                             year: 'numeric'
                         })}
                         {' · '}
-                        {date.toLocaleTimeString('es-PE', {
+                        {date.toLocaleTimeString(uiLocale(), {
                             hour: '2-digit',
                             minute: '2-digit'
                         })}
@@ -98,7 +99,7 @@ function NoteReminderBadge({ note }) {
                 {status === 'error' && (
                     <small>
                         {note.reminderError ||
-                            'Revisa la configuración del aviso.'}
+                            uiT('Revisa la configuración del aviso.')}
                     </small>
                 )}
             </div>
@@ -213,7 +214,7 @@ export default function Notes({
     function formatDate(date) {
         if (!date) return '';
 
-        return new Date(date).toLocaleDateString('es-PE', {
+        return new Date(date).toLocaleDateString(uiLocale(), {
             day: 'numeric',
             month: 'short',
             year: 'numeric'
@@ -241,10 +242,10 @@ export default function Notes({
     async function handleSave(data) {
         if (editing) {
             await updateNote(editing.id, data);
-            setToast('Cambios guardados correctamente.');
+            setToast(uiT('Cambios guardados correctamente.'));
         } else {
             await createNote(data);
-            setToast('Nota guardada correctamente.');
+            setToast(uiT('Nota guardada correctamente.'));
             setFilter('all');
             setCategory('all');
             setSearch('');
@@ -303,14 +304,14 @@ export default function Notes({
                     setViewing(null);
                 }
 
-                setToast('Nota eliminada correctamente.');
+                setToast(uiT('Nota eliminada correctamente.'));
             }
 
             if (action === 'pin') {
                 await toggleNotePinned(note.id);
 
                 setToast(
-                    note.pinned ? 'Nota desfijada.' : 'Nota fijada.'
+                    note.pinned ? uiT('Nota desfijada.') : uiT('Nota fijada.')
                 );
             }
 
@@ -319,8 +320,8 @@ export default function Notes({
 
                 setToast(
                     note.favorite
-                        ? 'Nota retirada de favoritos.'
-                        : 'Nota agregada a favoritos.'
+                        ? uiT('Nota retirada de favoritos.')
+                        : uiT('Nota agregada a favoritos.')
                 );
             }
 
@@ -345,14 +346,14 @@ export default function Notes({
 
                 setToast(
                     item.completed
-                        ? 'Tarea marcada como pendiente.'
-                        : 'Tarea completada.'
+                        ? uiT('Tarea marcada como pendiente.')
+                        : uiT('Tarea completada.')
                 );
             }
 
             setConfirmation(null);
         } catch (error) {
-            setError(error.message || 'No se pudo realizar la acción.');
+            setError(error.message || uiT('No se pudo realizar la acción.'));
         } finally {
             setBusy(false);
         }
@@ -379,31 +380,26 @@ export default function Notes({
                         </div>
 
                         <div className="notes-banner-label">
-                            <Sparkles size={15} />
-                            TU ESPACIO CREATIVO
-                        </div>
+                            <Sparkles size={15} />{uiT("TU ESPACIO CREATIVO")}</div>
 
-                        <h2>Ideas que merecen quedarse.</h2>
+                        <h2>{uiT("Ideas que merecen quedarse.")}</h2>
 
-                        <p>
-                            Guarda tus pensamientos, organiza tus tareas
-                            y recuerda lo importante.
-                        </p>
+                        <p>{uiT("Guarda tus pensamientos, organiza tus tareas y recuerda lo importante.")}</p>
 
                         <div className="notes-stats">
                             <div>
                                 <strong>{notes.length}</strong>
-                                <span>Notas</span>
+                                <span>{uiT("Notas")}</span>
                             </div>
 
                             <div>
                                 <strong>{totalPinned}</strong>
-                                <span>Fijadas</span>
+                                <span>{uiT("Fijadas")}</span>
                             </div>
 
                             <div>
                                 <strong>{totalFavorites}</strong>
-                                <span>Favoritas</span>
+                                <span>{uiT("Favoritas")}</span>
                             </div>
                         </div>
                     </motion.div>
@@ -413,9 +409,7 @@ export default function Notes({
                         whileTap={{ scale: 0.97 }}
                         onClick={openCreate}
                     >
-                        <Plus size={21} />
-                        Crear nueva nota
-                    </motion.button>
+                        <Plus size={21} />{uiT("Crear nueva nota")}</motion.button>
 
                     <div className="notes-search">
                         <Search size={19} />
@@ -423,14 +417,14 @@ export default function Notes({
                         <input
                             value={search}
                             onChange={event => setSearch(event.target.value)}
-                            placeholder="Buscar entre tus notas..."
-                            aria-label="Buscar notas"
+                            placeholder={uiT("Buscar entre tus notas...")}
+                            aria-label={uiT("Buscar notas")}
                         />
 
                         {search && (
                             <button
                                 onClick={() => setSearch('')}
-                                aria-label="Limpiar búsqueda"
+                                aria-label={uiT("Limpiar búsqueda")}
                             >
                                 <X size={17} />
                             </button>
@@ -439,10 +433,10 @@ export default function Notes({
 
                     <div className="notes-filters">
                         {[
-                            { id: 'all', label: 'Todas' },
-                            { id: 'pinned', label: 'Fijadas' },
-                            { id: 'favorites', label: 'Favoritas' },
-                            { id: 'checklists', label: 'Listas' }
+                            { id: 'all', label: uiT('Todas') },
+                            { id: 'pinned', label: uiT('Fijadas') },
+                            { id: 'favorites', label: uiT('Favoritas') },
+                            { id: 'checklists', label: uiT('Listas') }
                         ].map(item => (
                             <button
                                 key={item.id}
@@ -458,9 +452,9 @@ export default function Notes({
                         <select
                             value={category}
                             onChange={event => setCategory(event.target.value)}
-                            aria-label="Filtrar categoría"
+                            aria-label={uiT("Filtrar categoría")}
                         >
-                            <option value="all">Todas las categorías</option>
+                            <option value="all">{uiT("Todas las categorías")}</option>
 
                             {noteCategories.map(item => (
                                 <option key={item.id} value={item.id}>
@@ -475,11 +469,11 @@ export default function Notes({
                             <select
                                 value={sort}
                                 onChange={event => setSort(event.target.value)}
-                                aria-label="Ordenar notas"
+                                aria-label={uiT("Ordenar notas")}
                             >
-                                <option value="recent">Recientes</option>
-                                <option value="oldest">Antiguas</option>
-                                <option value="title">Título A-Z</option>
+                                <option value="recent">{uiT("Recientes")}</option>
+                                <option value="oldest">{uiT("Antiguas")}</option>
+                                <option value="title">{uiT("Título A-Z")}</option>
                             </select>
                         </div>
                     </div>
@@ -487,7 +481,7 @@ export default function Notes({
                     <div className="notes-results">
                         <span>
                             {filteredNotes.length}{' '}
-                            {filteredNotes.length === 1 ? 'nota' : 'notas'}
+                            {filteredNotes.length === 1 ? uiT('nota') : uiT('notas')}
                         </span>
                     </div>
 
@@ -503,20 +497,18 @@ export default function Notes({
 
                             <h3>
                                 {notes.length === 0
-                                    ? 'Tu historia empieza aquí'
-                                    : 'No encontramos notas'}
+                                    ? uiT('Tu historia empieza aquí')
+                                    : uiT('No encontramos notas')}
                             </h3>
 
                             <p>
                                 {notes.length === 0
-                                    ? 'Crea tu primera nota y guarda algo importante.'
-                                    : 'Prueba con otra búsqueda o categoría.'}
+                                    ? uiT('Crea tu primera nota y guarda algo importante.')
+                                    : uiT('Prueba con otra búsqueda o categoría.')}
                             </p>
 
                             {notes.length === 0 && (
-                                <button onClick={openCreate}>
-                                    Crear mi primera nota
-                                </button>
+                                <button onClick={openCreate}>{uiT("Crear mi primera nota")}</button>
                             )}
                         </div>
                     ) : (
@@ -584,8 +576,7 @@ export default function Notes({
                                                         ))}
 
                                                         <small>
-                                                            {completed} de {items.length} completadas
-                                                        </small>
+                                                            {completed}{uiT(" de ")}{items.length}{uiT(" completadas")}</small>
 
                                                         <div className="note-progress">
                                                             <div
@@ -612,7 +603,7 @@ export default function Notes({
                                                     <button
                                                         className={note.pinned ? 'selected' : ''}
                                                         onClick={() => requestAction('pin', note)}
-                                                        aria-label="Fijar o desfijar nota"
+                                                        aria-label={uiT("Fijar o desfijar nota")}
                                                     >
                                                         <Pin size={17} />
                                                     </button>
@@ -622,14 +613,14 @@ export default function Notes({
                                                         onClick={() =>
                                                             requestAction('favorite', note)
                                                         }
-                                                        aria-label="Cambiar favorito"
+                                                        aria-label={uiT("Cambiar favorito")}
                                                     >
                                                         <Star size={17} />
                                                     </button>
 
                                                     <button
                                                         onClick={() => openEdit(note)}
-                                                        aria-label="Editar nota"
+                                                        aria-label={uiT("Editar nota")}
                                                     >
                                                         <Pencil size={17} />
                                                     </button>
@@ -637,7 +628,7 @@ export default function Notes({
                                                     <button
                                                         className="delete"
                                                         onClick={() => requestAction('delete', note)}
-                                                        aria-label="Eliminar nota"
+                                                        aria-label={uiT("Eliminar nota")}
                                                     >
                                                         <Trash2 size={17} />
                                                     </button>
@@ -664,7 +655,7 @@ export default function Notes({
                             className="note-reader"
                             role="dialog"
                             aria-modal="true"
-                            aria-label="Leer nota"
+                            aria-label={uiT("Leer nota")}
                             style={{
                                 '--card-color':
                                     selectedNote.color || 'var(--accent)'
@@ -679,7 +670,7 @@ export default function Notes({
 
                                 <button
                                     onClick={() => setViewing(null)}
-                                    aria-label="Cerrar nota"
+                                    aria-label={uiT("Cerrar nota")}
                                 >
                                     <X size={23} />
                                 </button>
@@ -687,8 +678,7 @@ export default function Notes({
 
                             <h2>{selectedNote.title}</h2>
 
-                            <small>
-                                Actualizada el {formatDate(selectedNote.updatedAt)}
+                            <small>{uiT("Actualizada el ")}{formatDate(selectedNote.updatedAt)}
                             </small>
 
                             {selectedNote.type === 'checklist' ? (
@@ -722,9 +712,7 @@ export default function Notes({
                                 className="note-reader-edit"
                                 onClick={() => openEdit(selectedNote)}
                             >
-                                <Pencil size={18} />
-                                Editar nota
-                            </button>
+                                <Pencil size={18} />{uiT("Editar nota")}</button>
                         </motion.div>
                     </motion.div>
                 )}
@@ -742,7 +730,7 @@ export default function Notes({
                             className="nf-dialog"
                             role="dialog"
                             aria-modal="true"
-                            aria-label="Confirmar acción"
+                            aria-label={uiT("Confirmar acción")}
                             initial={{ scale: 0.9 }}
                             animate={{ scale: 1 }}
                             style={{
@@ -765,7 +753,7 @@ export default function Notes({
                             </p>
 
                             {confirmation.action === 'delete' && (
-                                <p>Esta acción no se puede deshacer.</p>
+                                <p>{uiT("Esta acción no se puede deshacer.")}</p>
                             )}
 
                             {error && (
@@ -779,15 +767,13 @@ export default function Notes({
                                         setConfirmation(null);
                                         setError('');
                                     }}
-                                >
-                                    Cancelar
-                                </button>
+                                >{uiT("Cancelar")}</button>
 
                                 <button
                                     disabled={busy}
                                     onClick={confirmAction}
                                 >
-                                    {busy ? 'Procesando...' : 'Confirmar'}
+                                    {busy ? uiT('Procesando...') : uiT('Confirmar')}
                                 </button>
                             </div>
                         </motion.div>

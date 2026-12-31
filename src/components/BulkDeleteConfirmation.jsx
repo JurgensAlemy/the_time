@@ -1,3 +1,4 @@
+import { uiT, uiFmt } from "../services/i18n";
 import { motion } from 'motion/react';
 import { Trash2 } from 'lucide-react';
 import { useState } from 'react';
@@ -47,39 +48,29 @@ export default function BulkDeleteConfirmation({
                 onClick={e => e.stopPropagation()}
                 role="alertdialog"
                 aria-modal="true"
-                aria-label="Eliminar actividades seleccionadas"
+                aria-label={uiT("Eliminar actividades seleccionadas")}
             >
                 <div className="delete-modal-icon">
                     <Trash2 size={28} />
                 </div>
 
-                <h2>¿Eliminar actividades?</h2>
+                <h2>{uiT("¿Eliminar actividades?")}</h2>
 
-                <p>
-                    Las actividades seleccionadas y sus
-                    recordatorios serán eliminados
-                    permanentemente.
-                </p>
+                <p>{uiT("Las actividades seleccionadas y sus recordatorios serán eliminados permanentemente.")}</p>
 
                 <div className="delete-event-preview">
-                    <span>SELECCIÓN ACTUAL</span>
+                    <span>{uiT("SELECCIÓN ACTUAL")}</span>
 
                     <strong>
-                        {events.length} actividades seleccionadas
-                    </strong>
+                        {events.length}{uiT(" actividades seleccionadas")}</strong>
 
                     {recurringCount > 0 && (
-                        <small>
-                            Se eliminarán únicamente las
-                            ocurrencias recurrentes seleccionadas.
-                        </small>
+                        <small>{uiT("Se eliminarán únicamente las ocurrencias recurrentes seleccionadas.")}</small>
                     )}
 
                     {academicCount > 0 && (
-                        <small>
-                            También se eliminarán {academicCount}
-                            {' '}tareas vinculadas a Mis estudios.
-                        </small>
+                        <small>{uiT("También se eliminarán ")}{academicCount}
+                            {' '}{uiT("tareas vinculadas a Mis estudios.")}</small>
                     )}
                 </div>
 
@@ -88,9 +79,7 @@ export default function BulkDeleteConfirmation({
                         className="delete-cancel-button"
                         onClick={onCancel}
                         disabled={deleting}
-                    >
-                        Cancelar
-                    </button>
+                    >{uiT("Cancelar")}</button>
 
                     <button
                         className="delete-confirm-button"
@@ -100,8 +89,8 @@ export default function BulkDeleteConfirmation({
                         <Trash2 size={17} />
 
                         {deleting
-                            ? 'Eliminando...'
-                            : `Eliminar (${events.length})`}
+                            ? uiT('Eliminando...')
+                            : uiFmt("Eliminar ({{0}})",(events.length))}
                     </button>
                 </div>
             </motion.section>

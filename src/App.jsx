@@ -1,3 +1,4 @@
+import { uiT, uiFmt, uiLocale } from "./services/i18n";
 import { syncAndroidBrandColor } from './services/androidBrandService';
 
 import { Fragment, useState, useEffect, useRef } from 'react';
@@ -142,53 +143,53 @@ const TTAppScroll = ttIosPwa ? 'div' : Fragment;
 
 
 const navigation = [
-  { id: 'home', label: 'Inicio', icon: House },
-  { id: 'calendar', label: 'Agenda', icon: CalendarDays },
-  { id: 'voice', label: 'Asistente', icon: Mic },
-  { id: 'notes', label: 'Notas', icon: StickyNote },
-  { id: 'settings', label: 'Ajustes', icon: Settings },
+  { id: 'home', label: uiT('Inicio'), icon: House },
+  { id: 'calendar', label: uiT('Agenda'), icon: CalendarDays },
+  { id: 'voice', label: uiT('Asistente'), icon: Mic },
+  { id: 'notes', label: uiT('Notas'), icon: StickyNote },
+  { id: 'settings', label: uiT('Ajustes'), icon: Settings },
 ];
 
 const defaultModules = [
-  { id: 'calendar', title: 'Mi agenda', description: 'Organiza tu tiempo', icon: CalendarDays, color: 'var(--primary)' },
-  { id: 'dalia', title: 'Dalia', description: 'Detalles y momentos', icon: Heart, color: '#f472b6' },
-  { id: 'notes', title: 'Mis notas', description: 'Guarda tus ideas', icon: StickyNote, color: '#fbbf24' },
+  { id: 'calendar', title: uiT('Mi agenda'), description: uiT('Organiza tu tiempo'), icon: CalendarDays, color: 'var(--primary)' },
+  { id: 'dalia', title: 'Dalia', description: uiT('Detalles y momentos'), icon: Heart, color: '#f472b6' },
+  { id: 'notes', title: uiT('Mis notas'), description: uiT('Guarda tus ideas'), icon: StickyNote, color: '#fbbf24' },
   {
     id: 'university',
-    title: 'Mis estudios',
-    description: 'Clases, horarios y tareas',
+    title: uiT('Mis estudios'),
+    description: uiT('Clases, horarios y tareas'),
     icon: GraduationCap,
     color: '#60a5fa'
   },
   {
     id: 'statistics',
-    title: 'Mis estadísticas',
-    description: 'Conoce tu progreso',
+    title: uiT('Mis estadísticas'),
+    description: uiT('Conoce tu progreso'),
     icon: BarChart3,
     color: '#34d399'
   },
 ];
 
 const titles = {
-  calendar: 'Mi agenda',
+  calendar: uiT('Mi agenda'),
   voice: 'Asistente de voz',
-  notes: 'Mis notas',
-  settings: 'Configuración',
+  notes: uiT('Mis notas'),
+  settings: uiT('Configuración'),
   dalia: 'Dalia',
-  university: 'Mis estudios',
-  search: 'Buscador',
-  statistics: 'Mis estadísticas',
-  notifications: 'Notificaciones',
-  create: 'Nueva actividad',
-  dailySummary: 'Mi resumen diario',
+  university: uiT('Mis estudios'),
+  search: uiT('Buscador'),
+  statistics: uiT('Mis estadísticas'),
+  notifications: uiT('Notificaciones'),
+  create: uiT('Nueva actividad'),
+  dailySummary: uiT('Mi resumen diario'),
 };
 
 const categories = {
   personal: { label: 'Personal', color: 'var(--primary)' },
-  university: { label: 'Estudios', color: '#60a5fa' },
-  dalia: { label: 'Persona especial', color: 'var(--special-accent)' },
-  work: { label: 'Trabajo', color: '#34d399' },
-  other: { label: 'Otros', color: '#fbbf24' }
+  university: { label: uiT('Estudios'), color: '#60a5fa' },
+  dalia: { label: uiT('Persona especial'), color: 'var(--special-accent)' },
+  work: { label: uiT('Trabajo'), color: '#34d399' },
+  other: { label: uiT('Otros'), color: '#fbbf24' }
 };
 
 function ActivityCard({
@@ -205,7 +206,7 @@ function ActivityCard({
 
   const eventDate = new Date(
     `${event.date}T12:00:00`
-  ).toLocaleDateString('es-PE', {
+  ).toLocaleDateString(uiLocale(), {
     day: 'numeric',
     month: 'short'
   });
@@ -251,9 +252,7 @@ function ActivityCard({
         <div className="activity-meta">
           {event.seriesId && (
             <span className="activity-recurring">
-              <Repeat size={14} />
-              Recurrente
-            </span>
+              <Repeat size={14} />{uiT("Recurrente")}</span>
           )}
           <span>
             <CalendarDays size={14} />
@@ -262,7 +261,7 @@ function ActivityCard({
 
           <span>
             <Clock size={14} />
-            {event.time || 'Todo el día'}
+            {event.time || uiT('Todo el día')}
             {event.endTime && ` - ${event.endTime}`}
           </span>
 
@@ -276,16 +275,13 @@ function ActivityCard({
           {event.reminders?.length > 0 && (
             <span>
               <Bell size={14} />
-              {event.reminders.length} recordatorio(s)
-            </span>
+              {event.reminders.length}{uiT(" recordatorio(s)")}</span>
           )}
         </div>
 
         {event.status === 'completed' && (
           <span className="activity-completed">
-            <CheckCircle2 size={14} />
-            Completada
-          </span>
+            <CheckCircle2 size={14} />{uiT("Completada")}</span>
         )}
       </div>
 
@@ -293,8 +289,8 @@ function ActivityCard({
         <button
           type="button"
           className="activity-delete-button"
-          aria-label={`Eliminar ${event.title}`}
-          title="Eliminar actividad"
+          aria-label={uiFmt("Eliminar {{0}}",(event.title))}
+          title={uiT("Eliminar actividad")}
           onClick={() => onDelete(event.id)}
         >
           <Trash2 size={19} />
@@ -412,7 +408,7 @@ export default function App() {
 
       if (hasErrors) {
         setToast(
-          'Algunos recordatorios académicos no pudieron sincronizarse.'
+          uiT('Algunos recordatorios académicos no pudieron sincronizarse.')
         );
       }
     }
@@ -524,14 +520,14 @@ export default function App() {
         );
 
         setToast(
-          'Perfil guardado, pero no se pudieron actualizar todos los recordatorios.'
+          uiT('Perfil guardado, pero no se pudieron actualizar todos los recordatorios.')
         );
 
         return;
       }
     }
 
-    setToast('Perfil actualizado correctamente');
+    setToast(uiT('Perfil actualizado correctamente'));
   }
 
   const [page, setPage] = useState('home');
@@ -551,13 +547,13 @@ export default function App() {
       if (
         item.accountId !== getLastKnownAccountId()
       ) {
-        setToast('La cuenta ha cambiado.');
+        setToast(uiT('La cuenta ha cambiado.'));
         return;
       }
 
       if (!profile?.specialSectionEnabled) {
         setToast(
-          'La sección especial está desactivada.'
+          uiT('La sección especial está desactivada.')
         );
         return;
       }
@@ -619,7 +615,7 @@ export default function App() {
 
     if (item.type === 'anniversary') {
       if (!profile?.specialSectionEnabled) {
-        setToast('La sección especial está desactivada');
+        setToast(uiT('La sección especial está desactivada'));
         return;
       }
 
@@ -636,13 +632,13 @@ export default function App() {
     );
 
     if (!record) {
-      setToast('Este registro ya no está disponible');
+      setToast(uiT('Este registro ya no está disponible'));
       return;
     }
 
     if (item.type === 'event' && record.archivedAt) {
       setToast(
-        'Esta actividad está archivada. Puedes restaurarla desde Almacenamiento.'
+        uiT('Esta actividad está archivada. Puedes restaurarla desde Almacenamiento.')
       );
       return;
     }
@@ -664,7 +660,7 @@ export default function App() {
       targetPage === 'university' &&
       !profile?.studiesEnabled
     ) {
-      setToast('La sección de estudios está desactivada');
+      setToast(uiT('La sección de estudios está desactivada'));
       return;
     }
 
@@ -677,7 +673,7 @@ export default function App() {
         );
 
         if (!task) {
-          setToast('La actividad académica ya no está disponible.');
+          setToast(uiT('La actividad académica ya no está disponible.'));
           return;
         }
 
@@ -689,13 +685,13 @@ export default function App() {
       );
 
       if (!cycle) {
-        setToast('El ciclo académico ya no está disponible.');
+        setToast(uiT('El ciclo académico ya no está disponible.'));
         return;
       }
 
       if (cycle.archivedAt) {
         setToast(
-          'Este ciclo está archivado. Puedes restaurarlo desde Almacenamiento.'
+          uiT('Este ciclo está archivado. Puedes restaurarlo desde Almacenamiento.')
         );
         return;
       }
@@ -705,7 +701,7 @@ export default function App() {
       targetPage === 'dalia' &&
       !profile?.specialSectionEnabled
     ) {
-      setToast('La sección especial está desactivada');
+      setToast(uiT('La sección especial está desactivada'));
       return;
     }
 
@@ -986,7 +982,7 @@ export default function App() {
               setToast(
                 item.body ||
                 item.title ||
-                'Tienes una nueva notificación.'
+                uiT('Tienes una nueva notificación.')
               );
             }
           })
@@ -1374,12 +1370,12 @@ export default function App() {
         const handled = await handleAccountCallback(url);
 
         if (handled && !disposed) {
-          setToast('Cuenta confirmada correctamente');
+          setToast(uiT('Cuenta confirmada correctamente'));
         }
       } catch {
         if (!disposed) {
           setToast(
-            'No se pudo confirmar la cuenta. Revisa el enlace.'
+            uiT('No se pudo confirmar la cuenta. Revisa el enlace.')
           );
         }
       } finally {
@@ -1426,7 +1422,7 @@ export default function App() {
     initializeAuthLinks().catch(() => {
       if (!disposed) {
         setToast(
-          'No se pudieron preparar los enlaces de autenticación.'
+          uiT('No se pudieron preparar los enlaces de autenticación.')
         );
       }
     });
@@ -1465,7 +1461,7 @@ export default function App() {
 
     openNotificationTarget(item).catch(error => {
       console.error(error);
-      setToast('No se pudo abrir la notificación.');
+      setToast(uiT('No se pudo abrir la notificación.'));
     });
 
   }, [
@@ -1497,7 +1493,7 @@ export default function App() {
       !profile?.specialSectionEnabled
     ) {
       setPendingSharedPush(null);
-      setToast('Nuestro espacio no está disponible.');
+      setToast(uiT('Nuestro espacio no está disponible.'));
       return;
     }
 
@@ -1517,7 +1513,7 @@ export default function App() {
           setPendingNotification(item);
         } else {
           setToast(
-            'La notificación ya no está disponible.'
+            uiT('La notificación ya no está disponible.')
           );
         }
       })
@@ -1526,7 +1522,7 @@ export default function App() {
 
         setPendingSharedPush(null);
         setToast(
-          'No se pudo abrir la notificación.'
+          uiT('No se pudo abrir la notificación.')
         );
       });
 
@@ -1594,18 +1590,18 @@ export default function App() {
   const hour = now.getHours();
 
   const greeting = hour < 12
-    ? 'Buenos días'
+    ? uiT('Buenos días')
     : hour < 19
-      ? 'Buenas tardes'
-      : 'Buenas noches';
+      ? uiT('Buenas tardes')
+      : uiT('Buenas noches');
 
-  const date = now.toLocaleDateString('es-PE', {
+  const date = now.toLocaleDateString(uiLocale(), {
     weekday: 'long',
     day: 'numeric',
     month: 'long'
   });
 
-  const time = now.toLocaleTimeString('es-PE', {
+  const time = now.toLocaleTimeString(uiLocale(), {
     hour: '2-digit',
     minute: '2-digit',
     hour12: false
@@ -1783,7 +1779,7 @@ export default function App() {
         if (!disposed) {
           setToast(
             error.message ||
-            'No se pudo programar el resumen diario.'
+            uiT('No se pudo programar el resumen diario.')
           );
         }
       } finally {
@@ -2013,10 +2009,10 @@ export default function App() {
   async function handleCreateEvent(data, scope = 'single') {
     if (editingEvent) {
       await updateEvent(editingEvent.id, data, scope);
-      setToast('Actividad actualizada correctamente');
+      setToast(uiT('Actividad actualizada correctamente'));
     } else {
       await createEvent(data);
-      setToast('Actividad guardada correctamente');
+      setToast(uiT('Actividad guardada correctamente'));
     }
 
     setEditingEvent(null);
@@ -2027,10 +2023,10 @@ export default function App() {
   async function handleCompleteEvent(id) {
     try {
       await completeEvent(id);
-      setToast('Actividad completada correctamente');
+      setToast(uiT('Actividad completada correctamente'));
     } catch (error) {
       console.error(error);
-      setToast('No se pudo completar la actividad');
+      setToast(uiT('No se pudo completar la actividad'));
     }
   }
 
@@ -2054,14 +2050,14 @@ export default function App() {
 
       setToast(
         eventToDelete.seriesId && scope === 'all'
-          ? 'Serie eliminada correctamente'
+          ? uiT('Serie eliminada correctamente')
           : scope === 'future'
-            ? 'Repeticiones eliminadas correctamente'
-            : 'Actividad eliminada correctamente'
+            ? uiT('Repeticiones eliminadas correctamente')
+            : uiT('Actividad eliminada correctamente')
       );
     } catch (error) {
       console.error(error);
-      setToast('No se pudo eliminar la actividad');
+      setToast(uiT('No se pudo eliminar la actividad'));
     }
   }
 
@@ -2093,19 +2089,19 @@ export default function App() {
 
       if (result.failed.length > 0) {
         setToast(
-          `${result.deleted.length} eliminadas. ` +
-          `${result.failed.length} no pudieron eliminarse.`
+          uiFmt("{{0}} eliminadas. ",(result.deleted.length)) +
+          uiFmt("{{0}} no pudieron eliminarse.",(result.failed.length))
         );
       } else {
         setToast(
-          `${result.deleted.length} actividades eliminadas correctamente`
+          uiFmt("{{0}} actividades eliminadas correctamente",(result.deleted.length))
         );
       }
     } catch (error) {
       console.error(error);
 
       setToast(
-        'No se pudo completar la eliminación múltiple.'
+        uiT('No se pudo completar la eliminación múltiple.')
       );
     } finally {
       setBulkDeleting(false);
@@ -2115,10 +2111,10 @@ export default function App() {
   async function handleReopenEvent(id) {
     try {
       await reopenEvent(id);
-      setToast('Actividad marcada como pendiente');
+      setToast(uiT('Actividad marcada como pendiente'));
     } catch (error) {
       console.error(error);
-      setToast('No se pudo reabrir la actividad');
+      setToast(uiT('No se pudo reabrir la actividad'));
     }
   }
 
@@ -2153,14 +2149,12 @@ export default function App() {
       <div className="ob-screen">
         <div className="ob-main">
           <div className="ob-content">
-            <h1>Algo salió mal</h1>
+            <h1>{uiT("Algo salió mal")}</h1>
             <p>{profileError}</p>
             <button
               className="ob-primary"
               onClick={() => window.location.reload()}
-            >
-              Reintentar
-            </button>
+            >{uiT("Reintentar")}</button>
           </div>
         </div>
       </div>
@@ -2192,7 +2186,7 @@ export default function App() {
         <div className="header-actions">
           <button
             className="icon-button"
-            aria-label="Buscar"
+            aria-label={uiT("Buscar")}
             onClick={() => navigateTo('search')}
             disabled={navigationLocked}
           >
@@ -2201,7 +2195,7 @@ export default function App() {
 
           <button
             className="icon-button notification-bell-button"
-            aria-label={`Notificaciones: ${unreadNotifications} sin leer`}
+            aria-label={uiFmt("Notificaciones: {{0}} sin leer",(unreadNotifications))}
             onClick={() => navigateTo('notifications')}
             disabled={navigationLocked}
           >
@@ -2218,7 +2212,7 @@ export default function App() {
 
           <button
             className="icon-button"
-            aria-label="Cambiar tema"
+            aria-label={uiT("Cambiar tema")}
             onClick={toggleTheme}
           >
             {theme === 'dark'
@@ -2242,7 +2236,7 @@ export default function App() {
                 <section className="welcome">
                   <p className="date-label">{date}</p>
                   <h1>{greeting}, {profile.name}<span>.</span></h1>
-                  <p>Tu tiempo, tus recuerdos, tu vida.</p>
+                  <p>{uiT("Tu tiempo, tus recuerdos, tu vida.")}</p>
                 </section>
 
                 <section className="hero-card">
@@ -2250,20 +2244,16 @@ export default function App() {
 
                   <div className="hero-content">
                     <span className="hero-label">
-                      <Sparkles size={15} />
-                      TU ESPACIO PERSONAL
-                    </span>
+                      <Sparkles size={15} />{uiT("TU ESPACIO PERSONAL")}</span>
 
                     <h2>{time}</h2>
-                    <p>¿Qué necesitas recordar hoy?</p>
+                    <p>{uiT("¿Qué necesitas recordar hoy?")}</p>
 
                     <button
                       className="hero-button"
                       onClick={() => setPage('voice')}
                     >
-                      <Mic size={19} />
-                      Hablar con The Time
-                    </button>
+                      <Mic size={19} />{uiT("Hablar con The Time")}</button>
                   </div>
                 </section>
 
@@ -2279,19 +2269,19 @@ export default function App() {
                   <div className="stat-card">
                     <CalendarClock size={23} color="var(--primary)" />
                     <strong>{pendingEvents.length}</strong>
-                    <span>Pendientes</span>
+                    <span>{uiT("Pendientes")}</span>
                   </div>
 
                   <div className="stat-card">
                     <CheckCircle2 size={23} color="#4ade80" />
                     <strong>{completedEvents.length}</strong>
-                    <span>Completadas</span>
+                    <span>{uiT("Completadas")}</span>
                   </div>
                 </section>
 
                 <section className="section">
                   <div className="section-heading">
-                    <h2>Mis espacios</h2>
+                    <h2>{uiT("Mis espacios")}</h2>
                   </div>
 
                   <div className="modules-grid">
@@ -2328,14 +2318,12 @@ export default function App() {
 
                 <section className="section">
                   <div className="section-heading">
-                    <h2>Próximas actividades</h2>
+                    <h2>{uiT("Próximas actividades")}</h2>
 
                     <button
                       className="text-button"
                       onClick={() => setPage('calendar')}
-                    >
-                      Ver todo
-                    </button>
+                    >{uiT("Ver todo")}</button>
                   </div>
 
                   {upcomingEvents.length > 0 ? (
@@ -2352,23 +2340,19 @@ export default function App() {
                         className="primary-button full-button"
                         onClick={openCreate}
                       >
-                        <Plus size={18} />
-                        Nueva actividad
-                      </button>
+                        <Plus size={18} />{uiT("Nueva actividad")}</button>
                     </div>
                   ) : (
                     <div className="empty-state">
                       <CalendarDays size={34} />
-                      <h3>Tu agenda está libre</h3>
-                      <p>Aquí aparecerán tus próximos compromisos.</p>
+                      <h3>{uiT("Tu agenda está libre")}</h3>
+                      <p>{uiT("Aquí aparecerán tus próximos compromisos.")}</p>
 
                       <button
                         className="primary-button"
                         onClick={openCreate}
                       >
-                        <Plus size={18} />
-                        Nueva actividad
-                      </button>
+                        <Plus size={18} />{uiT("Nueva actividad")}</button>
                     </div>
                   )}
                 </section>
@@ -2379,7 +2363,7 @@ export default function App() {
                 <div className="page-title-row">
                   <button
                     className="icon-button"
-                    aria-label="Volver"
+                    aria-label={uiT("Volver")}
                     onClick={() => {
                       if (
                         page === 'university' &&
@@ -2423,9 +2407,7 @@ export default function App() {
                       className="primary-button full-button"
                       onClick={openCreate}
                     >
-                      <Plus size={19} />
-                      Nueva actividad
-                    </button>
+                      <Plus size={19} />{uiT("Nueva actividad")}</button>
 
                     <AgendaCalendar
                       searchTarget={searchTarget}
@@ -2511,8 +2493,8 @@ export default function App() {
                       ? <Mic size={40} />
                       : <Sparkles size={34} />}
 
-                    <h3>Módulo en preparación</h3>
-                    <p>Próximamente integraremos sus funcionalidades.</p>
+                    <h3>{uiT("Módulo en preparación")}</h3>
+                    <p>{uiT("Próximamente integraremos sus funcionalidades.")}</p>
                   </div>
                 )}
               </section>
@@ -2572,7 +2554,7 @@ export default function App() {
 
       <nav
         className="bottom-nav"
-        aria-label="Navegación principal"
+        aria-label={uiT("Navegación principal")}
       >
         {navigation.map(({ id, label, icon: Icon }) => (
           <button

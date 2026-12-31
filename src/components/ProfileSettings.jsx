@@ -1,11 +1,14 @@
+import { uiT } from "../services/i18n";
+import LanguageSettings from './LanguageSettings';
 import BackupManager from './BackupManager';
+import UpdateCenter from './UpdateCenter';
 import { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import {
   User, Palette, Heart, CalendarDays,
   Sun, Moon, Save, Check, GraduationCap,
   Bell, Volume2, Vibrate, Sunrise,
-  HardDrive, ShieldCheck, ChevronRight, ArrowLeft
+  HardDrive, ShieldCheck, ChevronRight, ArrowLeft, RefreshCw, Languages
 } from 'lucide-react';
 
 import { educationLevels } from '../services/profileService';
@@ -21,14 +24,14 @@ import {
 import '../styles/profile-settings.css';
 
 const colors = [
-  { name: 'Lavanda', value: '#8b7cf6' },
-  { name: 'Rosa', value: '#f472b6' },
-  { name: 'Azul', value: '#60a5fa' },
-  { name: 'Verde', value: '#34d399' },
-  { name: 'Dorado', value: '#fbbf24' },
+  { name: uiT('Lavanda'), value: '#8b7cf6' },
+  { name: uiT('Rosa'), value: '#f472b6' },
+  { name: uiT('Azul'), value: '#60a5fa' },
+  { name: uiT('Verde'), value: '#34d399' },
+  { name: uiT('Dorado'), value: '#fbbf24' },
   { name: 'Coral', value: '#fb7185' },
-  { name: 'Turquesa', value: '#2dd4bf' },
-  { name: 'Naranja', value: '#fb923c' }
+  { name: uiT('Turquesa'), value: '#2dd4bf' },
+  { name: uiT('Naranja'), value: '#fb923c' }
 ];
 
 function ColorPicker({ value, onChange }) {
@@ -133,48 +136,50 @@ export default function ProfileSettings({
 
   const settingsGroups = [
     {
-      title: 'Cuenta y sincronización',
+      title: uiT('Cuenta y sincronización'),
       items: [
         {
           id: 'account',
-          title: 'Mi cuenta',
+          title: uiT('Mi cuenta'),
           description: accountLoading
-            ? 'Comprobando sesión...'
+            ? uiT("Comprobando sesión...")
             : accountError
-              ? 'No se pudo comprobar la sesión'
+              ? uiT("No se pudo comprobar la sesión")
               : accountSession
-                ? 'Sesión iniciada · Administrar cuenta'
-                : 'Inicia sesión o crea una cuenta',
+                ? uiT("Sesión iniciada · Administrar cuenta")
+                : uiT("Inicia sesión o crea una cuenta"),
           icon: User,
           color: '#8b7cf6'
         }
       ]
     },
     {
-      title: 'Personalización',
+      title: uiT('Personalización'),
       items: [
-        { id: 'personal', title: 'Información personal', description: 'Tu nombre y perfil', icon: User, color: '#8b7cf6' },
-        { id: 'appearance', title: 'Apariencia', description: 'Colores y tema', icon: Palette, color: '#34d399' },
-        { id: 'special', title: 'Persona especial', description: 'Tu espacio y aniversario', icon: Heart, color: '#f472b6' },
-        { id: 'studies', title: 'Mis estudios', description: 'Preferencias académicas', icon: GraduationCap, color: '#60a5fa' }
+        { id: 'personal', title: uiT('Información personal'), description: uiT('Tu nombre y perfil'), icon: User, color: '#8b7cf6' },
+        { id: 'appearance', title: uiT('Apariencia'), description: uiT('Colores y tema'), icon: Palette, color: '#34d399' },
+        { id: 'special', title: uiT('Persona especial'), description: uiT('Tu espacio y aniversario'), icon: Heart, color: '#f472b6' },
+        { id: 'studies', title: uiT('Mis estudios'), description: uiT('Preferencias académicas'), icon: GraduationCap, color: '#60a5fa' }
       ]
     },
     {
-      title: 'Preferencias',
+      title: uiT('Preferencias'),
       items: [
-        { id: 'notifications', title: 'Notificaciones', description: 'Sonido y vibración', icon: Bell, color: '#fbbf24' },
-        { id: 'summary', title: 'Resumen diario', description: 'Visualización y recordatorios', icon: Sunrise, color: '#fb923c' }
+        { id: 'language', title: uiT('Idioma'), description: 'Español / English', icon: Languages, color: '#8b7cf6' },
+        { id: 'updates', title: uiT('Actualizaciones'), description: uiT('Consulta si hay una nueva versión'), icon: RefreshCw, color: '#60a5fa' },
+        { id: 'notifications', title: uiT('Notificaciones'), description: uiT('Sonido y vibración'), icon: Bell, color: '#fbbf24' },
+        { id: 'summary', title: uiT('Resumen diario'), description: uiT('Visualización y recordatorios'), icon: Sunrise, color: '#fb923c' }
       ]
     },
     {
-      title: 'Datos y almacenamiento',
+      title: uiT('Datos y almacenamiento'),
       items: [
-        { id: 'storage', title: 'Almacenamiento', description: 'Administra tus datos locales', icon: HardDrive, color: '#2dd4bf' },
-        { id: 'backup', title: 'Copias de seguridad', description: 'Guarda o recupera una copia local cifrada', icon: ShieldCheck, color: '#8b7cf6' },
+        { id: 'storage', title: uiT('Almacenamiento'), description: uiT('Administra tus datos locales'), icon: HardDrive, color: '#2dd4bf' },
+        { id: 'backup', title: uiT('Copias de seguridad'), description: uiT('Guarda o recupera una copia local cifrada'), icon: ShieldCheck, color: '#8b7cf6' },
         {
           id: 'backupReminder',
-          title: 'Recordatorio de respaldo',
-          description: 'Protege tus datos cada semana',
+          title: uiT('Recordatorio de respaldo'),
+          description: uiT('Protege tus datos cada semana'),
           icon: Bell,
           color: '#34d399'
         }
@@ -194,7 +199,7 @@ export default function ProfileSettings({
     event.preventDefault();
 
     if (!form.name.trim()) {
-      setError('Escribe tu nombre.');
+      setError(uiT('Escribe tu nombre.'));
       return;
     }
 
@@ -202,12 +207,12 @@ export default function ProfileSettings({
       form.specialSectionEnabled &&
       !form.specialPersonName.trim()
     ) {
-      setError('Escribe el nombre de tu persona especial.');
+      setError(uiT('Escribe el nombre de tu persona especial.'));
       return;
     }
 
     if (form.studiesEnabled && !form.educationLevel) {
-      setError('Selecciona tu nivel de estudios.');
+      setError(uiT('Selecciona tu nivel de estudios.'));
       return;
     }
 
@@ -223,7 +228,7 @@ export default function ProfileSettings({
       });
       setActiveSection('menu');
     } catch (err) {
-      setError('No se pudieron guardar los cambios.');
+      setError(uiT('No se pudieron guardar los cambios.'));
     } finally {
       setSaving(false);
     }
@@ -231,8 +236,8 @@ export default function ProfileSettings({
 
   function goBack() {
     if (saving) return;
-    if (!['storage', 'backup', 'account'].includes(activeSection) && Object.keys(form).some(key => form[key] !== profile[key])) {
-      if (!window.confirm('¿Regresar sin guardar los cambios?')) return;
+    if (!['storage', 'backup', 'account', 'updates', 'language'].includes(activeSection) && Object.keys(form).some(key => form[key] !== profile[key])) {
+      if (!window.confirm(uiT('¿Regresar sin guardar los cambios?'))) return;
     }
     setForm({ ...profile });
     setError('');
@@ -251,9 +256,7 @@ export default function ProfileSettings({
           className="ps-back"
           onClick={goBack}
         >
-          <ArrowLeft size={20} />
-          Volver a Ajustes
-        </button>
+          <ArrowLeft size={20} />{uiT("Volver a Ajustes")}</button>
 
         <AccountSettings
           personalProfile={profile}
@@ -267,7 +270,7 @@ export default function ProfileSettings({
     <motion.form
       className="ps-container"
       onSubmit={event => {
-        if (activeSection === 'menu' || ['storage', 'backup', 'account'].includes(activeSection) || saving) {
+        if (activeSection === 'menu' || ['storage', 'backup', 'account', 'updates', 'language'].includes(activeSection) || saving) {
           event.preventDefault();
           return;
         }
@@ -278,8 +281,7 @@ export default function ProfileSettings({
     >
       {activeSection !== 'menu' && (
         <button type="button" className="ps-back" onClick={goBack} disabled={saving}>
-          <ArrowLeft size={20} /> Volver a Ajustes
-        </button>
+          <ArrowLeft size={20} />{uiT(" Volver a Ajustes")}</button>
       )}
       {activeSection === 'menu' && (
         <section className="ps-profile">
@@ -290,8 +292,8 @@ export default function ProfileSettings({
             {form.name.trim().charAt(0).toUpperCase() || 'U'}
           </div>
 
-          <h2>{form.name || 'Tu perfil'}</h2>
-          <p>Tu espacio, a tu manera.</p>
+          <h2>{form.name || uiT('Tu perfil')}</h2>
+          <p>{uiT("Tu espacio, a tu manera.")}</p>
         </section>
       )}
 
@@ -346,21 +348,24 @@ export default function ProfileSettings({
         </div>
       )}
 
+      {activeSection === 'updates' && <UpdateCenter />}
+      {activeSection === 'language' && <LanguageSettings />}
+
       {activeSection === 'personal' && (
         <section className="ps-card">
           <div className="ps-heading">
             <User size={21} />
-            <h3>Información personal</h3>
+            <h3>{uiT("Información personal")}</h3>
           </div>
 
           <label className="ps-field">
-            <span>Tu nombre</span>
+            <span>{uiT("Tu nombre")}</span>
             <input
               required
               maxLength={40}
               value={form.name}
               onChange={e => update('name', e.target.value)}
-              placeholder="Escribe tu nombre"
+              placeholder={uiT("Escribe tu nombre")}
             />
           </label>
         </section>
@@ -370,12 +375,10 @@ export default function ProfileSettings({
         <section className="ps-card">
           <div className="ps-heading">
             <Palette size={21} />
-            <h3>Apariencia</h3>
+            <h3>{uiT("Apariencia")}</h3>
           </div>
 
-          <p className="ps-description">
-            Elige el color que representa tu personalidad.
-          </p>
+          <p className="ps-description">{uiT("Elige el color que representa tu personalidad.")}</p>
 
           <ColorPicker
             value={form.favoriteColor}
@@ -386,15 +389,15 @@ export default function ProfileSettings({
 
           <div className="ps-option">
             <div>
-              <strong>Tema de la aplicación</strong>
-              <p>{theme === 'dark' ? 'Modo oscuro' : 'Modo claro'}</p>
+              <strong>{uiT("Tema de la aplicación")}</strong>
+              <p>{theme === 'dark' ? uiT('Modo oscuro') : uiT('Modo claro')}</p>
             </div>
 
             <button
               type="button"
               className="ps-theme-button"
               onClick={onToggleTheme}
-              aria-label="Cambiar tema"
+              aria-label={uiT("Cambiar tema")}
             >
               {theme === 'dark'
                 ? <Sun size={21} />
@@ -408,19 +411,19 @@ export default function ProfileSettings({
         <section className="ps-card">
           <div className="ps-heading ps-special-heading">
             <Heart size={21} />
-            <h3>Persona especial</h3>
+            <h3>{uiT("Persona especial")}</h3>
           </div>
 
           <div className="ps-option">
             <div>
-              <strong>Activar espacio especial</strong>
-              <p>Un lugar para sus momentos y recuerdos.</p>
+              <strong>{uiT("Activar espacio especial")}</strong>
+              <p>{uiT("Un lugar para sus momentos y recuerdos.")}</p>
             </div>
 
             <button
               type="button"
               role="switch"
-              aria-label="Activar espacio especial"
+              aria-label={uiT("Activar espacio especial")}
               aria-checked={form.specialSectionEnabled}
               className={`ps-switch ${form.specialSectionEnabled ? 'active' : ''
                 }`}
@@ -446,7 +449,7 @@ export default function ProfileSettings({
               animate={{ opacity: 1, y: 0 }}
             >
               <label className="ps-field">
-                <span>Nombre o apodo</span>
+                <span>{uiT("Nombre o apodo")}</span>
                 <input
                   required
                   maxLength={40}
@@ -454,13 +457,11 @@ export default function ProfileSettings({
                   onChange={e =>
                     update('specialPersonName', e.target.value)
                   }
-                  placeholder="¿Cómo le llamas?"
+                  placeholder={uiT("¿Cómo le llamas?")}
                 />
               </label>
 
-              <span className="ps-field-title">
-                Su color favorito
-              </span>
+              <span className="ps-field-title">{uiT("Su color favorito")}</span>
 
               <ColorPicker
                 value={form.specialPersonColor}
@@ -471,9 +472,7 @@ export default function ProfileSettings({
 
               <label className="ps-field">
                 <span>
-                  <CalendarDays size={16} />
-                  Fecha de aniversario
-                </span>
+                  <CalendarDays size={16} />{uiT("Fecha de aniversario")}</span>
 
                 <input
                   type="date"
@@ -483,7 +482,7 @@ export default function ProfileSettings({
                   }
                 />
 
-                <small>Opcional. Una fecha para recordar.</small>
+                <small>{uiT("Opcional. Una fecha para recordar.")}</small>
               </label>
             </motion.div>
           )}
@@ -494,19 +493,19 @@ export default function ProfileSettings({
         <section className="ps-card ps-studies-card">
           <div className="ps-heading">
             <GraduationCap size={21} />
-            <h3>Mis estudios</h3>
+            <h3>{uiT("Mis estudios")}</h3>
           </div>
 
           <div className="ps-option">
             <div>
-              <strong>Activar espacio académico</strong>
-              <p>Organiza tus clases, horarios y actividades.</p>
+              <strong>{uiT("Activar espacio académico")}</strong>
+              <p>{uiT("Organiza tus clases, horarios y actividades.")}</p>
             </div>
 
             <button
               type="button"
               role="switch"
-              aria-label="Activar espacio académico"
+              aria-label={uiT("Activar espacio académico")}
               aria-checked={form.studiesEnabled}
               className={`ps-switch ${form.studiesEnabled ? 'active' : ''
                 }`}
@@ -525,7 +524,7 @@ export default function ProfileSettings({
               animate={{ opacity: 1, y: 0 }}
             >
               <label className="ps-field">
-                <span>Nivel de estudios</span>
+                <span>{uiT("Nivel de estudios")}</span>
 
                 <select
                   value={form.educationLevel}
@@ -534,7 +533,7 @@ export default function ProfileSettings({
                   }
                   required
                 >
-                  <option value="">Seleccionar nivel</option>
+                  <option value="">{uiT("Seleccionar nivel")}</option>
 
                   {educationLevels.map(level => (
                     <option key={level.id} value={level.id}>
@@ -546,10 +545,7 @@ export default function ProfileSettings({
             </motion.div>
           )}
 
-          <p className="ps-description">
-            Desactivar este espacio no eliminará tu
-            información académica.
-          </p>
+          <p className="ps-description">{uiT("Desactivar este espacio no eliminará tu información académica.")}</p>
         </section>
       )}
 
@@ -557,21 +553,20 @@ export default function ProfileSettings({
         <section className="ps-card ps-notifications-card">
           <div className="ps-heading">
             <Bell size={21} />
-            <h3>Notificaciones</h3>
+            <h3>{uiT("Notificaciones")}</h3>
           </div>
 
           <div className="ps-option">
             <div>
               <strong>
-                <Volume2 size={17} /> Sonido
-              </strong>
-              <p>Reproducir sonido al recibir recordatorios.</p>
+                <Volume2 size={17} />{uiT(" Sonido")}</strong>
+              <p>{uiT("Reproducir sonido al recibir recordatorios.")}</p>
             </div>
 
             <button
               type="button"
               role="switch"
-              aria-label="Activar sonido"
+              aria-label={uiT("Activar sonido")}
               aria-checked={form.notificationSound}
               className={`ps-switch ${form.notificationSound ? 'active' : ''
                 }`}
@@ -588,15 +583,14 @@ export default function ProfileSettings({
           <div className="ps-option">
             <div>
               <strong>
-                <Vibrate size={17} /> Vibración
-              </strong>
-              <p>Vibrar al recibir una notificación.</p>
+                <Vibrate size={17} />{uiT(" Vibración")}</strong>
+              <p>{uiT("Vibrar al recibir una notificación.")}</p>
             </div>
 
             <button
               type="button"
               role="switch"
-              aria-label="Activar vibración"
+              aria-label={uiT("Activar vibración")}
               aria-checked={form.notificationVibration}
               className={`ps-switch ${form.notificationVibration ? 'active' : ''
                 }`}
@@ -611,9 +605,7 @@ export default function ProfileSettings({
             </button>
           </div>
 
-          <p className="ps-description">
-            Personaliza cómo deseas recibir tus recordatorios.
-          </p>
+          <p className="ps-description">{uiT("Personaliza cómo deseas recibir tus recordatorios.")}</p>
         </section>
       )}
 
@@ -621,19 +613,19 @@ export default function ProfileSettings({
         <section className="ps-card ps-summary-card">
           <div className="ps-heading">
             <Sunrise size={21} />
-            <h3>Resumen diario</h3>
+            <h3>{uiT("Resumen diario")}</h3>
           </div>
 
           <div className="ps-option">
             <div>
-              <strong>Mostrar resumen en Inicio</strong>
-              <p>Consulta tus actividades y progreso diario.</p>
+              <strong>{uiT("Mostrar resumen en Inicio")}</strong>
+              <p>{uiT("Consulta tus actividades y progreso diario.")}</p>
             </div>
 
             <button
               type="button"
               role="switch"
-              aria-label="Mostrar resumen diario"
+              aria-label={uiT("Mostrar resumen diario")}
               aria-checked={form.dailySummaryEnabled !== false}
               className={`ps-switch ${form.dailySummaryEnabled !== false ? 'active' : ''
                 }`}
@@ -652,14 +644,14 @@ export default function ProfileSettings({
 
           <div className="ps-option">
             <div>
-              <strong>Recordatorio diario</strong>
-              <p>Recibe una invitación para organizar tu día.</p>
+              <strong>{uiT("Recordatorio diario")}</strong>
+              <p>{uiT("Recibe una invitación para organizar tu día.")}</p>
             </div>
 
             <button
               type="button"
               role="switch"
-              aria-label="Activar recordatorio diario"
+              aria-label={uiT("Activar recordatorio diario")}
               aria-checked={!!form.dailySummaryNotificationEnabled}
               className={`ps-switch ${form.dailySummaryNotificationEnabled ? 'active' : ''
                 }`}
@@ -681,7 +673,7 @@ export default function ProfileSettings({
               animate={{ opacity: 1, y: 0 }}
             >
               <label className="ps-field">
-                <span>Hora del recordatorio</span>
+                <span>{uiT("Hora del recordatorio")}</span>
 
                 <input
                   type="time"
@@ -692,17 +684,12 @@ export default function ProfileSettings({
                   }
                 />
 
-                <small>
-                  Elige cuándo deseas organizar tu día.
-                </small>
+                <small>{uiT("Elige cuándo deseas organizar tu día.")}</small>
               </label>
             </motion.div>
           )}
 
-          <p className="ps-description">
-            Tu resumen se actualiza automáticamente según
-            tus actividades y clases.
-          </p>
+          <p className="ps-description">{uiT("Tu resumen se actualiza automáticamente según tus actividades y clases.")}</p>
         </section>
       )}
 
@@ -710,13 +697,13 @@ export default function ProfileSettings({
         <section className="ps-card ps-backup-reminder-card">
           <div className="ps-heading">
             <ShieldCheck size={21} />
-            <h3>Recordatorio de respaldo</h3>
+            <h3>{uiT("Recordatorio de respaldo")}</h3>
           </div>
 
           <div className="ps-option">
             <div>
-              <strong>Recordatorio semanal</strong>
-              <p>Protege tus recuerdos en caso de pérdida o robo.</p>
+              <strong>{uiT("Recordatorio semanal")}</strong>
+              <p>{uiT("Protege tus recuerdos en caso de pérdida o robo.")}</p>
             </div>
 
             <button
@@ -735,25 +722,25 @@ export default function ProfileSettings({
           {form.backupReminderEnabled && (
             <div className="ps-special-fields">
               <label className="ps-field">
-                <span>Día del recordatorio</span>
+                <span>{uiT("Día del recordatorio")}</span>
                 <select
                   value={form.backupReminderDay ?? 0}
                   onChange={e =>
                     update('backupReminderDay', Number(e.target.value))
                   }
                 >
-                  <option value={0}>Domingo</option>
-                  <option value={1}>Lunes</option>
-                  <option value={2}>Martes</option>
-                  <option value={3}>Miércoles</option>
-                  <option value={4}>Jueves</option>
-                  <option value={5}>Viernes</option>
-                  <option value={6}>Sábado</option>
+                  <option value={0}>{uiT("Domingo")}</option>
+                  <option value={1}>{uiT("Lunes")}</option>
+                  <option value={2}>{uiT("Martes")}</option>
+                  <option value={3}>{uiT("Miércoles")}</option>
+                  <option value={4}>{uiT("Jueves")}</option>
+                  <option value={5}>{uiT("Viernes")}</option>
+                  <option value={6}>{uiT("Sábado")}</option>
                 </select>
               </label>
 
               <label className="ps-field">
-                <span>Hora del recordatorio</span>
+                <span>{uiT("Hora del recordatorio")}</span>
                 <input
                   type="time"
                   required
@@ -766,10 +753,7 @@ export default function ProfileSettings({
             </div>
           )}
 
-          <p className="ps-description">
-            The Time te recordará guardar una copia cifrada
-            fuera de tu celular para proteger tu información.
-          </p>
+          <p className="ps-description">{uiT("The Time te recordará guardar una copia cifrada fuera de tu celular para proteger tu información.")}</p>
         </section>
       )}
 
@@ -790,20 +774,18 @@ export default function ProfileSettings({
         </p>
       )}
 
-      {activeSection !== 'menu' && !['storage', 'backup', 'account'].includes(activeSection) && (
+      {activeSection !== 'menu' && !['storage', 'backup', 'account', 'updates', 'language'].includes(activeSection) && (
         <button
           type="submit"
           className="primary-button full-button"
           disabled={saving}
         >
           <Save size={19} />
-          {saving ? 'Guardando...' : 'Guardar cambios'}
+          {saving ? uiT('Guardando...') : uiT('Guardar cambios')}
         </button>
       )}
 
-      <p className="ps-footer">
-        the time. · Tu tiempo, tus recuerdos, tu vida.
-      </p>
+      <p className="ps-footer">{uiT("the time. · Tu tiempo, tus recuerdos, tu vida.")}</p>
     </motion.form>
   );
 }

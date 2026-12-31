@@ -1,3 +1,4 @@
+import { uiT } from "../services/i18n";
 import {useEffect,useRef,useState} from 'react';
 import {Capacitor} from '@capacitor/core';
 import {prepareJKBackup,saveJKBackup,verifyAndroidJKBackup,verifyJKBackupFile,markJKBackupVerified} from '../services/jkBackupService';
@@ -27,7 +28,7 @@ export default function JKBackupCard({disabled,onBusy,onFinish}) {
         if(lock.current||disabled)return;
         lock.current=true;setBusy(true);onBusy(true);setError('');
         try {await fn();}
-        catch(e){if(alive.current)setError(e.name==='Error'?e.message:'No pude completar el respaldo. Revisa el almacenamiento.');}
+        catch(e){if(alive.current)setError(e.name==='Error'?e.message:uiT('No pude completar el respaldo. Revisa el almacenamiento.'));}
         finally{lock.current=false;if(alive.current)setBusy(false);onBusy(false);}
     }
     async function saveCopy(value){
@@ -45,7 +46,7 @@ export default function JKBackupCard({disabled,onBusy,onFinish}) {
     }
     async function generate(){
         let secret=password.current?.value||'',confirmation=repeat.current?.value||'';
-        if(secret.trim().length<12||secret!==confirmation){setError(secret.trim().length<12?'Usa al menos 12 caracteres.':'Las contraseñas no coinciden.');return;}
+        if(secret.trim().length<12||secret!==confirmation){setError(secret.trim().length<12?uiT('Usa al menos 12 caracteres.'):uiT('Las contraseñas no coinciden.'));return;}
         clearCredentials();
         let prepared;
         try{
@@ -72,23 +73,23 @@ export default function JKBackupCard({disabled,onBusy,onFinish}) {
     }
     const blocked=disabled||busy;
     return <section className="jk-action-card jk-fields" aria-busy={busy}>
-        <h3>Copia de seguridad cifrada</h3>
+        <h3>{uiT("Copia de seguridad cifrada")}</h3>
         {!copy?<form className="jk-fields" onSubmit={e=>{e.preventDefault();void run(generate);}}>
-            <p className="jk-help">Usa al menos 12 caracteres. La contraseña solo se utiliza para cifrar la copia; no se registra en el chat. Si la pierdes, no podrás restaurar este archivo.</p>
-            <label>Nueva contraseña <input required type="password" minLength={12} autoComplete="new-password" ref={password} disabled={blocked}/></label>
-            <label>Repite la contraseña <input required type="password" minLength={12} autoComplete="new-password" ref={repeat} disabled={blocked}/></label>
-            <button className="jk-button" type="submit" disabled={blocked}>{busy?'Generando…':'Generar y guardar copia'}</button>
+            <p className="jk-help">{uiT("Usa al menos 12 caracteres. La contraseña solo se utiliza para cifrar la copia; no se registra en el chat. Si la pierdes, no podrás restaurar este archivo.")}</p>
+            <label>{uiT("Nueva contraseña ")}<input required type="password" minLength={12} autoComplete="new-password" ref={password} disabled={blocked}/></label>
+            <label>{uiT("Repite la contraseña ")}<input required type="password" minLength={12} autoComplete="new-password" ref={repeat} disabled={blocked}/></label>
+            <button className="jk-button" type="submit" disabled={blocked}>{busy?uiT('Generando…'):uiT('Generar y guardar copia')}</button>
         </form>:<>
             <p>{copy.name}</p>
-            <p className="jk-help">{copy.info.records} registros · {(copy.file.size/1048576).toFixed(2)} MB</p>
+            <p className="jk-help">{copy.info.records}{uiT(" registros · ")}{(copy.file.size/1048576).toFixed(2)} MB</p>
             {!verified&&<>
-                {android?<button type="button" className="jk-button" disabled={blocked} onClick={()=>void run(()=>saveCopy(copy))}>{saved?'Guardar otra copia':'Guardar copia cifrada'}</button>:url&&<a href={url} download={copy.name}>Descargar copia cifrada</a>}
-                {!android&&<label>Seleccionar archivo descargado <input ref={picker} type="file" accept=".thetime" disabled={blocked}/></label>}
-                <button type="button" className="jk-button jk-secondary" disabled={blocked} onClick={()=>void run(verify)}>Verificar archivo guardado</button>
+                {android?<button type="button" className="jk-button" disabled={blocked} onClick={()=>void run(()=>saveCopy(copy))}>{saved?uiT('Guardar otra copia'):uiT('Guardar copia cifrada')}</button>:url&&<a href={url} download={copy.name}>{uiT("Descargar copia cifrada")}</a>}
+                {!android&&<label>{uiT("Seleccionar archivo descargado ")}<input ref={picker} type="file" accept=".thetime" disabled={blocked}/></label>}
+                <button type="button" className="jk-button jk-secondary" disabled={blocked} onClick={()=>void run(verify)}>{uiT("Verificar archivo guardado")}</button>
             </>}
         </>}
         {status&&<p role="status" className="jk-help">{status}</p>}
         {error&&<p role="alert" className="jk-error">{error}</p>}
-        <button type="button" className="jk-button jk-secondary" disabled={blocked} onClick={finish}>{copy?'Terminar':'Cancelar'}</button>
+        <button type="button" className="jk-button jk-secondary" disabled={blocked} onClick={finish}>{copy?uiT('Terminar'):uiT('Cancelar')}</button>
     </section>;
 }

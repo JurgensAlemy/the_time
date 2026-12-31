@@ -1,3 +1,4 @@
+import { uiT, uiFmt, uiLocale } from "../services/i18n";
 import { useEffect, useState, useRef } from 'react';
 
 import {
@@ -26,7 +27,7 @@ function formatDate(date) {
         date.length === 10
             ? `${date}T12:00:00`
             : date
-    ).toLocaleDateString('es-PE', {
+    ).toLocaleDateString(uiLocale(), {
         day: 'numeric',
         month: 'short',
         year: 'numeric'
@@ -83,7 +84,7 @@ export default function ArchiveManager({
 
                 if (active) {
                     setError(
-                        'No se pudo actualizar el archivo personal.'
+                        uiT('No se pudo actualizar el archivo personal.')
                     );
                 }
             })
@@ -127,7 +128,7 @@ export default function ArchiveManager({
             setShowConfirm(false);
 
             setMessage(
-                `${result.totalCount} registros archivados correctamente.`
+                uiFmt("{{0}} registros archivados correctamente.",(result.totalCount))
             );
 
             if (result.notificationErrors > 0) {
@@ -181,7 +182,7 @@ export default function ArchiveManager({
                 );
 
                 setMessage(
-                    'Actividad restaurada correctamente.'
+                    uiT('Actividad restaurada correctamente.')
                 );
 
             } else {
@@ -190,7 +191,7 @@ export default function ArchiveManager({
                 );
 
                 setMessage(
-                    `Ciclo restaurado junto con ${result.restoredEvents} actividades académicas.`
+                    uiFmt("Ciclo restaurado junto con {{0}} actividades académicas.",(result.restoredEvents))
                 );
             }
 
@@ -235,8 +236,8 @@ export default function ArchiveManager({
         <section className="sm-section">
 
             <div className="sm-section-heading">
-                <h3>Administración de datos antiguos</h3>
-                <p>Organiza tu información sin perderla.</p>
+                <h3>{uiT("Administración de datos antiguos")}</h3>
+                <p>{uiT("Organiza tu información sin perderla.")}</p>
             </div>
 
             <div className="sm-cleanup-card">
@@ -248,8 +249,8 @@ export default function ArchiveManager({
                     </div>
 
                     <div>
-                        <strong>Archivo personal</strong>
-                        <p>Conserva tu historial organizado.</p>
+                        <strong>{uiT("Archivo personal")}</strong>
+                        <p>{uiT("Conserva tu historial organizado.")}</p>
                     </div>
 
                 </div>
@@ -258,7 +259,7 @@ export default function ArchiveManager({
 
                 <div className="sm-cleanup-field">
 
-                    <span>Antigüedad de los registros</span>
+                    <span>{uiT("Antigüedad de los registros")}</span>
 
                     <div
                         className="sm-period-options"
@@ -267,9 +268,9 @@ export default function ArchiveManager({
                         }}
                     >
                         {[
-                            { value: 3, label: '3 meses' },
-                            { value: 6, label: '6 meses' },
-                            { value: 12, label: '1 año' }
+                            { value: 3, label: uiT('3 meses') },
+                            { value: 6, label: uiT('6 meses') },
+                            { value: 12, label: uiT('1 año') }
                         ].map(option => (
                             <button
                                 key={option.value}
@@ -297,9 +298,7 @@ export default function ArchiveManager({
                         ))}
                     </div>
 
-                    <small>
-                        Registros de hace más de {months} meses.
-                    </small>
+                    <small>{uiT("Registros de hace más de ")}{months}{uiT(" meses.")}</small>
 
                 </div>
 
@@ -308,7 +307,7 @@ export default function ArchiveManager({
                 <div className="sm-cleanup-stats">
 
                     <div>
-                        <span>Actividades personales</span>
+                        <span>{uiT("Actividades personales")}</span>
                         <strong>
                             {loading
                                 ? '...'
@@ -317,7 +316,7 @@ export default function ArchiveManager({
                     </div>
 
                     <div>
-                        <span>Ciclos finalizados</span>
+                        <span>{uiT("Ciclos finalizados")}</span>
                         <strong>
                             {loading
                                 ? '...'
@@ -326,7 +325,7 @@ export default function ArchiveManager({
                     </div>
 
                     <div>
-                        <span>Actividades académicas vinculadas</span>
+                        <span>{uiT("Actividades académicas vinculadas")}</span>
                         <strong>
                             {loading
                                 ? '...'
@@ -335,7 +334,7 @@ export default function ArchiveManager({
                     </div>
 
                     <div>
-                        <span>Total archivable</span>
+                        <span>{uiT("Total archivable")}</span>
                         <strong>
                             {loading
                                 ? '...'
@@ -344,7 +343,7 @@ export default function ArchiveManager({
                     </div>
 
                     <div>
-                        <span>Tamaño estimado de la selección</span>
+                        <span>{uiT("Tamaño estimado de la selección")}</span>
                         <strong>
                             {loading
                                 ? '...'
@@ -355,7 +354,7 @@ export default function ArchiveManager({
                     </div>
 
                     <div>
-                        <span>Actividades y ciclos en el archivo</span>
+                        <span>{uiT("Actividades y ciclos en el archivo")}</span>
                         <strong>
                             {loading ? '...' : archivedCount}
                         </strong>
@@ -364,10 +363,7 @@ export default function ArchiveManager({
                 </div>
 
                 {!loading && preview?.totalCount === 0 && (
-                    <p className="sm-cleanup-success">
-                        No se encontraron registros que
-                        cumplan los criterios de archivado.
-                    </p>
+                    <p className="sm-cleanup-success">{uiT("No se encontraron registros que cumplan los criterios de archivado.")}</p>
                 )}
 
                 {/* PROTECCIÓN */}
@@ -376,13 +372,7 @@ export default function ArchiveManager({
 
                     <ShieldCheck size={20} />
 
-                    <p>
-                        Tus actividades pendientes, recuerdos,
-                        notas y cartas están protegidos.
-                        La información archivada se conserva
-                        en tus estadísticas y puede restaurarse.
-                        Archivar no libera espacio significativo.
-                    </p>
+                    <p>{uiT("Tus actividades pendientes, recuerdos, notas y cartas están protegidos. La información archivada se conserva en tus estadísticas y puede restaurarse. Archivar no libera espacio significativo.")}</p>
 
                 </div>
 
@@ -403,32 +393,21 @@ export default function ArchiveManager({
                             setShowConfirm(true);
                         }}
                     >
-                        <Archive size={18} />
-                        Archivar información
-                    </button>
+                        <Archive size={18} />{uiT("Archivar información")}</button>
                 ) : (
                     <div className="sm-archive-confirm">
 
-                        <strong>
-                            ¿Archivar esta información?
-                        </strong>
+                        <strong>{uiT("¿Archivar esta información?")}</strong>
 
-                        <p>
-                            Se archivarán{' '}
+                        <p>{uiT("Se archivarán")}{' '}
                             {preview?.eventCount ?? 0}
-                            {' '}actividades personales,{' '}
+                            {' '}{uiT("actividades personales,")}{' '}
                             {preview?.cycleCount ?? 0}
-                            {' '}ciclos académicos y{' '}
+                            {' '}{uiT("ciclos académicos y")}{' '}
                             {preview?.linkedEventCount ?? 0}
-                            {' '}actividades académicas vinculadas.
-                        </p>
+                            {' '}{uiT("actividades académicas vinculadas.")}</p>
 
-                        <p>
-                            Dejarán de aparecer en tus módulos
-                            habituales. No se eliminarán tus
-                            cursos, horarios ni tareas.
-                            Podrás restaurarlos cuando quieras.
-                        </p>
+                        <p>{uiT("Dejarán de aparecer en tus módulos habituales. No se eliminarán tus cursos, horarios ni tareas. Podrás restaurarlos cuando quieras.")}</p>
 
                         <div className="sm-cleanup-actions">
 
@@ -439,9 +418,7 @@ export default function ArchiveManager({
                                 onClick={() =>
                                     setShowConfirm(false)
                                 }
-                            >
-                                Cancelar
-                            </button>
+                            >{uiT("Cancelar")}</button>
 
                             <button
                                 type="button"
@@ -453,8 +430,8 @@ export default function ArchiveManager({
                                 onClick={handleArchive}
                             >
                                 {busy
-                                    ? 'Archivando...'
-                                    : 'Confirmar'}
+                                    ? uiT('Archivando...')
+                                    : uiT('Confirmar')}
                             </button>
 
                         </div>
@@ -479,8 +456,7 @@ export default function ArchiveManager({
                     }}
                 >
                     <RefreshCw size={15} />
-                    {' '}Actualizar análisis
-                </button>
+                    {' '}{uiT("Actualizar análisis")}</button>
 
                 {/* LISTADO */}
 
@@ -500,8 +476,8 @@ export default function ArchiveManager({
                     <ArchiveRestore size={18} />
 
                     {showArchived
-                        ? 'Ocultar archivo personal'
-                        : `Ver archivo personal (${archivedCount})`}
+                        ? uiT('Ocultar archivo personal')
+                        : uiFmt("Ver archivo personal ({{0}})",(archivedCount))}
                 </button>
 
                 {showArchived && (
@@ -512,18 +488,13 @@ export default function ArchiveManager({
 
                                 <Archive size={32} />
 
-                                <p>
-                                    Todavía no tienes información
-                                    archivada.
-                                </p>
+                                <p>{uiT("Todavía no tienes información archivada.")}</p>
 
                             </div>
                         )}
 
                         {archived.events.length > 0 && (
-                            <strong>
-                                Actividades personales
-                            </strong>
+                            <strong>{uiT("Actividades personales")}</strong>
                         )}
 
                         {archived.events.map(event => (
@@ -542,11 +513,9 @@ export default function ArchiveManager({
 
                                     <small>
                                         {formatDate(event.date)}
-                                        {' · '}Completada
-                                    </small>
+                                        {' · '}{uiT("Completada")}</small>
 
-                                    <small>
-                                        Archivada el{' '}
+                                    <small>{uiT("Archivada el")}{' '}
                                         {formatDate(event.archivedAt)}
                                     </small>
 
@@ -555,8 +524,8 @@ export default function ArchiveManager({
                                 <button
                                     type="button"
                                     className="sm-archive-restore"
-                                    title="Restaurar actividad"
-                                    aria-label={`Restaurar ${event.title}`}
+                                    title={uiT("Restaurar actividad")}
+                                    aria-label={uiFmt("Restaurar {{0}}",(event.title))}
                                     disabled={
                                         locked ||
                                         showConfirm ||
@@ -573,7 +542,7 @@ export default function ArchiveManager({
                         ))}
 
                         {archived.cycles.length > 0 && (
-                            <strong>Ciclos académicos</strong>
+                            <strong>{uiT("Ciclos académicos")}</strong>
                         )}
 
                         {archived.cycles.map(cycle => (
@@ -598,11 +567,9 @@ export default function ArchiveManager({
 
                                     <small>
                                         {cycle.linkedEventCount}
-                                        {' '}actividades vinculadas
-                                    </small>
+                                        {' '}{uiT("actividades vinculadas")}</small>
 
-                                    <small>
-                                        Archivado el{' '}
+                                    <small>{uiT("Archivado el")}{' '}
                                         {formatDate(cycle.archivedAt)}
                                     </small>
 
@@ -611,8 +578,8 @@ export default function ArchiveManager({
                                 <button
                                     type="button"
                                     className="sm-archive-restore"
-                                    title="Restaurar ciclo"
-                                    aria-label={`Restaurar ${cycle.name}`}
+                                    title={uiT("Restaurar ciclo")}
+                                    aria-label={uiFmt("Restaurar {{0}}",(cycle.name))}
                                     disabled={
                                         locked ||
                                         showConfirm ||
@@ -636,24 +603,15 @@ export default function ArchiveManager({
                 {restoreTarget && (
                     <div className="sm-archive-confirm">
 
-                        <strong>
-                            ¿Restaurar información?
-                        </strong>
+                        <strong>{uiT("¿Restaurar información?")}</strong>
 
                         <p>
                             «{restoreTarget.type === 'event'
                                 ? restoreTarget.item.title
-                                : restoreTarget.item.name}»
-                            volverá a estar disponible en su
-                            módulo correspondiente.
-                        </p>
+                                : restoreTarget.item.name}{uiT("» volverá a estar disponible en su módulo correspondiente.")}</p>
 
                         {restoreTarget.type === 'cycle' && (
-                            <p>
-                                Se restaurarán también sus
-                                actividades académicas vinculadas.
-                                El ciclo permanecerá inactivo.
-                            </p>
+                            <p>{uiT("Se restaurarán también sus actividades académicas vinculadas. El ciclo permanecerá inactivo.")}</p>
                         )}
 
                         <div className="sm-cleanup-actions">
@@ -665,9 +623,7 @@ export default function ArchiveManager({
                                 onClick={() =>
                                     setRestoreTarget(null)
                                 }
-                            >
-                                Cancelar
-                            </button>
+                            >{uiT("Cancelar")}</button>
 
                             <button
                                 type="button"
@@ -676,8 +632,8 @@ export default function ArchiveManager({
                                 onClick={handleRestore}
                             >
                                 {busy
-                                    ? 'Restaurando...'
-                                    : 'Restaurar'}
+                                    ? uiT('Restaurando...')
+                                    : uiT('Restaurar')}
                             </button>
 
                         </div>

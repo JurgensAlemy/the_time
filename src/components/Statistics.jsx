@@ -1,3 +1,4 @@
+import { uiT, uiFmt } from "../services/i18n";
 import { useState, useEffect } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
@@ -19,10 +20,10 @@ import StatisticsHistory from './StatisticsHistory';
 import '../styles/statistics.css';
 
 const periods = [
-    { value: 'week', label: 'Esta semana' },
-    { value: 'month', label: 'Este mes' },
-    { value: 'last30', label: 'Últimos 30 días' },
-    { value: 'all', label: 'Todo' }
+    { value: 'week', label: uiT('Esta semana') },
+    { value: 'month', label: uiT('Este mes') },
+    { value: 'last30', label: uiT('Últimos 30 días') },
+    { value: 'all', label: uiT('Todo') }
 ];
 
 export default function Statistics({
@@ -80,9 +81,7 @@ export default function Statistics({
 
     if (!statistics) {
         return (
-            <div className="st-empty">
-                Calculando tus estadísticas...
-            </div>
+            <div className="st-empty">{uiT("Calculando tus estadísticas...")}</div>
         );
     }
 
@@ -102,28 +101,28 @@ export default function Statistics({
 
     const cards = [
         {
-            label: 'Actividades',
+            label: uiT('Actividades'),
             value: statistics.total,
             icon: CalendarDays,
             color: 'var(--primary)',
             filter: 'all'
         },
         {
-            label: 'Completadas',
+            label: uiT('Completadas'),
             value: statistics.completed,
             icon: CheckCircle2,
             color: 'var(--success)',
             filter: 'completed'
         },
         {
-            label: 'Pendientes',
+            label: uiT('Pendientes'),
             value: statistics.pending,
             icon: Clock,
             color: 'var(--warning)',
             filter: 'pending'
         },
         {
-            label: 'Vencidas',
+            label: uiT('Vencidas'),
             value: statistics.overdue,
             icon: AlertCircle,
             color: 'var(--danger)',
@@ -139,12 +138,9 @@ export default function Statistics({
                     <BarChart3 size={28} />
                 </div>
 
-                <span>CONOCE TU PROGRESO</span>
-                <h2>Cada pequeño paso cuenta.</h2>
-                <p>
-                    Descubre cómo organizas tu tiempo
-                    y cuánto has avanzado.
-                </p>
+                <span>{uiT("CONOCE TU PROGRESO")}</span>
+                <h2>{uiT("Cada pequeño paso cuenta.")}</h2>
+                <p>{uiT("Descubre cómo organizas tu tiempo y cuánto has avanzado.")}</p>
             </section>
 
             <div className="st-periods">
@@ -179,9 +175,7 @@ export default function Statistics({
                         <strong>{value}</strong>
                         <span>{label}</span>
 
-                        <span className="st-stat-link">
-                            Ver actividades →
-                        </span>
+                        <span className="st-stat-link">{uiT("Ver actividades →")}</span>
                     </button>
                 ))}
             </div>
@@ -190,23 +184,19 @@ export default function Statistics({
                 <Archive size={20} />
 
                 <div>
-                    <strong>Tu historial se conserva</strong>
-                    <p>
-                        Las actividades archivadas también forman
-                        parte de tus estadísticas y tu progreso.
-                    </p>
+                    <strong>{uiT("Tu historial se conserva")}</strong>
+                    <p>{uiT("Las actividades archivadas también forman parte de tus estadísticas y tu progreso.")}</p>
                 </div>
             </div>
 
             <section className="st-panel st-completion">
                 <div className="st-completion-info">
                     <TrendingUp size={23} />
-                    <h3>Tu nivel de cumplimiento</h3>
+                    <h3>{uiT("Tu nivel de cumplimiento")}</h3>
 
                     <p>
-                        {statistics.completed} de {statistics.total}
-                        {' '}actividades completadas.
-                    </p>
+                        {statistics.completed}{uiT(" de ")}{statistics.total}
+                        {' '}{uiT("actividades completadas.")}</p>
                 </div>
 
                 <div
@@ -219,19 +209,19 @@ export default function Statistics({
                         <strong>
                             {statistics.completionRate}%
                         </strong>
-                        <span>Completado</span>
+                        <span>{uiT("Completado")}</span>
                     </div>
                 </div>
             </section>
 
             {comparison && (
                 <section className="st-panel st-comparison">
-                    <h3>Tu evolución</h3>
-                    <p>Comparación con el periodo anterior</p>
+                    <h3>{uiT("Tu evolución")}</h3>
+                    <p>{uiT("Comparación con el periodo anterior")}</p>
 
                     <div className="st-comparison-grid">
                         <div>
-                            <span>Periodo anterior</span>
+                            <span>{uiT("Periodo anterior")}</span>
                             <strong>
                                 {comparison.previous.total > 0
                                     ? `${comparison.previous.completionRate}%`
@@ -240,7 +230,7 @@ export default function Statistics({
                         </div>
 
                         <div>
-                            <span>Periodo actual</span>
+                            <span>{uiT("Periodo actual")}</span>
                             <strong>
                                 {comparison.current.total > 0
                                     ? `${comparison.current.completionRate}%`
@@ -254,12 +244,12 @@ export default function Statistics({
 
                         <span>
                             {comparison.previous.total === 0
-                                ? 'Aún no tienes datos del periodo anterior.'
+                                ? uiT('Aún no tienes datos del periodo anterior.')
                                 : comparison.difference > 0
-                                    ? `Mejoraste ${comparison.difference} puntos porcentuales.`
+                                    ? uiFmt("Mejoraste {{0}} puntos porcentuales.",(comparison.difference))
                                     : comparison.difference < 0
-                                        ? `Tu cumplimiento disminuyó ${Math.abs(comparison.difference)} puntos porcentuales.`
-                                        : 'Mantienes tu nivel de cumplimiento.'}
+                                        ? uiFmt("Tu cumplimiento disminuyó {{0}} puntos porcentuales.",(Math.abs(comparison.difference)))
+                                        : uiT('Mantienes tu nivel de cumplimiento.')}
                         </span>
                     </div>
                 </section>

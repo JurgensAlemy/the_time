@@ -1,0 +1,22 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { uiLanguage, uiLocale, uiT, uiFmt, setUiLanguage, LANGUAGE_KEY } from '../src/services/i18n.js';
+const values=new Map();
+globalThis.localStorage={getItem:key=>values.get(key)??null,setItem:(key,value)=>values.set(key,value)};
+test('Spanish default, English switch and safe roundtrip',()=>{
+  assert.equal(uiLanguage(),'es');
+  assert.equal(uiT('Inicio'),'Inicio');
+  values.set('existing-data-marker','unchanged');
+  setUiLanguage('en');
+  assert.equal(uiLocale(),'en-US');
+  assert.equal(uiT('Inicio'),'Home');
+  assert.equal(uiT(' Guardar '),' Save ');
+  assert.equal(uiT('My personal note — 123'),'My personal note — 123');
+  assert.equal(uiFmt('Faltan {{0}} días',4),'4 days to go');
+  assert.equal(values.get('existing-data-marker'),'unchanged');
+  assert.equal(values.get(LANGUAGE_KEY),'en');
+  setUiLanguage('es');
+  assert.equal(uiLocale(),'es-PE');
+  assert.equal(uiFmt('Faltan {{0}} días',4),'Faltan 4 días');
+  assert.throws(()=>setUiLanguage('xy'));
+});

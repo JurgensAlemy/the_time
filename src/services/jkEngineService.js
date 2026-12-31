@@ -11,6 +11,7 @@ import {
     selectJKMemories,
     saveJKUserMessage,
     saveJKAssistantMessage,
+    saveJKEnglishMessage,
 } from './jkMemoryService';
 
 const JKEngine = registerPlugin('JKEngine');
@@ -88,8 +89,8 @@ export function responsePlan(input){
     return {mode:'normal',maxTokens:92};
 }
 const privacy=/\b(?:contrasena|clave privada|token de acceso|solicitud de copia de seguridad|copia cifrada)\b/;
-const safeUser=(m,name)=>m?.role==='user'&&m.scope!=='action'&&!privacy.test(normalized(m.content))&&!hasExplicitAppReference(m.content);
-const safeReply=m=>m?.role==='assistant'&&m.scope!=='action'&&!privacy.test(normalized(m.content));
+const safeUser=(m,name)=>m?.role==='user'&&m.scope!=='action'&&m.scope!=='english'&&!privacy.test(normalized(m.content))&&!hasExplicitAppReference(m.content);
+const safeReply=m=>m?.role==='assistant'&&m.scope!=='action'&&m.scope!=='english'&&!privacy.test(normalized(m.content));
 const stopWords=new Set('tengo tiene tienes tenia quiero queria queremos sabes saber decir dices dicho dije conte contar comente comentas recuerdas recordar acuerdas hace rato ahora antes luego despues mismo misma habia hablar hablamos hacer hacerlo cosa cosas algo alguna algunas alguno algunos sobre cual cuanto donde como quien cuando porque seria puede puedo puedes podemos nuestro nuestra este esta estos estas eso esos esa esas aqui alli ahi del las los una uno para por con que quien sin hay muy mas menos'.split(' '));
 function keywords(input){
     return new Set((normalized(input).match(/[\p{L}\p{N}]{4,}/gu)||[]).filter(w=>!stopWords.has(w)).map(w=>w.replace(/(?:ciones|cion)$/,'cion').replace(/(?:ando|iendo|aron|ieron|aria|arias|ar|er|ir)$/,'').replace(/(?:es|s)$/,'')).filter(w=>w.length>=3));
@@ -301,9 +302,10 @@ export async function sendJKMessage(text,correctionNote='',{conversationOnly=fal
         }
         if((!conversationOnly||hasExplicitAppReference(text))&&(isJKAppRequest(text)||likelyAppOrder(text))){const answer='No entendí exactamente qué necesitas dentro de The Time. ¿Me aclaras qué quieres consultar o cambiar?';await saveJKAssistantMessage(answer);return answer;}
         const state = await getJKState();
-        const frame=buildTopicFrame(state.messages,{safeUser:m=>safeUser(m,state.preferences.name)});
-        const natural=quickJKConversation(text,state.preferences.name)||contextualJKReply(state.messages,state.preferences.name)||groundedTopicReply(frame);
-        let answer = natural||await askJK(state.messages);
+        const spanishMessages=state.messages.filter(m=>m.scope!=='english');
+        const frame=buildTopicFrame(spanishMessages,{safeUser:m=>safeUser(m,state.preferences.name)});
+        const natural=quickJKConversation(text,state.preferences.name)||contextualJKReply(spanishMessages,state.preferences.name)||groundedTopicReply(frame);
+        let answer = natural||await askJK(spanishMessages);
         if(cancelRequested||answer===null)return null;
         // La herramienta nunca ejecutó una operación en esta ruta.
         if(/\b(?:ya me llamo|cambie (?:mi nombre|tu |el color)|actualice (?:tu |el |mi )|(?:he |ya )?(?:guardado|eliminado|modificado|creado|restaurado) (?:tu |la |el |una copia)|te he (?:guardado|cambiado|agendado))\b/.test(normalized(answer))) {
@@ -343,5 +345,47 @@ export async function generateJKToolPlan(prompt,grammar){
         const result=await JKEngine.generate({prompt,grammar,maxTokens:220,modelProfile:status.modelProfile||'legacy'});
         if(cancelRequested||result.cancelled)return null;
         return JSON.parse(result.text);
+    }finally{setBusy(false);scheduleRelease();}
+}
+
+// English beta shares the existing local engine lock and never enters action parsers.
+export async function sendJKEnglishMessage(input) {
+    if(busy)throw new Error('Please wait for the current reply.');
+    if(!isAndroid())throw new Error('English conversation requires the Android local model.');
+    const text=cleanJKText(input);
+    if(!text)return '';
+    cancelRequested=false;
+    setBusy(true);clearTimeout(releaseTimer);
+    try{
+        if(releasing)await releasing;
+        const state=await getJKState();
+        // Never store potential credentials or private letter/backup requests in this test mode.
+        const privateRequest=/\b(?:password|passcode|secret key|access token|private key|backup|restore|letter|contrase[nñ]a|respaldo|carta)\b/i.test(text);
+        const appRequest=privateRequest||/\b(?:create|add|save|delete|remove|change|edit|update|schedule|cancel|open|show|list|complete|mark|set|send|write|remember|read|find|set up)\b/i.test(text)&&/\b(?:note|notes|event|events|activity|activities|calendar|agenda|reminder|reminders|task|tasks|profile|settings|memory|appointment|appointments|my schedule|my data|widget|the time|app|letter|wish|moment)\b/i.test(text);
+        if(appRequest){
+            const answer='English conversation is available in this preview. To manage your notes, agenda, memories or other app data, switch JK back to Spanish. I have not changed anything.';
+            if(privateRequest)return {text:answer,private:true};
+            await saveJKEnglishMessage('user',text);
+            await saveJKEnglishMessage('assistant',answer);
+            return {text:answer};
+        }
+        await saveJKEnglishMessage('user',text);
+        const status=await getJKStatus();
+        if(!status.engineReady||!status.modelReady)throw new Error('The local conversation model is not ready.');
+        const modelProfile=status.modelProfile||'legacy';
+        const tone={cercano:'warm',tranquilo:'calm',alegre:'cheerful',directo:'direct'}[state.preferences.personality]||'warm';
+        const turn=(role,content)=>'<|im_start|>'+role+'\n'+content+'<|im_end|>\n';
+        const system='You are '+cleanJKText(state.preferences.name,24)+', a local AI assistant. Reply in English in a '+tone+' and natural tone. Be concise, factual and helpful. Do not invent memories, experiences or facts. You cannot inspect or modify The Time records in English preview. Never claim to perform an app action. If asked to manage app data, tell the user to switch to Spanish.';
+        const recent=state.messages.filter(m=>m.scope==='english').slice(-4).map(m=>turn(m.role,cleanJKText(m.content,250))).join('');
+        const prompt=turn('system',system)+recent+turn('user',text)+'<|im_start|>assistant\n'+(modelProfile==='qwen35'?'<think>\n\n</think>\n\n':'');
+        if(cancelRequested)return null;
+        const result=await JKEngine.generate({prompt,maxTokens:120,modelProfile});
+        if(cancelRequested||result.cancelled)return null;
+        let answer=cleanJKText(String(result.text||'').replace(/<think>[\s\S]*?<\/think>/gi,'').replace(/<think>[\s\S]*$/gi,'').replace(/<\/?think>/gi,'').split('<|im_end|>')[0],2000);
+        if(!answer)throw new Error('JK did not generate a reply.');
+        if(result.finishReason==='limit')answer=answer.match(/^[\s\S]*[.!?…](?=\s|$)/)?.[0]||answer+'…';
+        if(/\b(?:I(?: have|'ve)?|already)\s+(?:saved|deleted|created|changed|updated|scheduled|added|opened|restored|sent)\b/i.test(answer))answer='I have not changed any app data. To manage your records, switch JK to Spanish.';
+        await saveJKEnglishMessage('assistant',answer);
+        return {text:answer};
     }finally{setBusy(false);scheduleRelease();}
 }

@@ -1,12 +1,13 @@
+import { uiT } from './i18n';
 import { db } from './database';
 import { canOpenLetter } from './letterService';
 
 export const searchCategories = [
-    { id: 'all', label: 'Todo' },
-    { id: 'agenda', label: 'Agenda' },
-    { id: 'notes', label: 'Notas' },
-    { id: 'studies', label: 'Estudios' },
-    { id: 'special', label: 'Persona especial' }
+    { id: 'all', label: uiT('Todo') },
+    { id: 'agenda', label: uiT('Agenda') },
+    { id: 'notes', label: uiT('Notas') },
+    { id: 'studies', label: uiT('Estudios') },
+    { id: 'special', label: uiT('Persona especial') }
 ];
 
 function normalize(value) {
@@ -106,7 +107,7 @@ export async function searchGlobal(
                 item,
                 group: 'agenda',
                 type: 'event',
-                label: 'Actividad',
+                label: uiT('Actividad'),
                 title: item.title,
                 description: item.description || '',
                 fields: [
@@ -183,7 +184,7 @@ export async function searchGlobal(
                 item,
                 group: 'studies',
                 type: 'cycle',
-                label: 'Ciclo académico',
+                label: uiT('Ciclo académico'),
                 title: item.name,
                 fields: [item.startDate, item.endDate],
                 page: 'university'
@@ -196,7 +197,7 @@ export async function searchGlobal(
                 group: 'studies',
                 type: 'course',
                 archived: archivedCycleIds.has(Number(item.cycleId)),
-                label: 'Curso',
+                label: uiT('Curso'),
                 title: item.name,
                 description: item.teacher || '',
                 fields: [item.code, item.description],
@@ -292,7 +293,7 @@ export async function searchGlobal(
                 item,
                 group: 'special',
                 type: 'specialDate',
-                label: 'Fecha especial',
+                label: uiT('Fecha especial'),
                 title: item.title,
                 description: item.description || '',
                 date: item.date,
@@ -309,7 +310,7 @@ export async function searchGlobal(
                 item,
                 group: 'special',
                 type: 'letter',
-                label: 'Carta',
+                label: uiT('Carta'),
                 title: item.title,
                 description: locked
                     ? 'Carta bloqueada'

@@ -1,3 +1,4 @@
+import { uiT, uiLocale } from "../services/i18n";
 import { useState, useEffect } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { motion, AnimatePresence } from 'motion/react';
@@ -110,10 +111,10 @@ export default function SpecialMoments({
     async function handleSave(data) {
         if (editing) {
             await updateMoment(editing.id, data);
-            setToast('Recuerdo actualizado correctamente');
+            setToast(uiT('Recuerdo actualizado correctamente'));
         } else {
             await createMoment(data);
-            setToast('Recuerdo guardado correctamente');
+            setToast(uiT('Recuerdo guardado correctamente'));
         }
 
         closeForm();
@@ -128,9 +129,9 @@ export default function SpecialMoments({
         try {
             await deleteMoment(deleting.id);
             setDeleting(null);
-            setToast('Recuerdo eliminado correctamente');
+            setToast(uiT('Recuerdo eliminado correctamente'));
         } catch {
-            setError('No se pudo eliminar el recuerdo.');
+            setError(uiT('No se pudo eliminar el recuerdo.'));
         } finally {
             setBusy(false);
         }
@@ -139,7 +140,7 @@ export default function SpecialMoments({
     function formatDate(date) {
         return new Date(
             `${date}T12:00:00`
-        ).toLocaleDateString('es-PE', {
+        ).toLocaleDateString(uiLocale(), {
             day: 'numeric',
             month: 'long',
             year: 'numeric'
@@ -161,14 +162,14 @@ export default function SpecialMoments({
                         <button
                             className="moment-close"
                             onClick={onBack}
-                            aria-label="Volver"
+                            aria-label={uiT("Volver")}
                         >
                             <ArrowLeft size={21} />
                         </button>
 
                         <div>
-                            <h2>Nuestros momentos</h2>
-                            <p>Recuerdos que merecen quedarse.</p>
+                            <h2>{uiT("Nuestros momentos")}</h2>
+                            <p>{uiT("Recuerdos que merecen quedarse.")}</p>
                         </div>
                     </div>
 
@@ -179,19 +180,16 @@ export default function SpecialMoments({
                     >
                         <Camera size={34} />
 
-                        <h3>Nuestra historia en imágenes</h3>
+                        <h3>{uiT("Nuestra historia en imágenes")}</h3>
 
-                        <p>
-                            El tiempo pasa, pero los recuerdos
-                            permanecen.
-                        </p>
+                        <p>{uiT("El tiempo pasa, pero los recuerdos permanecen.")}</p>
 
                         <div className="moments-count">
                             <Heart size={15} />
                             {moments.length}{' '}
                             {moments.length === 1
-                                ? 'recuerdo guardado'
-                                : 'recuerdos guardados'}
+                                ? uiT('recuerdo guardado')
+                                : uiT('recuerdos guardados')}
                         </div>
                     </motion.section>
 
@@ -200,20 +198,15 @@ export default function SpecialMoments({
                         whileTap={{ scale: 0.97 }}
                         onClick={openCreate}
                     >
-                        <Plus size={21} />
-                        Agregar recuerdo
-                    </motion.button>
+                        <Plus size={21} />{uiT("Agregar recuerdo")}</motion.button>
 
                     {moments.length === 0 ? (
                         <div className="moments-empty">
                             <Camera size={40} />
 
-                            <h3>Una historia por escribir</h3>
+                            <h3>{uiT("Una historia por escribir")}</h3>
 
-                            <p>
-                                Guarda aquí esos pequeños momentos
-                                que hacen especial su historia.
-                            </p>
+                            <p>{uiT("Guarda aquí esos pequeños momentos que hacen especial su historia.")}</p>
                         </div>
                     ) : (
                         <div className="moments-list">
@@ -249,9 +242,7 @@ export default function SpecialMoments({
                                             <button
                                                 onClick={() => openEdit(moment)}
                                             >
-                                                <Pencil size={16} />
-                                                Editar
-                                            </button>
+                                                <Pencil size={16} />{uiT("Editar")}</button>
 
                                             <button
                                                 className="moment-delete"
@@ -260,9 +251,7 @@ export default function SpecialMoments({
                                                     setDeleting(moment);
                                                 }}
                                             >
-                                                <Trash2 size={16} />
-                                                Eliminar
-                                            </button>
+                                                <Trash2 size={16} />{uiT("Eliminar")}</button>
                                         </div>
                                     </div>
                                 </motion.article>
@@ -283,7 +272,7 @@ export default function SpecialMoments({
                     >
                         <button
                             className="moment-viewer-close"
-                            aria-label="Cerrar fotografía"
+                            aria-label={uiT("Cerrar fotografía")}
                             onClick={() => setViewing(null)}
                         >
                             <X size={26} />
@@ -319,18 +308,15 @@ export default function SpecialMoments({
                             className="moment-dialog"
                             role="dialog"
                             aria-modal="true"
-                            aria-label="Eliminar recuerdo"
+                            aria-label={uiT("Eliminar recuerdo")}
                             initial={{ scale: 0.9 }}
                             animate={{ scale: 1 }}
                         >
                             <Trash2 size={32} />
 
-                            <h3>¿Eliminar recuerdo?</h3>
+                            <h3>{uiT("¿Eliminar recuerdo?")}</h3>
 
-                            <p>
-                                Se eliminará "{deleting.title}"
-                                permanentemente.
-                            </p>
+                            <p>{uiT("Se eliminará \"")}{deleting.title}{uiT("\" permanentemente.")}</p>
 
                             {error && (
                                 <p className="moment-error">{error}</p>
@@ -340,16 +326,14 @@ export default function SpecialMoments({
                                 <button
                                     disabled={busy}
                                     onClick={() => setDeleting(null)}
-                                >
-                                    Cancelar
-                                </button>
+                                >{uiT("Cancelar")}</button>
 
                                 <button
                                     className="moment-confirm-delete"
                                     disabled={busy}
                                     onClick={handleDelete}
                                 >
-                                    {busy ? 'Eliminando...' : 'Eliminar'}
+                                    {busy ? uiT('Eliminando...') : uiT('Eliminar')}
                                 </button>
                             </div>
                         </motion.div>

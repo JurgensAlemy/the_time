@@ -1,3 +1,4 @@
+import { uiT } from './i18n';
 import { db } from './database';
 import { queueProfileSync } from './profileLinkService';
 
@@ -23,10 +24,10 @@ export const DEFAULT_PROFILE = {
 };
 
 export const educationLevels = [
-  { id: 'school', label: 'Colegio' },
-  { id: 'institute', label: 'Instituto' },
-  { id: 'university', label: 'Universidad' },
-  { id: 'other', label: 'Otros estudios' }
+  { id: 'school', label: uiT('Colegio') },
+  { id: 'institute', label: uiT('Instituto') },
+  { id: 'university', label: uiT('Universidad') },
+  { id: 'other', label: uiT('Otros estudios') }
 ];
 
 export async function getProfile() {

@@ -1,3 +1,4 @@
+import { uiT, uiFmt } from "../services/i18n";
 import { useState, useEffect } from 'react';
 import { analyzeUTPSchedule } from '../services/utpScheduleParser';
 import ScheduleImportPreview from './ScheduleImportPreview';
@@ -347,24 +348,21 @@ export default function ScheduleImport({
 
                 <ConfirmDialog
                     open={showReplaceDialog}
-                    title="¿Reemplazar los horarios?"
-                    message="Los horarios anteriores de este ciclo serán sustituidos por los del PDF. Tus cursos y actividades académicas se conservarán."
-                    cancelText="Cancelar"
-                    confirmText="Reemplazar horarios"
+                    title={uiT("¿Reemplazar los horarios?")}
+                    message={uiT("Los horarios anteriores de este ciclo serán sustituidos por los del PDF. Tus cursos y actividades académicas se conservarán.")}
+                    cancelText={uiT("Cancelar")}
+                    confirmText={uiT("Reemplazar horarios")}
                     onCancel={() => setShowReplaceDialog(false)}
                     onConfirm={() => handleImport(true)}
                 >
-                    <strong>Horarios que serán eliminados</strong>
+                    <strong>{uiT("Horarios que serán eliminados")}</strong>
 
                     <p style={{ marginTop: 8 }}>
                         {existingData?.totalSchedules || 0}
-                        {' horarios registrados'}
+                        {uiT(' horarios registrados')}
                     </p>
 
-                    <p style={{ marginTop: 8 }}>
-                        Sus recordatorios anteriores también
-                        serán cancelados durante la sincronización.
-                    </p>
+                    <p style={{ marginTop: 8 }}>{uiT("Sus recordatorios anteriores también serán cancelados durante la sincronización.")}</p>
                 </ConfirmDialog>
             </>
         );
@@ -438,9 +436,7 @@ export default function ScheduleImport({
                 }}
                 disabled={processing}
             >
-                <ArrowLeft size={18} />
-                Volver
-            </button>
+                <ArrowLeft size={18} />{uiT("Volver")}</button>
 
             <div className="si-steps">
                 {['Documento', 'Revisión', 'Ciclo', 'Recordatorios', 'Confirmar'].map(
@@ -475,14 +471,11 @@ export default function ScheduleImport({
                         />
                     </div>
 
-                    <small>IMPORTACIÓN INTELIGENTE</small>
+                    <small>{uiT("IMPORTACIÓN INTELIGENTE")}</small>
 
-                    <h2>Tu horario, en segundos.</h2>
+                    <h2>{uiT("Tu horario, en segundos.")}</h2>
 
-                    <p>
-                        Importa tu horario académico y organiza
-                        tus clases sin registrarlas una por una.
-                    </p>
+                    <p>{uiT("Importa tu horario académico y organiza tus clases sin registrarlas una por una.")}</p>
                 </div>
             )}
 
@@ -505,7 +498,7 @@ export default function ScheduleImport({
                             if (!selected) return;
 
                             if (!selected.name.toLowerCase().endsWith('.pdf')) {
-                                setError('Selecciona un archivo PDF válido.');
+                                setError(uiT('Selecciona un archivo PDF válido.'));
                                 return;
                             }
 
@@ -525,17 +518,17 @@ export default function ScheduleImport({
                     <strong>
                         {file
                             ? file.name
-                            : 'Seleccionar documento PDF'}
+                            : uiT('Seleccionar documento PDF')}
                     </strong>
 
                     <small>
                         {file
-                            ? `${(file.size / 1024).toFixed(1)} KB · Documento PDF`
-                            : 'Selecciona tu horario académico'}
+                            ? uiFmt("{{0}} KB · Documento PDF",((file.size / 1024).toFixed(1)))
+                            : uiT('Selecciona tu horario académico')}
                     </small>
 
                     <span className="si-file-action">
-                        {file ? 'Cambiar archivo' : 'Explorar archivos'}
+                        {file ? uiT('Cambiar archivo') : uiT('Explorar archivos')}
                     </span>
 
                 </label>
@@ -549,10 +542,10 @@ export default function ScheduleImport({
                     <ScanLine size={20} />
 
                     {processing
-                        ? 'Analizando documento...'
+                        ? uiT('Analizando documento...')
                         : result
-                            ? 'Volver a analizar PDF'
-                            : 'Analizar horario'}
+                            ? uiT('Volver a analizar PDF')
+                            : uiT('Analizar horario')}
                 </button>
 
                 {processing && (
@@ -566,7 +559,7 @@ export default function ScheduleImport({
                             <div className="si-scan-line" />
                         </div>
 
-                        <strong>Reconociendo tu horario</strong>
+                        <strong>{uiT("Reconociendo tu horario")}</strong>
 
                         <p>{progress}</p>
 
@@ -574,9 +567,7 @@ export default function ScheduleImport({
                             <div className="si-progress-bar" />
                         </div>
 
-                        <small>
-                            Esto puede tardar unos momentos.
-                        </small>
+                        <small>{uiT("Esto puede tardar unos momentos.")}</small>
                     </div>
                 )}
 
@@ -590,10 +581,7 @@ export default function ScheduleImport({
                 {result && (
                     <div className="si-ready">
                         <CheckCircle2 size={20} />
-                        <span>
-                            Análisis finalizado. Revisa los datos
-                            antes de continuar.
-                        </span>
+                        <span>{uiT("Análisis finalizado. Revisa los datos antes de continuar.")}</span>
                     </div>
                 )}
 
@@ -603,11 +591,8 @@ export default function ScheduleImport({
                 <div className="si-privacy">
                     <ShieldCheck size={22} />
                     <div>
-                        <strong>Tu información es privada</strong>
-                        <p>
-                            El reconocimiento del documento se
-                            realiza en tu dispositivo.
-                        </p>
+                        <strong>{uiT("Tu información es privada")}</strong>
+                        <p>{uiT("El reconocimiento del documento se realiza en tu dispositivo.")}</p>
                     </div>
                 </div>
             )}
@@ -624,20 +609,15 @@ export default function ScheduleImport({
                         className="primary-button si-analyze"
                         disabled={draftCourses.length === 0}
                         onClick={() => setImportStep('cycle')}
-                    >
-                        Continuar al ciclo académico
-                        <ArrowRight size={18} />
+                    >{uiT("Continuar al ciclo académico")}<ArrowRight size={18} />
                     </button>
 
                     <details className="sip-raw si-raw">
-                        <summary>
-                            Ver resultado original del reconocimiento OCR
-                        </summary>
+                        <summary>{uiT("Ver resultado original del reconocimiento OCR")}</summary>
 
-                        <p>
-                            Confianza OCR: {
+                        <p>{uiT("Confianza OCR: ")}{
                                 result.pages?.[0]?.confidence?.toFixed(2)
-                                ?? 'No disponible'
+                                ?? uiT('No disponible')
                             }
                         </p>
 
@@ -651,27 +631,26 @@ export default function ScheduleImport({
 
             <ConfirmDialog
                 open={showExitDialog}
-                title="¿Salir de la importación?"
-                message="Los cambios que realizaste en tu horario todavía no se han guardado. Si sales ahora, perderás tu progreso."
-                cancelText="Seguir editando"
-                confirmText="Salir sin guardar"
+                title={uiT("¿Salir de la importación?")}
+                message={uiT("Los cambios que realizaste en tu horario todavía no se han guardado. Si sales ahora, perderás tu progreso.")}
+                cancelText={uiT("Seguir editando")}
+                confirmText={uiT("Salir sin guardar")}
                 onCancel={() => setShowExitDialog(false)}
                 onConfirm={() => {
                     setShowExitDialog(false);
                     onBack();
                 }}
             >
-                <strong>Importación en progreso</strong>
+                <strong>{uiT("Importación en progreso")}</strong>
 
                 <p style={{ marginTop: 8 }}>
-                    {draftCourses.length} cursos · {
+                    {draftCourses.length}{uiT(" cursos · ")}{
                         draftCourses.reduce(
                             (total, course) =>
                                 total + (course.schedules?.length || 0),
                             0
                         )
-                    } sesiones
-                </p>
+                    }{uiT(" sesiones")}</p>
             </ConfirmDialog>
 
         </section>

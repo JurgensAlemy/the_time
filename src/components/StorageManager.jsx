@@ -1,3 +1,4 @@
+import { uiT, uiFmt, uiLocale } from "../services/i18n";
 import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import {
@@ -28,7 +29,7 @@ import '../styles/storage-manager.css';
 
 const groups = [
   {
-    name: 'Agenda y actividades',
+    name: uiT('Agenda y actividades'),
     icon: CalendarDays,
     color: '#8b7cf6',
     tables: [
@@ -37,31 +38,31 @@ const groups = [
     ]
   },
   {
-    name: 'Notas personales',
+    name: uiT('Notas personales'),
     icon: NotebookPen,
     color: '#fbbf24',
     tables: ['notes']
   },
   {
-    name: 'Espacio especial',
+    name: uiT('Espacio especial'),
     icon: Heart,
     color: '#f472b6',
     tables: ['moments', 'wishes', 'specialDates', 'letters']
   },
   {
-    name: 'Mis estudios',
+    name: uiT('Mis estudios'),
     icon: GraduationCap,
     color: '#60a5fa',
     tables: ['cycles', 'courses', 'schedules', 'academicTasks']
   },
   {
-    name: 'Notificaciones',
+    name: uiT('Notificaciones'),
     icon: Bell,
     color: '#34d399',
     tables: ['notifications']
   },
   {
-    name: 'Configuración',
+    name: uiT('Configuración'),
     icon: Settings,
     color: '#94a3b8',
     tables: ['settings']
@@ -97,7 +98,7 @@ export default function StorageManager() {
       setOverview(result);
     } catch (err) {
       console.error('Error de almacenamiento:', err);
-      setError('No se pudo calcular el almacenamiento.');
+      setError(uiT('No se pudo calcular el almacenamiento.'));
     } finally {
       setLoading(false);
     }
@@ -281,25 +282,23 @@ export default function StorageManager() {
             className={`sm-refresh ${loading ? 'loading' : ''}`}
             onClick={loadStorage}
             disabled={loading}
-            aria-label="Actualizar almacenamiento"
+            aria-label={uiT("Actualizar almacenamiento")}
           >
             <RefreshCw size={19} />
           </button>
         </div>
 
-        <span className="sm-eyebrow">
-          ALMACENAMIENTO LOCAL
-        </span>
+        <span className="sm-eyebrow">{uiT("ALMACENAMIENTO LOCAL")}</span>
 
         <h2>
           {loading
-            ? 'Calculando...'
+            ? uiT('Calculando...')
             : overview
               ? formatBytes(overview.totalBytes)
-              : 'No disponible'}
+              : uiT('No disponible')}
         </h2>
 
-        <p>Espacio estimado de tus datos personales.</p>
+        <p>{uiT("Espacio estimado de tus datos personales.")}</p>
 
         {overview && (
           <>
@@ -318,12 +317,10 @@ export default function StorageManager() {
             <div className="sm-hero-footer">
               <span>
                 <Database size={15} />
-                {overview.totalRecords} registros
-              </span>
+                {overview.totalRecords}{uiT(" registros")}</span>
 
               <span>
-                {overview.tables.length} tablas
-              </span>
+                {overview.tables.length}{uiT(" tablas")}</span>
             </div>
           </>
         )}
@@ -339,8 +336,8 @@ export default function StorageManager() {
       {overview && (
         <section className="sm-section">
           <div className="sm-section-heading">
-            <h3>Distribución por módulos</h3>
-            <p>Conoce cómo se utiliza tu almacenamiento.</p>
+            <h3>{uiT("Distribución por módulos")}</h3>
+            <p>{uiT("Conoce cómo se utiliza tu almacenamiento.")}</p>
           </div>
 
           <div className="sm-module-list">
@@ -360,7 +357,7 @@ export default function StorageManager() {
 
                     <div className="sm-module-info">
                       <strong>{module.name}</strong>
-                      <span>{module.count} registros</span>
+                      <span>{module.count}{uiT(" registros")}</span>
                     </div>
 
                     <div className="sm-module-size">
@@ -389,8 +386,8 @@ export default function StorageManager() {
 
       <section className="sm-section">
         <div className="sm-section-heading">
-          <h3>Limpieza de almacenamiento</h3>
-          <p>Libera espacio de forma segura.</p>
+          <h3>{uiT("Limpieza de almacenamiento")}</h3>
+          <p>{uiT("Libera espacio de forma segura.")}</p>
         </div>
 
         <div className="sm-cleanup-card">
@@ -400,20 +397,20 @@ export default function StorageManager() {
             </div>
 
             <div>
-              <strong>Historial de notificaciones</strong>
-              <p>Elimina registros que ya no necesitas.</p>
+              <strong>{uiT("Historial de notificaciones")}</strong>
+              <p>{uiT("Elimina registros que ya no necesitas.")}</p>
             </div>
           </div>
 
           <div className="sm-cleanup-field">
-            <span>Periodo de limpieza</span>
+            <span>{uiT("Periodo de limpieza")}</span>
 
             <div className="sm-period-options">
               {[
-                { value: '7', label: '7 días' },
-                { value: '30', label: '30 días' },
-                { value: '90', label: '90 días' },
-                { value: 'all', label: 'Todo' }
+                { value: '7', label: uiT('7 días') },
+                { value: '30', label: uiT('30 días') },
+                { value: '90', label: uiT('90 días') },
+                { value: 'all', label: uiT('Todo') }
               ].map(option => (
                 <button
                   key={option.value}
@@ -435,14 +432,14 @@ export default function StorageManager() {
 
             <small>
               {cleanupDays === 'all'
-                ? 'Todo el historial elegible.'
-                : `Registros de hace más de ${cleanupDays} días.`}
+                ? uiT('Todo el historial elegible.')
+                : uiFmt("Registros de hace más de {{0}} días.",(cleanupDays))}
             </small>
           </div>
 
           <div className="sm-cleanup-stats">
             <div>
-              <span>Registros eliminables</span>
+              <span>{uiT("Registros eliminables")}</span>
               <strong>
                 {cleanupLoading
                   ? '...'
@@ -451,7 +448,7 @@ export default function StorageManager() {
             </div>
 
             <div>
-              <span>Espacio recuperable</span>
+              <span>{uiT("Espacio recuperable")}</span>
               <strong>
                 {cleanupLoading || !cleanupPreview
                   ? '...'
@@ -462,10 +459,7 @@ export default function StorageManager() {
 
           <div className="sm-cleanup-safe">
             <ShieldCheck size={20} />
-            <p>
-              Tus recordatorios programados y
-              notificaciones sin leer están protegidos.
-            </p>
+            <p>{uiT("Tus recordatorios programados y notificaciones sin leer están protegidos.")}</p>
           </div>
 
           {!showCleanupConfirm ? (
@@ -483,18 +477,13 @@ export default function StorageManager() {
                 setShowCleanupConfirm(true);
               }}
             >
-              <Trash2 size={18} />
-              Limpiar historial
-            </button>
+              <Trash2 size={18} />{uiT("Limpiar historial")}</button>
           ) : (
             <div className="sm-cleanup-confirm">
-              <strong>¿Confirmar limpieza?</strong>
+              <strong>{uiT("¿Confirmar limpieza?")}</strong>
 
-              <p>
-                Se eliminarán hasta {cleanupPreview?.count ?? 0}
-                {' '}registros del historial.
-                Esta acción no se puede deshacer.
-              </p>
+              <p>{uiT("Se eliminarán hasta ")}{cleanupPreview?.count ?? 0}
+                {' '}{uiT("registros del historial. Esta acción no se puede deshacer.")}</p>
 
               <div className="sm-cleanup-actions">
                 <button
@@ -502,9 +491,7 @@ export default function StorageManager() {
                   className="sm-cleanup-cancel"
                   disabled={cleaning}
                   onClick={() => setShowCleanupConfirm(false)}
-                >
-                  Cancelar
-                </button>
+                >{uiT("Cancelar")}</button>
 
                 <button
                   type="button"
@@ -517,7 +504,7 @@ export default function StorageManager() {
                   }
                   onClick={handleCleanHistory}
                 >
-                  {cleaning ? 'Limpiando...' : 'Eliminar'}
+                  {cleaning ? uiT('Limpiando...') : uiT('Eliminar')}
                 </button>
               </div>
             </div>
@@ -540,8 +527,8 @@ export default function StorageManager() {
 
       <section className="sm-section">
         <div className="sm-section-heading">
-          <h3>Optimización de fotografías</h3>
-          <p>Administra el espacio de tus recuerdos.</p>
+          <h3>{uiT("Optimización de fotografías")}</h3>
+          <p>{uiT("Administra el espacio de tus recuerdos.")}</p>
         </div>
 
         <div className="sm-cleanup-card">
@@ -551,8 +538,8 @@ export default function StorageManager() {
             </div>
 
             <div>
-              <strong>Fotografías de momentos</strong>
-              <p>Identifica imágenes que ocupan espacio innecesario.</p>
+              <strong>{uiT("Fotografías de momentos")}</strong>
+              <p>{uiT("Identifica imágenes que ocupan espacio innecesario.")}</p>
             </div>
           </div>
 
@@ -569,36 +556,36 @@ export default function StorageManager() {
             onClick={analyzePhotos}
           >
             {photoLoading
-              ? 'Analizando fotografías...'
-              : 'Analizar fotografías'}
+              ? uiT('Analizando fotografías...')
+              : uiT('Analizar fotografías')}
           </button>
 
           {photoPreview && (
             <>
               <div className="sm-cleanup-stats">
                 <div>
-                  <span>Fotografías guardadas</span>
+                  <span>{uiT("Fotografías guardadas")}</span>
                   <strong>
                     {photoPreview.totalPhotos}
                   </strong>
                 </div>
 
                 <div>
-                  <span>Espacio ocupado</span>
+                  <span>{uiT("Espacio ocupado")}</span>
                   <strong>
                     {formatBytes(photoPreview.totalBytes)}
                   </strong>
                 </div>
 
                 <div>
-                  <span>Fotos optimizables</span>
+                  <span>{uiT("Fotos optimizables")}</span>
                   <strong>
                     {photoPreview.count}
                   </strong>
                 </div>
 
                 <div>
-                  <span>Ahorro estimado</span>
+                  <span>{uiT("Ahorro estimado")}</span>
                   <strong>
                     {formatBytes(photoPreview.bytes)}
                   </strong>
@@ -607,27 +594,17 @@ export default function StorageManager() {
 
               {photoPreview.failed > 0 && (
                 <p className="sm-cleanup-error">
-                  {photoPreview.failed} fotografías
-                  no pudieron analizarse.
-                </p>
+                  {photoPreview.failed}{uiT(" fotografías no pudieron analizarse.")}</p>
               )}
 
               {photoPreview.count === 0 && (
-                <p className="sm-cleanup-success">
-                  No se encontraron fotografías
-                  que cumplan los criterios de optimización.
-                </p>
+                <p className="sm-cleanup-success">{uiT("No se encontraron fotografías que cumplan los criterios de optimización.")}</p>
               )}
 
               <div className="sm-cleanup-safe">
                 <ShieldCheck size={20} />
 
-                <p>
-                  Tus recuerdos, títulos, fechas y
-                  descripciones se conservarán.
-                  Las fotografías ya optimizadas
-                  no se volverán a comprimir.
-                </p>
+                <p>{uiT("Tus recuerdos, títulos, fechas y descripciones se conservarán. Las fotografías ya optimizadas no se volverán a comprimir.")}</p>
               </div>
 
               {!showPhotoConfirm ? (
@@ -645,27 +622,17 @@ export default function StorageManager() {
                     setPhotoMessage('');
                     setShowPhotoConfirm(true);
                   }}
-                >
-                  Optimizar fotografías
-                </button>
+                >{uiT("Optimizar fotografías")}</button>
               ) : (
                 <div className="sm-cleanup-confirm">
-                  <strong>
-                    ¿Optimizar fotografías?
-                  </strong>
+                  <strong>{uiT("¿Optimizar fotografías?")}</strong>
 
-                  <p>
-                    Se optimizarán hasta{' '}
-                    {photoPreview.count} fotografías,
-                    con un ahorro estimado de{' '}
+                  <p>{uiT("Se optimizarán hasta")}{' '}
+                    {photoPreview.count}{uiT(" fotografías, con un ahorro estimado de")}{' '}
                     {formatBytes(photoPreview.bytes)}.
                   </p>
 
-                  <p>
-                    La resolución y calidad pueden
-                    reducirse. Esta acción no se
-                    puede deshacer sin un respaldo.
-                  </p>
+                  <p>{uiT("La resolución y calidad pueden reducirse. Esta acción no se puede deshacer sin un respaldo.")}</p>
 
                   <div className="sm-cleanup-actions">
                     <button
@@ -675,9 +642,7 @@ export default function StorageManager() {
                       onClick={() =>
                         setShowPhotoConfirm(false)
                       }
-                    >
-                      Cancelar
-                    </button>
+                    >{uiT("Cancelar")}</button>
 
                     <button
                       type="button"
@@ -691,8 +656,8 @@ export default function StorageManager() {
                       onClick={handleOptimizePhotos}
                     >
                       {optimizing
-                        ? 'Optimizando...'
-                        : 'Confirmar'}
+                        ? uiT('Optimizando...')
+                        : uiT('Confirmar')}
                     </button>
                   </div>
                 </div>
@@ -724,18 +689,14 @@ export default function StorageManager() {
         <ShieldCheck size={24} />
 
         <div>
-          <strong>Tus datos están contigo</strong>
-          <p>
-            Este análisis se realiza directamente en tu
-            dispositivo, sin enviar información a internet.
-          </p>
+          <strong>{uiT("Tus datos están contigo")}</strong>
+          <p>{uiT("Este análisis se realiza directamente en tu dispositivo, sin enviar información a internet.")}</p>
         </div>
       </div>
 
       {overview && (
-        <p className="sm-updated">
-          Último análisis:{' '}
-          {new Date(overview.calculatedAt).toLocaleString('es-PE')}
+        <p className="sm-updated">{uiT("Último análisis:")}{' '}
+          {new Date(overview.calculatedAt).toLocaleString(uiLocale())}
         </p>
       )}
     </motion.div>

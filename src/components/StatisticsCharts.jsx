@@ -1,12 +1,13 @@
+import { uiT } from "../services/i18n";
 import { format, parseISO } from 'date-fns';
 import { isOverdue } from '../services/statisticsService';
 
 const categories = {
     personal: { label: 'Personal', color: 'var(--primary)' },
-    university: { label: 'Estudios', color: '#60a5fa' },
-    dalia: { label: 'Persona especial', color: 'var(--special-accent)' },
-    work: { label: 'Trabajo', color: '#34d399' },
-    other: { label: 'Otros', color: '#fbbf24' }
+    university: { label: uiT('Estudios'), color: '#60a5fa' },
+    dalia: { label: uiT('Persona especial'), color: 'var(--special-accent)' },
+    work: { label: uiT('Trabajo'), color: '#34d399' },
+    other: { label: uiT('Otros'), color: '#fbbf24' }
 };
 
 export default function StatisticsCharts({ events, profile, now }) {
@@ -58,8 +59,8 @@ export default function StatisticsCharts({ events, profile, now }) {
         <div className="st-charts">
 
             <section className="st-panel">
-                <h3>Actividad por día</h3>
-                <p>Distribución de tus compromisos</p>
+                <h3>{uiT("Actividad por día")}</h3>
+                <p>{uiT("Distribución de tus compromisos")}</p>
 
                 {dailyData.length ? (
                     <>
@@ -93,21 +94,19 @@ export default function StatisticsCharts({ events, profile, now }) {
                         </div>
 
                         <div className="st-legend">
-                            <span className="completed">Completadas</span>
-                            <span className="pending">Pendientes</span>
-                            <span className="overdue">Vencidas</span>
+                            <span className="completed">{uiT("Completadas")}</span>
+                            <span className="pending">{uiT("Pendientes")}</span>
+                            <span className="overdue">{uiT("Vencidas")}</span>
                         </div>
                     </>
                 ) : (
-                    <div className="st-empty">
-                        No hay actividades en este periodo.
-                    </div>
+                    <div className="st-empty">{uiT("No hay actividades en este periodo.")}</div>
                 )}
             </section>
 
             <section className="st-panel">
-                <h3>Actividades por categoría</h3>
-                <p>Cómo distribuyes tu tiempo</p>
+                <h3>{uiT("Actividades por categoría")}</h3>
+                <p>{uiT("Cómo distribuyes tu tiempo")}</p>
 
                 {categoryData.length ? (
                     <div className="st-category-list">
@@ -133,9 +132,7 @@ export default function StatisticsCharts({ events, profile, now }) {
                         ))}
                     </div>
                 ) : (
-                    <div className="st-empty">
-                        Todavía no hay datos para mostrar.
-                    </div>
+                    <div className="st-empty">{uiT("Todavía no hay datos para mostrar.")}</div>
                 )}
             </section>
         </div>

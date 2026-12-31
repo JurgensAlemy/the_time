@@ -1,3 +1,4 @@
+import { uiT } from "../services/i18n";
 import { useRef, useState } from 'react';
 import { Camera, Check, X, Pencil } from 'lucide-react';
 
@@ -76,7 +77,7 @@ export default function SharedMomentForm({
         } catch (err) {
             setError(
                 err.message ||
-                'No se pudo guardar el recuerdo.'
+                uiT('No se pudo guardar el recuerdo.')
             );
         } finally {
             savingLock.current = false;
@@ -98,32 +99,26 @@ export default function SharedMomentForm({
 
                 <h4>
                     {isEditing
-                        ? 'Editar recuerdo'
-                        : 'Nuevo recuerdo'
+                        ? uiT('Editar recuerdo')
+                        : uiT('Nuevo recuerdo')
                     }
                 </h4>
             </div>
 
-            <label>
-                Título
-
-                <input
+            <label>{uiT("Título")}<input
                     type="text"
                     maxLength={100}
                     value={title}
                     onChange={event =>
                         setTitle(event.target.value)
                     }
-                    placeholder="Un día inolvidable..."
+                    placeholder={uiT("Un día inolvidable...")}
                     required
                     disabled={saving}
                 />
             </label>
 
-            <label>
-                Fecha
-
-                <input
+            <label>{uiT("Fecha")}<input
                     type="date"
                     value={date}
                     onChange={event =>
@@ -134,17 +129,14 @@ export default function SharedMomentForm({
                 />
             </label>
 
-            <label>
-                Descripción
-
-                <textarea
+            <label>{uiT("Descripción")}<textarea
                     rows={4}
                     maxLength={3000}
                     value={description}
                     onChange={event =>
                         setDescription(event.target.value)
                     }
-                    placeholder="Cuéntanos qué hizo especial este momento..."
+                    placeholder={uiT("Cuéntanos qué hizo especial este momento...")}
                     disabled={saving}
                 />
             </label>
@@ -166,9 +158,7 @@ export default function SharedMomentForm({
                     onClick={onCancel}
                     disabled={saving}
                 >
-                    <X size={17} />
-                    Cancelar
-                </button>
+                    <X size={17} />{uiT("Cancelar")}</button>
 
                 <button
                     type="submit"
@@ -178,10 +168,10 @@ export default function SharedMomentForm({
                     <Check size={17} />
 
                     {saving
-                        ? 'Guardando...'
+                        ? uiT('Guardando...')
                         : isEditing
-                            ? 'Guardar cambios'
-                            : 'Guardar'
+                            ? uiT('Guardar cambios')
+                            : uiT('Guardar')
                     }
                 </button>
 

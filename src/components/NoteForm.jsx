@@ -1,3 +1,4 @@
+import { uiT, uiFmt } from "../services/i18n";
 import { useState } from 'react';
 import { motion } from 'motion/react';
 import {
@@ -9,10 +10,10 @@ import '../styles/notes.css';
 
 export const noteCategories = [
     { id: 'personal', label: 'Personal' },
-    { id: 'university', label: 'Estudios' },
-    { id: 'work', label: 'Trabajo' },
+    { id: 'university', label: uiT('Estudios') },
+    { id: 'work', label: uiT('Trabajo') },
     { id: 'ideas', label: 'Ideas' },
-    { id: 'other', label: 'Otros' }
+    { id: 'other', label: uiT('Otros') }
 ];
 
 export const noteColors = [
@@ -107,28 +108,28 @@ export default function NoteForm({
         setError('');
 
         if (!title.trim()) {
-            setError('Escribe un título para tu nota.');
+            setError(uiT('Escribe un título para tu nota.'));
             return;
         }
 
         if (type === 'text' && !content.trim()) {
-            setError('Escribe el contenido de tu nota.');
+            setError(uiT('Escribe el contenido de tu nota.'));
             return;
         }
 
         if (type === 'checklist' && items.length === 0) {
-            setError('Agrega al menos un elemento.');
+            setError(uiT('Agrega al menos un elemento.'));
             return;
         }
 
         if (type === 'checklist' && newItem.trim()) {
-            setError('Agrega el elemento pendiente antes de guardar.');
+            setError(uiT('Agrega el elemento pendiente antes de guardar.'));
             return;
         }
 
         if (reminderEnabled) {
             if (!reminderDate || !reminderTime) {
-                setError('Selecciona la fecha y hora del recordatorio.');
+                setError(uiT('Selecciona la fecha y hora del recordatorio.'));
                 return;
             }
 
@@ -145,7 +146,7 @@ export default function NoteForm({
                 Number.isNaN(scheduledDate.getTime()) ||
                 (!unchangedReminder && scheduledDate.getTime() <= Date.now())
             ) {
-                setError('El recordatorio debe programarse para una fecha y hora futura.');
+                setError(uiT('El recordatorio debe programarse para una fecha y hora futura.'));
                 return;
             }
         }
@@ -172,7 +173,7 @@ export default function NoteForm({
 
             setConfirming(false);
         } catch (error) {
-            setError(error.message || 'No se pudo guardar la nota.');
+            setError(error.message || uiT('No se pudo guardar la nota.'));
             setConfirming(false);
         } finally {
             setSaving(false);
@@ -193,23 +194,23 @@ export default function NoteForm({
 
                 <div>
                     <h2>
-                        {initialData ? 'Editar nota' : 'Nueva nota'}
+                        {initialData ? uiT('Editar nota') : uiT('Nueva nota')}
                     </h2>
-                    <p>Un espacio para tus pensamientos.</p>
+                    <p>{uiT("Un espacio para tus pensamientos.")}</p>
                 </div>
 
                 <button
                     type="button"
                     className="nf-close"
                     onClick={onCancel}
-                    aria-label="Cerrar formulario"
+                    aria-label={uiT("Cerrar formulario")}
                 >
                     <X size={22} />
                 </button>
             </div>
 
             <form onSubmit={handleSubmit}>
-                <label className="nf-label">Tipo de nota</label>
+                <label className="nf-label">{uiT("Tipo de nota")}</label>
 
                 <div className="nf-types">
                     <button
@@ -217,33 +218,27 @@ export default function NoteForm({
                         className={type === 'text' ? 'active' : ''}
                         onClick={() => setType('text')}
                     >
-                        <StickyNote size={20} />
-                        Nota de texto
-                    </button>
+                        <StickyNote size={20} />{uiT("Nota de texto")}</button>
 
                     <button
                         type="button"
                         className={type === 'checklist' ? 'active' : ''}
                         onClick={() => setType('checklist')}
                     >
-                        <ListChecks size={20} />
-                        Lista de tareas
-                    </button>
+                        <ListChecks size={20} />{uiT("Lista de tareas")}</button>
                 </div>
 
-                <label className="nf-label" htmlFor="note-title">
-                    Título
-                </label>
+                <label className="nf-label" htmlFor="note-title">{uiT("Título")}</label>
 
                 <input
                     id="note-title"
                     value={title}
                     onChange={event => setTitle(event.target.value)}
-                    placeholder="Escribe un título..."
+                    placeholder={uiT("Escribe un título...")}
                     maxLength={100}
                 />
 
-                <label className="nf-label">Categoría</label>
+                <label className="nf-label">{uiT("Categoría")}</label>
 
                 <div className="nf-categories">
                     {noteCategories.map(item => (
@@ -258,14 +253,14 @@ export default function NoteForm({
                     ))}
                 </div>
 
-                <label className="nf-label">Color de la nota</label>
+                <label className="nf-label">{uiT("Color de la nota")}</label>
 
                 <div className="nf-colors">
                     {noteColors.map(item => (
                         <button
                             key={item}
                             type="button"
-                            aria-label={`Seleccionar color ${item}`}
+                            aria-label={uiFmt("Seleccionar color {{0}}",(item))}
                             aria-pressed={color === item}
                             className={color === item ? 'selected' : ''}
                             style={{ background: item }}
@@ -278,25 +273,22 @@ export default function NoteForm({
 
                 {type === 'text' ? (
                     <>
-                        <label className="nf-label" htmlFor="note-content">
-                            Contenido
-                        </label>
+                        <label className="nf-label" htmlFor="note-content">{uiT("Contenido")}</label>
 
                         <textarea
                             id="note-content"
                             value={content}
                             onChange={event => setContent(event.target.value)}
-                            placeholder="Escribe lo que tienes en mente..."
+                            placeholder={uiT("Escribe lo que tienes en mente...")}
                             rows={8}
                         />
 
                         <small className="nf-counter">
-                            {content.length} caracteres
-                        </small>
+                            {content.length}{uiT(" caracteres")}</small>
                     </>
                 ) : (
                     <>
-                        <label className="nf-label">Lista de tareas</label>
+                        <label className="nf-label">{uiT("Lista de tareas")}</label>
 
                         <div className="nf-checklist">
                             {items.map(item => (
@@ -308,7 +300,7 @@ export default function NoteForm({
                                         type="checkbox"
                                         checked={item.completed}
                                         onChange={() => toggleItem(item.id)}
-                                        aria-label={`Completar ${item.text}`}
+                                        aria-label={uiFmt("Completar {{0}}",(item.text))}
                                     />
 
                                     <span>{item.text}</span>
@@ -316,7 +308,7 @@ export default function NoteForm({
                                     <button
                                         type="button"
                                         onClick={() => removeItem(item.id)}
-                                        aria-label={`Quitar ${item.text}`}
+                                        aria-label={uiFmt("Quitar {{0}}",(item.text))}
                                     >
                                         <Trash2 size={17} />
                                     </button>
@@ -328,8 +320,8 @@ export default function NoteForm({
                             <input
                                 value={newItem}
                                 onChange={event => setNewItem(event.target.value)}
-                                placeholder="Agregar una tarea..."
-                                aria-label="Nueva tarea"
+                                placeholder={uiT("Agregar una tarea...")}
+                                aria-label={uiT("Nueva tarea")}
                                 onKeyDown={event => {
                                     if (event.key === 'Enter') {
                                         event.preventDefault();
@@ -339,7 +331,7 @@ export default function NoteForm({
                             />
 
                             <button type="button" onClick={addItem}
-                                aria-label="Agregar tarea">
+                                aria-label={uiT("Agregar tarea")}>
                                 <Plus size={22} />
                             </button>
                         </div>
@@ -353,14 +345,14 @@ export default function NoteForm({
                         </div>
 
                         <div className="nf-reminder-info">
-                            <h3>Recordatorio</h3>
-                            <p>Recibe un aviso para revisar esta nota.</p>
+                            <h3>{uiT("Recordatorio")}</h3>
+                            <p>{uiT("Recibe un aviso para revisar esta nota.")}</p>
                         </div>
 
                         <button
                             type="button"
                             role="switch"
-                            aria-label="Activar recordatorio"
+                            aria-label={uiT("Activar recordatorio")}
                             aria-checked={reminderEnabled}
                             className={`nf-switch ${reminderEnabled ? 'active' : ''}`}
                             onClick={() => setReminderEnabled(previous => !previous)}
@@ -377,9 +369,7 @@ export default function NoteForm({
                         >
                             <div className="nf-reminder-field">
                                 <label htmlFor="note-reminder-date">
-                                    <CalendarDays size={16} />
-                                    Fecha del aviso
-                                </label>
+                                    <CalendarDays size={16} />{uiT("Fecha del aviso")}</label>
 
                                 <input
                                     id="note-reminder-date"
@@ -391,9 +381,7 @@ export default function NoteForm({
 
                             <div className="nf-reminder-field">
                                 <label htmlFor="note-reminder-time">
-                                    <Clock size={16} />
-                                    Hora del aviso
-                                </label>
+                                    <Clock size={16} />{uiT("Hora del aviso")}</label>
 
                                 <input
                                     id="note-reminder-time"
@@ -404,10 +392,7 @@ export default function NoteForm({
                             </div>
 
                             <div className="nf-reminder-message">
-                                <Bell size={15} />
-                                Recibirás un aviso en Android, incluso si
-                                The Time está cerrado.
-                            </div>
+                                <Bell size={15} />{uiT("Recibirás un aviso en Android, incluso si The Time está cerrado.")}</div>
                         </motion.div>
                     )}
                 </div>
@@ -416,7 +401,7 @@ export default function NoteForm({
 
                 <button type="submit" className="nf-save">
                     <Save size={19} />
-                    {initialData ? 'Guardar cambios' : 'Guardar nota'}
+                    {initialData ? uiT('Guardar cambios') : uiT('Guardar nota')}
                 </button>
             </form>
 
@@ -426,7 +411,7 @@ export default function NoteForm({
                         className="nf-dialog"
                         role="dialog"
                         aria-modal="true"
-                        aria-label="Confirmar guardado"
+                        aria-label={uiT("Confirmar guardado")}
                         initial={{ opacity: 0, scale: 0.9 }}
                         animate={{ opacity: 1, scale: 1 }}
                     >
@@ -436,13 +421,11 @@ export default function NoteForm({
 
                         <h3>
                             {initialData
-                                ? '¿Guardar los cambios?'
-                                : '¿Guardar esta nota?'}
+                                ? uiT('¿Guardar los cambios?')
+                                : uiT('¿Guardar esta nota?')}
                         </h3>
 
-                        <p>
-                            Confirma que deseas guardar la información de
-                            «{title}».
+                        <p>{uiT("Confirma que deseas guardar la información de «")}{title}».
                         </p>
 
                         <div className="nf-dialog-actions">
@@ -450,16 +433,14 @@ export default function NoteForm({
                                 type="button"
                                 disabled={saving}
                                 onClick={() => setConfirming(false)}
-                            >
-                                Cancelar
-                            </button>
+                            >{uiT("Cancelar")}</button>
 
                             <button
                                 type="button"
                                 disabled={saving}
                                 onClick={confirmSave}
                             >
-                                {saving ? 'Guardando...' : 'Confirmar'}
+                                {saving ? uiT('Guardando...') : uiT('Confirmar')}
                             </button>
                         </div>
                     </motion.div>

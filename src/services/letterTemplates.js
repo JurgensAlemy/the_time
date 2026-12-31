@@ -1,7 +1,8 @@
+import { uiT } from './i18n';
 export const letterTemplates = [
     {
         id: 'romantic',
-        name: 'Romántica',
+        name: uiT('Romántica'),
         paper: '#fff1f5',
         ink: '#71354e',
         accent: '#db7093',
@@ -9,7 +10,7 @@ export const letterTemplates = [
     },
     {
         id: 'classic',
-        name: 'Clásica',
+        name: uiT('Clásica'),
         paper: '#fff8e7',
         ink: '#59432c',
         accent: '#b38b59',
@@ -17,7 +18,7 @@ export const letterTemplates = [
     },
     {
         id: 'lavender',
-        name: 'Lavanda',
+        name: uiT('Lavanda'),
         paper: '#f3efff',
         ink: '#514276',
         accent: '#9380ce',
@@ -25,7 +26,7 @@ export const letterTemplates = [
     },
     {
         id: 'nature',
-        name: 'Naturaleza',
+        name: uiT('Naturaleza'),
         paper: '#eff7ec',
         ink: '#38543b',
         accent: '#719c73',
@@ -33,7 +34,7 @@ export const letterTemplates = [
     },
     {
         id: 'night',
-        name: 'Medianoche',
+        name: uiT('Medianoche'),
         paper: '#202b40',
         ink: '#e4eafa',
         accent: '#9eb5e0',
@@ -41,7 +42,7 @@ export const letterTemplates = [
     },
     {
         id: 'minimal',
-        name: 'Minimalista',
+        name: uiT('Minimalista'),
         paper: '#ffffff',
         ink: '#343434',
         accent: '#929292',

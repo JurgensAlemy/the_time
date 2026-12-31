@@ -1,3 +1,4 @@
+import { uiT, uiFmt } from "../services/i18n";
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 
@@ -54,12 +55,12 @@ export default function CourseForm({
     setError('');
 
     if (!cycle?.id) {
-      setError('Selecciona un ciclo académico.');
+      setError(uiT('Selecciona un ciclo académico.'));
       return;
     }
 
     if (!name.trim()) {
-      setError('Escribe el nombre del curso.');
+      setError(uiT('Escribe el nombre del curso.'));
       return;
     }
 
@@ -68,7 +69,7 @@ export default function CourseForm({
       (!Number.isFinite(Number(credits)) ||
         Number(credits) < 0)
     ) {
-      setError('Ingresa una cantidad válida de créditos.');
+      setError(uiT('Ingresa una cantidad válida de créditos.'));
       return;
     }
 
@@ -94,7 +95,7 @@ export default function CourseForm({
       setConfirming(false);
     } catch (error) {
       setError(
-        error.message || 'No se pudo guardar el curso.'
+        error.message || uiT('No se pudo guardar el curso.')
       );
 
       setConfirming(false);
@@ -117,17 +118,17 @@ export default function CourseForm({
 
         <div>
           <h2>
-            {initialData ? 'Editar curso' : 'Nuevo curso'}
+            {initialData ? uiT('Editar curso') : uiT('Nuevo curso')}
           </h2>
 
-          <p>Organiza tus asignaturas.</p>
+          <p>{uiT("Organiza tus asignaturas.")}</p>
         </div>
 
         <button
           type="button"
           className="uf-close"
           onClick={onCancel}
-          aria-label="Cerrar formulario"
+          aria-label={uiT("Cerrar formulario")}
         >
           <X size={22} />
         </button>
@@ -137,21 +138,19 @@ export default function CourseForm({
         <GraduationCap size={23} />
 
         <div>
-          <small>CICLO ACADÉMICO</small>
-          <strong>{cycle?.name || 'Sin ciclo seleccionado'}</strong>
+          <small>{uiT("CICLO ACADÉMICO")}</small>
+          <strong>{cycle?.name || uiT('Sin ciclo seleccionado')}</strong>
         </div>
       </div>
 
       <form onSubmit={handleSubmit}>
-        <label className="uf-label" htmlFor="course-name">
-          Nombre del curso
-        </label>
+        <label className="uf-label" htmlFor="course-name">{uiT("Nombre del curso")}</label>
 
         <input
           id="course-name"
           value={name}
           onChange={event => setName(event.target.value)}
-          placeholder="Ej. Programación web"
+          placeholder={uiT("Ej. Programación web")}
           maxLength={100}
         />
 
@@ -159,21 +158,17 @@ export default function CourseForm({
           className="uf-label uf-icon-label"
           htmlFor="course-teacher"
         >
-          <UserRound size={16} />
-          Docente (opcional)
-        </label>
+          <UserRound size={16} />{uiT("Docente (opcional)")}</label>
 
         <input
           id="course-teacher"
           value={teacher}
           onChange={event => setTeacher(event.target.value)}
-          placeholder="Nombre del docente..."
+          placeholder={uiT("Nombre del docente...")}
           maxLength={100}
         />
 
-        <label className="uf-label" htmlFor="course-credits">
-          Créditos académicos (opcional)
-        </label>
+        <label className="uf-label" htmlFor="course-credits">{uiT("Créditos académicos (opcional)")}</label>
 
         <input
           id="course-credits"
@@ -182,20 +177,18 @@ export default function CourseForm({
           step="any"
           value={credits}
           onChange={event => setCredits(event.target.value)}
-          placeholder="Ej. 4"
+          placeholder={uiT("Ej. 4")}
         />
 
         <label className="uf-label uf-icon-label">
-          <Palette size={16} />
-          Color del curso
-        </label>
+          <Palette size={16} />{uiT("Color del curso")}</label>
 
         <div className="uf-course-colors">
           {courseColors.map(item => (
             <button
               key={item}
               type="button"
-              aria-label={`Seleccionar color ${item}`}
+              aria-label={uiFmt("Seleccionar color {{0}}",(item))}
               aria-pressed={color === item}
               className={color === item ? 'selected' : ''}
               style={{ background: item }}
@@ -211,9 +204,7 @@ export default function CourseForm({
         <label
           className="uf-label"
           htmlFor="course-description"
-        >
-          Descripción (opcional)
-        </label>
+        >{uiT("Descripción (opcional)")}</label>
 
         <textarea
           id="course-description"
@@ -221,7 +212,7 @@ export default function CourseForm({
           onChange={event =>
             setDescription(event.target.value)
           }
-          placeholder="Información importante del curso..."
+          placeholder={uiT("Información importante del curso...")}
           rows={4}
         />
 
@@ -229,7 +220,7 @@ export default function CourseForm({
           className="uf-course-preview"
           animate={{ borderColor: color }}
         >
-          <small>VISTA PREVIA</small>
+          <small>{uiT("VISTA PREVIA")}</small>
 
           <div className="uf-course-preview-content">
             <div className="uf-course-preview-icon">
@@ -237,12 +228,12 @@ export default function CourseForm({
             </div>
 
             <div>
-              <h3>{name.trim() || 'Nombre del curso'}</h3>
+              <h3>{name.trim() || uiT('Nombre del curso')}</h3>
 
-              <p>{teacher.trim() || 'Docente no asignado'}</p>
+              <p>{teacher.trim() || uiT('Docente no asignado')}</p>
 
               {credits !== '' && (
-                <span>{credits} créditos</span>
+                <span>{credits}{uiT(" créditos")}</span>
               )}
             </div>
           </div>
@@ -256,8 +247,8 @@ export default function CourseForm({
           <Save size={19} />
 
           {initialData
-            ? 'Guardar cambios'
-            : 'Guardar curso'}
+            ? uiT('Guardar cambios')
+            : uiT('Guardar curso')}
         </button>
       </form>
 
@@ -273,7 +264,7 @@ export default function CourseForm({
               className="uf-dialog"
               role="dialog"
               aria-modal="true"
-              aria-label="Confirmar guardado"
+              aria-label={uiT("Confirmar guardado")}
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
             >
@@ -283,13 +274,11 @@ export default function CourseForm({
 
               <h3>
                 {initialData
-                  ? '¿Guardar los cambios?'
-                  : '¿Registrar este curso?'}
+                  ? uiT('¿Guardar los cambios?')
+                  : uiT('¿Registrar este curso?')}
               </h3>
 
-              <p>
-                Confirma que deseas guardar el curso
-                «{name}» en el ciclo «{cycle?.name}».
+              <p>{uiT("Confirma que deseas guardar el curso «")}{name}{uiT("» en el ciclo «")}{cycle?.name}».
               </p>
 
               <div className="uf-dialog-actions">
@@ -297,16 +286,14 @@ export default function CourseForm({
                   type="button"
                   disabled={saving}
                   onClick={() => setConfirming(false)}
-                >
-                  Cancelar
-                </button>
+                >{uiT("Cancelar")}</button>
 
                 <button
                   type="button"
                   disabled={saving}
                   onClick={confirmSave}
                 >
-                  {saving ? 'Guardando...' : 'Confirmar'}
+                  {saving ? uiT('Guardando...') : uiT('Confirmar')}
                 </button>
               </div>
             </motion.div>

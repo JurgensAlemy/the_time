@@ -1,3 +1,4 @@
+import { uiT } from "../services/i18n";
 import { useState, useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
 
@@ -18,32 +19,32 @@ import '../styles/shared-space-sections.css';
 const sections = [
     {
         id: 'moments',
-        title: 'Nuestros momentos',
-        description: 'Recuerdos que merecen quedarse',
+        title: uiT('Nuestros momentos'),
+        description: uiT('Recuerdos que merecen quedarse'),
         icon: Camera,
         color: '#f472b6',
         available: true
     },
     {
         id: 'wishes',
-        title: 'Nuestros deseos',
-        description: 'Sueños y planes por cumplir',
+        title: uiT('Nuestros deseos'),
+        description: uiT('Sueños y planes por cumplir'),
         icon: Gift,
         color: '#a78bfa',
         available: true
     },
     {
         id: 'dates',
-        title: 'Fechas especiales',
-        description: 'Días que nunca queremos olvidar',
+        title: uiT('Fechas especiales'),
+        description: uiT('Días que nunca queremos olvidar'),
         icon: CalendarHeart,
         color: '#fbbf24',
         available: true
     },
     {
         id: 'letters',
-        title: 'Cartas y mensajes',
-        description: 'Palabras que nacen del corazón',
+        title: uiT('Cartas y mensajes'),
+        description: uiT('Palabras que nacen del corazón'),
         icon: Mail,
         color: '#fb7185',
         available: true
@@ -231,9 +232,7 @@ export default function SharedSpaceSections({
                         setActiveSection(null);
                     }}
                 >
-                    <ArrowLeft size={17} />
-                    Volver a Nuestro espacio
-                </button>
+                    <ArrowLeft size={17} />{uiT("Volver a Nuestro espacio")}</button>
 
                 {targetNotice && (
                     <p className="shared-moments-error" role="status">
@@ -324,9 +323,7 @@ export default function SharedSpaceSections({
                             </small>
 
                             {!section.available && (
-                                <span className="shared-section-pending">
-                                    En desarrollo
-                                </span>
+                                <span className="shared-section-pending">{uiT("En desarrollo")}</span>
                             )}
 
                         </span>

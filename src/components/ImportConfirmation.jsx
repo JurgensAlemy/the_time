@@ -1,3 +1,4 @@
+import { uiT } from "../services/i18n";
 import {
     CheckCircle2,
     GraduationCap,
@@ -65,49 +66,44 @@ export default function ImportConfirmation({
             <div className="ics-heading">
                 <CheckCircle2 size={42} />
 
-                <small>PASO 4 DE 4</small>
+                <small>{uiT("PASO 4 DE 4")}</small>
 
-                <h2>Tu horario está casi listo</h2>
+                <h2>{uiT("Tu horario está casi listo")}</h2>
 
-                <p>
-                    Revisa el resumen antes de importar
-                    tus cursos y horarios.
-                </p>
+                <p>{uiT("Revisa el resumen antes de importar tus cursos y horarios.")}</p>
             </div>
 
             <div className="icf-stats">
                 <div className="icf-stat">
                     <BookOpen size={23} />
                     <strong>{courses.length}</strong>
-                    <small>Cursos</small>
+                    <small>{uiT("Cursos")}</small>
                 </div>
 
                 <div className="icf-stat">
                     <CalendarDays size={23} />
                     <strong>{totalSessions}</strong>
-                    <small>Sesiones</small>
+                    <small>{uiT("Sesiones")}</small>
                 </div>
 
                 <div className="icf-stat">
                     <GraduationCap size={23} />
                     <strong>{totalCredits}</strong>
-                    <small>Créditos</small>
+                    <small>{uiT("Créditos")}</small>
                 </div>
 
                 <div className="icf-stat">
                     <Clock size={23} />
                     <strong>{totalHours}</strong>
-                    <small>Horas semanales</small>
+                    <small>{uiT("Horas semanales")}</small>
                 </div>
             </div>
 
             <div className="icf-card">
                 <h3>
-                    <GraduationCap size={21} />
-                    Ciclo académico
-                </h3>
+                    <GraduationCap size={21} />{uiT("Ciclo académico")}</h3>
 
-                <strong>{cycle?.name || 'Sin seleccionar'}</strong>
+                <strong>{cycle?.name || uiT('Sin seleccionar')}</strong>
 
                 <p>
                     {cycle?.startDate} — {cycle?.endDate}
@@ -116,9 +112,7 @@ export default function ImportConfirmation({
 
             <div className="icf-card">
                 <h3>
-                    <Bell size={21} />
-                    Recordatorios
-                </h3>
+                    <Bell size={21} />{uiT("Recordatorios")}</h3>
 
                 {reminderEnabled ? (
                     <div className="icf-reminders">
@@ -130,15 +124,13 @@ export default function ImportConfirmation({
                         ))}
                     </div>
                 ) : (
-                    <p>Recordatorios desactivados.</p>
+                    <p>{uiT("Recordatorios desactivados.")}</p>
                 )}
             </div>
 
             <div className="icf-card">
                 <h3>
-                    <BookOpen size={21} />
-                    Cursos que se importarán
-                </h3>
+                    <BookOpen size={21} />{uiT("Cursos que se importarán")}</h3>
 
                 <div className="icf-course-list">
                     {courses.map((course, index) => (
@@ -151,7 +143,7 @@ export default function ImportConfirmation({
 
                                 <small>
                                     {course.schedules?.length || 0}
-                                    {' sesiones semanales'}
+                                    {uiT(' sesiones semanales')}
                                 </small>
                             </div>
 
@@ -170,7 +162,7 @@ export default function ImportConfirmation({
 
             {checkingCycle ? (
                 <div className="icf-card">
-                    <p>Comprobando los datos del ciclo...</p>
+                    <p>{uiT("Comprobando los datos del ciclo...")}</p>
                 </div>
             ) : existingData && (
                 <ImportModeSelector
@@ -189,9 +181,7 @@ export default function ImportConfirmation({
             {errors.length > 0 && (
                 <div className="icf-errors" role="alert">
                     <h3>
-                        <AlertTriangle size={20} />
-                        Hay datos que debes corregir
-                    </h3>
+                        <AlertTriangle size={20} />{uiT("Hay datos que debes corregir")}</h3>
 
                     {errors.map((error, index) => (
                         <p key={index}>• {error}</p>
@@ -201,9 +191,7 @@ export default function ImportConfirmation({
                         type="button"
                         className="ics-back"
                         onClick={onReview}
-                    >
-                        Revisar cursos y horarios
-                    </button>
+                    >{uiT("Revisar cursos y horarios")}</button>
                 </div>
             )}
 
@@ -214,9 +202,7 @@ export default function ImportConfirmation({
                     disabled={importing}
                     onClick={onBack}
                 >
-                    <ArrowLeft size={18} />
-                    Atrás
-                </button>
+                    <ArrowLeft size={18} />{uiT("Atrás")}</button>
 
                 <button
                     type="button"
@@ -234,8 +220,8 @@ export default function ImportConfirmation({
                     <Download size={18} />
 
                     {importing
-                        ? 'Importando...'
-                        : 'Importar horario'}
+                        ? uiT('Importando...')
+                        : uiT('Importar horario')}
                 </button>
             </div>
         </motion.section>

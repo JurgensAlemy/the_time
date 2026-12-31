@@ -1,3 +1,4 @@
+import { uiT, uiLocale } from "../services/i18n";
 import { useState } from 'react';
 import { motion } from 'motion/react';
 import {
@@ -74,22 +75,22 @@ export default function LetterForm({
         setError('');
 
         if (!title.trim() || !content.trim()) {
-            setError('Escribe un título y el contenido de tu carta.');
+            setError(uiT('Escribe un título y el contenido de tu carta.'));
             return;
         }
 
         if (!recipient.trim() || !sender.trim()) {
-            setError('Completa los nombres del remitente y destinatario.');
+            setError(uiT('Completa los nombres del remitente y destinatario.'));
             return;
         }
 
         if (scheduled && (!openDate || openDate < today)) {
-            setError('Selecciona una fecha de apertura válida.');
+            setError(uiT('Selecciona una fecha de apertura válida.'));
             return;
         }
 
         if (scheduled && reminderEnabled && !reminderTime) {
-            setError('Selecciona la hora del recordatorio.');
+            setError(uiT('Selecciona la hora del recordatorio.'));
             return;
         }
 
@@ -108,7 +109,7 @@ export default function LetterForm({
             });
         } catch (error) {
             setError(
-                error.message || 'No se pudo guardar la carta.'
+                error.message || uiT('No se pudo guardar la carta.')
             );
         } finally {
             setSaving(false);
@@ -130,30 +131,30 @@ export default function LetterForm({
                 <div>
                     <h2>
                         {initialData
-                            ? 'Editar carta'
-                            : 'Una carta para ti'}
+                            ? uiT('Editar carta')
+                            : uiT('Una carta para ti')}
                     </h2>
 
-                    <p>Palabras que merecen quedarse.</p>
+                    <p>{uiT("Palabras que merecen quedarse.")}</p>
                 </div>
 
                 <button
                     type="button"
                     className="lf-close"
                     onClick={onCancel}
-                    aria-label="Cerrar"
+                    aria-label={uiT("Cerrar")}
                 >
                     <X size={22} />
                 </button>
             </div>
 
             <label className="lf-field">
-                <span>Título de la carta</span>
+                <span>{uiT("Título de la carta")}</span>
 
                 <input
                     value={title}
                     onChange={e => setTitle(e.target.value)}
-                    placeholder="Algo que quiero decirte..."
+                    placeholder={uiT("Algo que quiero decirte...")}
                     maxLength={100}
                     required
                 />
@@ -161,7 +162,7 @@ export default function LetterForm({
 
             <div className="lf-names">
                 <label className="lf-field">
-                    <span>De</span>
+                    <span>{uiT("De")}</span>
 
                     <input
                         value={sender}
@@ -172,7 +173,7 @@ export default function LetterForm({
                 </label>
 
                 <label className="lf-field">
-                    <span>Para</span>
+                    <span>{uiT("Para")}</span>
 
                     <input
                         value={recipient}
@@ -185,9 +186,7 @@ export default function LetterForm({
 
             <div className="lf-section">
                 <h3>
-                    <Heart size={17} />
-                    Elige tu papel
-                </h3>
+                    <Heart size={17} />{uiT("Elige tu papel")}</h3>
 
                 <div className="lf-templates">
                     {letterTemplates.map(item => (
@@ -236,9 +235,7 @@ export default function LetterForm({
 
             <div className="lf-section">
                 <h3>
-                    <PenLine size={17} />
-                    Escribe desde el corazón
-                </h3>
+                    <PenLine size={17} />{uiT("Escribe desde el corazón")}</h3>
 
                 <div
                     className="lf-paper"
@@ -255,30 +252,27 @@ export default function LetterForm({
                     />
 
                     <div className="lf-paper-title">
-                        {title || 'Mi querida persona especial'}
+                        {title || uiT('Mi querida persona especial')}
                     </div>
 
-                    <p className="lf-paper-recipient">
-                        Para {recipient || 'ti'}:
+                    <p className="lf-paper-recipient">{uiT("Para ")}{recipient || uiT('ti')}:
                     </p>
 
                     <textarea
                         value={content}
                         onChange={e => setContent(e.target.value)}
-                        placeholder="Hoy quiero decirte que..."
+                        placeholder={uiT("Hoy quiero decirte que...")}
                         maxLength={20000}
-                        aria-label="Contenido de la carta"
+                        aria-label={uiT("Contenido de la carta")}
                         required
                     />
 
-                    <div className="lf-signature">
-                        Con cariño,
-                        <strong>{sender || 'Yo'}</strong>
+                    <div className="lf-signature">{uiT("Con cariño,")}<strong>{sender || uiT('Yo')}</strong>
                     </div>
                 </div>
 
                 <small className="lf-character-count">
-                    {content.length.toLocaleString('es-PE')}
+                    {content.length.toLocaleString(uiLocale())}
                     {' / 20,000 caracteres'}
                 </small>
             </div>
@@ -288,14 +282,14 @@ export default function LetterForm({
                     <Lock size={22} />
 
                     <div>
-                        <strong>Guardar para el futuro</strong>
-                        <p>Elige cuándo podrá abrirse.</p>
+                        <strong>{uiT("Guardar para el futuro")}</strong>
+                        <p>{uiT("Elige cuándo podrá abrirse.")}</p>
                     </div>
 
                     <button
                         type="button"
                         role="switch"
-                        aria-label="Programar apertura"
+                        aria-label={uiT("Programar apertura")}
                         aria-checked={scheduled}
                         className={`lf-switch ${scheduled ? 'active' : ''
                             }`}
@@ -313,9 +307,7 @@ export default function LetterForm({
                     >
                         <label className="lf-field">
                             <span>
-                                <CalendarDays size={15} />
-                                Fecha de apertura
-                            </span>
+                                <CalendarDays size={15} />{uiT("Fecha de apertura")}</span>
 
                             <input
                                 type="date"
@@ -332,14 +324,14 @@ export default function LetterForm({
                             <Mail size={20} />
 
                             <div>
-                                <strong>Avisarme ese día</strong>
-                                <p>Recibe un recordatorio.</p>
+                                <strong>{uiT("Avisarme ese día")}</strong>
+                                <p>{uiT("Recibe un recordatorio.")}</p>
                             </div>
 
                             <button
                                 type="button"
                                 role="switch"
-                                aria-label="Activar recordatorio"
+                                aria-label={uiT("Activar recordatorio")}
                                 aria-checked={reminderEnabled}
                                 className={`lf-switch ${reminderEnabled ? 'active' : ''
                                     }`}
@@ -355,7 +347,7 @@ export default function LetterForm({
 
                         {reminderEnabled && (
                             <label className="lf-field">
-                                <span>Hora del recordatorio</span>
+                                <span>{uiT("Hora del recordatorio")}</span>
 
                                 <input
                                     type="time"
@@ -387,11 +379,11 @@ export default function LetterForm({
                     : <Mail size={20} />}
 
                 {saving
-                    ? 'Guardando...'
+                    ? uiT('Guardando...')
                     : saveLabel || (
                         initialData
-                            ? 'Guardar cambios'
-                            : 'Sellar mi carta'
+                            ? uiT('Guardar cambios')
+                            : uiT('Sellar mi carta')
                     )}
             </button>
         </motion.form>

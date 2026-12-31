@@ -1,3 +1,4 @@
+import { uiT } from "../services/i18n";
 import { useState, useEffect } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { motion, AnimatePresence } from 'motion/react';
@@ -30,7 +31,7 @@ function getReminderStatus(item) {
     if (!item.reminderEnabled) {
         return {
             type: 'disabled',
-            text: 'Recordatorios desactivados'
+            text: uiT('Recordatorios desactivados')
         };
     }
 
@@ -44,19 +45,19 @@ function getReminderStatus(item) {
         case 'configured':
             return {
                 type: 'info',
-                text: 'Configurados en el navegador'
+                text: uiT('Configurados en el navegador')
             };
 
         case 'inactive':
             return {
                 type: 'warning',
-                text: 'Ciclo académico inactivo'
+                text: uiT('Ciclo académico inactivo')
             };
 
         case 'expired':
             return {
                 type: 'warning',
-                text: 'Sin próximas clases para notificar'
+                text: uiT('Sin próximas clases para notificar')
             };
 
         case 'error':
@@ -69,7 +70,7 @@ function getReminderStatus(item) {
         default:
             return {
                 type: 'info',
-                text: 'Pendiente de sincronización'
+                text: uiT('Pendiente de sincronización')
             };
     }
 }
@@ -207,10 +208,10 @@ export default function WeeklySchedule({
     async function handleSave(data) {
         if (editing) {
             await updateSchedule(editing.id, data);
-            setToast('Horario actualizado correctamente.');
+            setToast(uiT('Horario actualizado correctamente.'));
         } else {
             await createSchedule(data);
-            setToast('Clase registrada correctamente.');
+            setToast(uiT('Clase registrada correctamente.'));
         }
 
         setSelectedDay(data.day);
@@ -226,10 +227,10 @@ export default function WeeklySchedule({
         try {
             await deleteSchedule(deleting.id);
             setDeleting(null);
-            setToast('Horario eliminado correctamente.');
+            setToast(uiT('Horario eliminado correctamente.'));
         } catch (error) {
             setError(
-                error.message || 'No se pudo eliminar el horario.'
+                error.message || uiT('No se pudo eliminar el horario.')
             );
 
             setDeleting(null);
@@ -260,14 +261,14 @@ export default function WeeklySchedule({
                         <button
                             className="ws-back"
                             onClick={onBack}
-                            aria-label="Volver a Mis estudios"
+                            aria-label={uiT("Volver a Mis estudios")}
                         >
                             <ArrowLeft size={21} />
                         </button>
 
                         <div>
-                            <h2>Mi horario semanal</h2>
-                            <p>Organiza tu tiempo académico.</p>
+                            <h2>{uiT("Mi horario semanal")}</h2>
+                            <p>{uiT("Organiza tu tiempo académico.")}</p>
                         </div>
                     </div>
 
@@ -284,12 +285,9 @@ export default function WeeklySchedule({
                             {cycle.name}
                         </div>
 
-                        <h2>Tu semana, a tu ritmo.</h2>
+                        <h2>{uiT("Tu semana, a tu ritmo.")}</h2>
 
-                        <p>
-                            Consulta tus clases y aprovecha
-                            cada momento de tu día.
-                        </p>
+                        <p>{uiT("Consulta tus clases y aprovecha cada momento de tu día.")}</p>
                     </div>
 
                     {/* ESTADÍSTICAS */}
@@ -298,19 +296,19 @@ export default function WeeklySchedule({
                         <div>
                             <BookOpen size={21} />
                             <strong>{schedules.length}</strong>
-                            <small>Clases</small>
+                            <small>{uiT("Clases")}</small>
                         </div>
 
                         <div>
                             <Clock size={21} />
                             <strong>{totalHours}</strong>
-                            <small>Horas semanales</small>
+                            <small>{uiT("Horas semanales")}</small>
                         </div>
 
                         <div>
                             <CalendarDays size={21} />
                             <strong>{occupiedDays}</strong>
-                            <small>Días con clases</small>
+                            <small>{uiT("Días con clases")}</small>
                         </div>
                     </div>
 
@@ -319,14 +317,10 @@ export default function WeeklySchedule({
                         onClick={openCreate}
                         disabled={courses.length === 0}
                     >
-                        <Plus size={21} />
-                        Registrar nueva clase
-                    </button>
+                        <Plus size={21} />{uiT("Registrar nueva clase")}</button>
 
                     {courses.length === 0 && (
-                        <p className="ws-hint">
-                            Primero debes registrar un curso.
-                        </p>
+                        <p className="ws-hint">{uiT("Primero debes registrar un curso.")}</p>
                     )}
 
                     {/* SELECTOR DE VISTA */}
@@ -338,9 +332,7 @@ export default function WeeklySchedule({
                             onClick={() => setViewMode('list')}
                             aria-pressed={viewMode === 'list'}
                         >
-                            <List size={18} />
-                            Lista
-                        </button>
+                            <List size={18} />{uiT("Lista")}</button>
 
                         <button
                             type="button"
@@ -348,9 +340,7 @@ export default function WeeklySchedule({
                             onClick={() => setViewMode('grid')}
                             aria-pressed={viewMode === 'grid'}
                         >
-                            <LayoutGrid size={18} />
-                            Horario visual
-                        </button>
+                            <LayoutGrid size={18} />{uiT("Horario visual")}</button>
                     </div>
 
                     {viewMode === 'grid' && (
@@ -372,9 +362,7 @@ export default function WeeklySchedule({
                                         selectedDay === 'all' ? 'selected' : ''
                                     }
                                     onClick={() => setSelectedDay('all')}
-                                >
-                                    Todos
-                                </button>
+                                >{uiT("Todos")}</button>
 
                                 {weekDays.map(day => (
                                     <button
@@ -407,25 +395,21 @@ export default function WeeklySchedule({
                                             <h3>{day.name}</h3>
 
                                             {day.id === today && (
-                                                <span className="ws-today-tag">
-                                                    Hoy
-                                                </span>
+                                                <span className="ws-today-tag">{uiT("Hoy")}</span>
                                             )}
 
                                             <small>
                                                 {classes.length}
                                                 {' '}
                                                 {classes.length === 1
-                                                    ? 'clase'
-                                                    : 'clases'}
+                                                    ? uiT('clase')
+                                                    : uiT('clases')}
                                             </small>
                                         </div>
 
                                         {classes.length === 0 ? (
                                             <div className="ws-empty-day">
-                                                <CalendarDays size={18} />
-                                                Día libre, sin clases programadas.
-                                            </div>
+                                                <CalendarDays size={18} />{uiT("Día libre, sin clases programadas.")}</div>
                                         ) : (
                                             <div className="ws-class-list">
 
@@ -465,14 +449,14 @@ export default function WeeklySchedule({
                                                                             : <Building2 size={13} />}
 
                                                                         {item.modality === 'virtual'
-                                                                            ? 'Virtual'
-                                                                            : 'Presencial'}
+                                                                            ? uiT('Virtual')
+                                                                            : uiT('Presencial')}
                                                                     </span>
 
                                                                     <span>
                                                                         {item.classType === 'practice'
-                                                                            ? 'Práctica'
-                                                                            : 'Teoría'}
+                                                                            ? uiT('Práctica')
+                                                                            : uiT('Teoría')}
                                                                     </span>
                                                                 </div>
 
@@ -489,10 +473,7 @@ export default function WeeklySchedule({
 
                                                                 {item.reminderEnabled && (
                                                                     <p className="ws-reminder">
-                                                                        <Bell size={13} />
-
-                                                                        Avisos:
-                                                                        {' '}
+                                                                        <Bell size={13} />{uiT("Avisos:")}{' '}
 
                                                                         {(item.reminders || [])
                                                                             .map(value => `${value} min`)
@@ -514,14 +495,14 @@ export default function WeeklySchedule({
 
                                                             <div className="ws-class-actions">
                                                                 <button
-                                                                    aria-label="Editar horario"
+                                                                    aria-label={uiT("Editar horario")}
                                                                     onClick={() => openEdit(item)}
                                                                 >
                                                                     <Pencil size={16} />
                                                                 </button>
 
                                                                 <button
-                                                                    aria-label="Eliminar horario"
+                                                                    aria-label={uiT("Eliminar horario")}
                                                                     onClick={() => setDeleting(item)}
                                                                 >
                                                                     <Trash2 size={16} />
@@ -546,9 +527,7 @@ export default function WeeklySchedule({
                     )}
 
                     <div className="ws-footer">
-                        <GraduationCap size={17} />
-                        Organiza tu tiempo, construye tu futuro.
-                    </div>
+                        <GraduationCap size={17} />{uiT("Organiza tu tiempo, construye tu futuro.")}</div>
 
                 </motion.div>
             )}
@@ -568,7 +547,7 @@ export default function WeeklySchedule({
                             className="uf-dialog wsg-detail-dialog"
                             role="dialog"
                             aria-modal="true"
-                            aria-label="Detalles de la clase"
+                            aria-label={uiT("Detalles de la clase")}
                             initial={{ scale: 0.9, y: 15 }}
                             animate={{ scale: 1, y: 0 }}
                             exit={{ scale: 0.9, y: 15 }}
@@ -585,9 +564,7 @@ export default function WeeklySchedule({
                                 <BookOpen size={30} />
                             </div>
 
-                            <span className="wsg-detail-label">
-                                DETALLES DE LA CLASE
-                            </span>
+                            <span className="wsg-detail-label">{uiT("DETALLES DE LA CLASE")}</span>
 
                             <h3>{selectedClass.course}</h3>
 
@@ -596,7 +573,7 @@ export default function WeeklySchedule({
                                 <div>
                                     <CalendarDays size={20} />
                                     <section>
-                                        <small>Día</small>
+                                        <small>{uiT("Día")}</small>
                                         <strong>
                                             {weekDays.find(day =>
                                                 day.id === Number(selectedClass.day)
@@ -608,7 +585,7 @@ export default function WeeklySchedule({
                                 <div>
                                     <Clock size={20} />
                                     <section>
-                                        <small>Horario</small>
+                                        <small>{uiT("Horario")}</small>
                                         <strong>
                                             {formatScheduleTime(selectedClass.startTime)}
                                             {' - '}
@@ -620,12 +597,12 @@ export default function WeeklySchedule({
                                 <div>
                                     <GraduationCap size={20} />
                                     <section>
-                                        <small>Docente</small>
+                                        <small>{uiT("Docente")}</small>
                                         <strong>
                                             {courses.find(course =>
                                                 Number(course.id) ===
                                                 Number(selectedClass.courseId)
-                                            )?.teacher || 'No asignado'}
+                                            )?.teacher || uiT('No asignado')}
                                         </strong>
                                     </section>
                                 </div>
@@ -633,9 +610,9 @@ export default function WeeklySchedule({
                                 <div>
                                     <MapPin size={20} />
                                     <section>
-                                        <small>Ubicación</small>
+                                        <small>{uiT("Ubicación")}</small>
                                         <strong>
-                                            {selectedClass.room || 'No especificada'}
+                                            {selectedClass.room || uiT('No especificada')}
                                         </strong>
                                     </section>
                                 </div>
@@ -643,15 +620,15 @@ export default function WeeklySchedule({
                                 <div>
                                     <Building2 size={20} />
                                     <section>
-                                        <small>Modalidad y tipo</small>
+                                        <small>{uiT("Modalidad y tipo")}</small>
                                         <strong>
                                             {selectedClass.modality === 'virtual'
-                                                ? 'Virtual'
-                                                : 'Presencial'}
+                                                ? uiT('Virtual')
+                                                : uiT('Presencial')}
                                             {' · '}
                                             {selectedClass.classType === 'practice'
-                                                ? 'Práctica'
-                                                : 'Teoría'}
+                                                ? uiT('Práctica')
+                                                : uiT('Teoría')}
                                         </strong>
                                     </section>
                                 </div>
@@ -659,7 +636,7 @@ export default function WeeklySchedule({
                                 <div>
                                     <Bell size={20} />
                                     <section>
-                                        <small>Recordatorios</small>
+                                        <small>{uiT("Recordatorios")}</small>
                                         <strong>
                                             {getReminderStatus(selectedClass).text}
                                         </strong>
@@ -677,9 +654,7 @@ export default function WeeklySchedule({
                                         openEdit(item);
                                     }}
                                 >
-                                    <Pencil size={17} />
-                                    Editar
-                                </button>
+                                    <Pencil size={17} />{uiT("Editar")}</button>
 
                                 <button
                                     type="button"
@@ -690,18 +665,14 @@ export default function WeeklySchedule({
                                         setDeleting(item);
                                     }}
                                 >
-                                    <Trash2 size={17} />
-                                    Eliminar
-                                </button>
+                                    <Trash2 size={17} />{uiT("Eliminar")}</button>
                             </div>
 
                             <button
                                 type="button"
                                 className="wsg-detail-close"
                                 onClick={() => setSelectedClass(null)}
-                            >
-                                Cerrar
-                            </button>
+                            >{uiT("Cerrar")}</button>
 
                         </motion.div>
                     </motion.div>
@@ -722,7 +693,7 @@ export default function WeeklySchedule({
                             className="uf-dialog ws-delete-dialog"
                             role="dialog"
                             aria-modal="true"
-                            aria-label="Eliminar horario"
+                            aria-label={uiT("Eliminar horario")}
                             initial={{ scale: 0.9 }}
                             animate={{ scale: 1 }}
                         >
@@ -730,31 +701,23 @@ export default function WeeklySchedule({
                                 <Trash2 size={28} />
                             </div>
 
-                            <h3>¿Eliminar esta clase?</h3>
+                            <h3>{uiT("¿Eliminar esta clase?")}</h3>
 
-                            <p>
-                                Se eliminará el horario de
-                                «{deleting.course}» de tu semana.
-                            </p>
+                            <p>{uiT("Se eliminará el horario de «")}{deleting.course}{uiT("» de tu semana.")}</p>
 
-                            <p>
-                                El curso y sus demás horarios
-                                se conservarán.
-                            </p>
+                            <p>{uiT("El curso y sus demás horarios se conservarán.")}</p>
 
                             <div className="uf-dialog-actions">
                                 <button
                                     disabled={busy}
                                     onClick={() => setDeleting(null)}
-                                >
-                                    Cancelar
-                                </button>
+                                >{uiT("Cancelar")}</button>
 
                                 <button
                                     disabled={busy}
                                     onClick={handleDelete}
                                 >
-                                    {busy ? 'Eliminando...' : 'Eliminar'}
+                                    {busy ? uiT('Eliminando...') : uiT('Eliminar')}
                                 </button>
                             </div>
                         </motion.div>

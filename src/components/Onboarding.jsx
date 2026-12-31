@@ -1,3 +1,4 @@
+import { uiT } from "../services/i18n";
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
@@ -15,14 +16,14 @@ import '../styles/onboarding.css';
 import { GraduationCap } from 'lucide-react';
 
 const colors = [
-  { name: 'Lavanda', value: '#8b7cf6' },
-  { name: 'Rosa', value: '#f472b6' },
-  { name: 'Azul', value: '#60a5fa' },
-  { name: 'Verde', value: '#34d399' },
-  { name: 'Dorado', value: '#fbbf24' },
+  { name: uiT('Lavanda'), value: '#8b7cf6' },
+  { name: uiT('Rosa'), value: '#f472b6' },
+  { name: uiT('Azul'), value: '#60a5fa' },
+  { name: uiT('Verde'), value: '#34d399' },
+  { name: uiT('Dorado'), value: '#fbbf24' },
   { name: 'Coral', value: '#fb7185' },
-  { name: 'Turquesa', value: '#2dd4bf' },
-  { name: 'Naranja', value: '#fb923c' }
+  { name: uiT('Turquesa'), value: '#2dd4bf' },
+  { name: uiT('Naranja'), value: '#fb923c' }
 ];
 
 function ColorPicker({ value, onChange }) {
@@ -94,7 +95,7 @@ export default function Onboarding({ onComplete }) {
       });
     } catch (err) {
       console.error(err);
-      setError('No se pudo guardar. Inténtalo nuevamente.');
+      setError(uiT('No se pudo guardar. Inténtalo nuevamente.'));
     } finally {
       setSaving(false);
     }
@@ -126,7 +127,7 @@ export default function Onboarding({ onComplete }) {
         </div>
 
         <span className="ob-step">
-          {step === 0 ? 'Bienvenido' : `${step} / 9`}
+          {step === 0 ? uiT('Bienvenido') : `${step} / 9`}
         </span>
       </header>
 
@@ -159,35 +160,28 @@ export default function Onboarding({ onComplete }) {
             {step === 0 && (
               <>
                 <span className="ob-eyebrow">
-                  <Sparkles size={15} />
-                  UNA NUEVA EXPERIENCIA
-                </span>
+                  <Sparkles size={15} />{uiT("UNA NUEVA EXPERIENCIA")}</span>
 
-                <h1>Tu tiempo.<br />Tu propia historia.</h1>
+                <h1>{uiT("Tu tiempo.")}<br />{uiT("Tu propia historia.")}</h1>
 
-                <p>
-                  Organiza tus días, cumple tus metas
-                  y conserva los momentos que hacen
-                  especial tu vida.
-                </p>
+                <p>{uiT("Organiza tus días, cumple tus metas y conserva los momentos que hacen especial tu vida.")}</p>
 
                 <button
                   className="ob-primary"
                   onClick={() => goTo(1)}
-                >
-                  Comenzar <ArrowRight size={20} />
+                >{uiT("Comenzar ")}<ArrowRight size={20} />
                 </button>
               </>
             )}
 
             {step === 1 && (
               <>
-                <h1>Empecemos por ti.</h1>
-                <p>¿Cómo te gustaría que te llamemos?</p>
+                <h1>{uiT("Empecemos por ti.")}</h1>
+                <p>{uiT("¿Cómo te gustaría que te llamemos?")}</p>
 
                 <input
                   className="ob-input"
-                  placeholder="Tu nombre o apodo"
+                  placeholder={uiT("Tu nombre o apodo")}
                   maxLength={40}
                   value={profile.name}
                   onChange={e => update('name', e.target.value)}
@@ -197,16 +191,15 @@ export default function Onboarding({ onComplete }) {
                   className="ob-primary"
                   disabled={!profile.name.trim()}
                   onClick={() => goTo(2)}
-                >
-                  Continuar <ArrowRight size={20} />
+                >{uiT("Continuar ")}<ArrowRight size={20} />
                 </button>
               </>
             )}
 
             {step === 2 && (
               <>
-                <h1>Dale tu propio color.</h1>
-                <p>Elige el color que mejor te represente.</p>
+                <h1>{uiT("Dale tu propio color.")}</h1>
+                <p>{uiT("Elige el color que mejor te represente.")}</p>
 
                 <ColorPicker
                   value={profile.favoriteColor}
@@ -216,20 +209,16 @@ export default function Onboarding({ onComplete }) {
                 <button
                   className="ob-primary"
                   onClick={() => goTo(3)}
-                >
-                  Continuar <ArrowRight size={20} />
+                >{uiT("Continuar ")}<ArrowRight size={20} />
                 </button>
               </>
             )}
 
             {step === 3 && (
               <>
-                <h1>¿Tienes una persona especial?</h1>
+                <h1>{uiT("¿Tienes una persona especial?")}</h1>
 
-                <p>
-                  Hay personas que convierten los días
-                  comunes en recuerdos inolvidables.
-                </p>
+                <p>{uiT("Hay personas que convierten los días comunes en recuerdos inolvidables.")}</p>
 
                 <button
                   className="ob-primary"
@@ -238,8 +227,7 @@ export default function Onboarding({ onComplete }) {
                     goTo(4);
                   }}
                 >
-                  <Heart size={20} /> Sí, tengo
-                </button>
+                  <Heart size={20} />{uiT(" Sí, tengo")}</button>
 
                 <button
                   className="ob-secondary"
@@ -248,20 +236,15 @@ export default function Onboarding({ onComplete }) {
                     update('specialSectionEnabled', false);
                     goTo(7);
                   }}
-                >
-                  No, continuar
-                </button>
+                >{uiT("No, continuar")}</button>
               </>
             )}
 
             {step === 4 && (
               <>
-                <h1>Un espacio para alguien especial.</h1>
+                <h1>{uiT("Un espacio para alguien especial.")}</h1>
 
-                <p>
-                  ¿Te gustaría dedicarle un lugar para
-                  guardar recuerdos, fechas y momentos juntos?
-                </p>
+                <p>{uiT("¿Te gustaría dedicarle un lugar para guardar recuerdos, fechas y momentos juntos?")}</p>
 
                 <button
                   className="ob-primary"
@@ -269,8 +252,7 @@ export default function Onboarding({ onComplete }) {
                     update('specialSectionEnabled', true);
                     goTo(5);
                   }}
-                >
-                  Sí, me encantaría <Heart size={19} />
+                >{uiT("Sí, me encantaría ")}<Heart size={19} />
                 </button>
 
                 <button
@@ -279,20 +261,18 @@ export default function Onboarding({ onComplete }) {
                     update('specialSectionEnabled', false);
                     goTo(7);
                   }}
-                >
-                  Por ahora no
-                </button>
+                >{uiT("Por ahora no")}</button>
               </>
             )}
 
             {step === 5 && (
               <>
-                <h1>¿Cómo llamas a esa persona?</h1>
-                <p>Un nombre, un apodo o una palabra especial.</p>
+                <h1>{uiT("¿Cómo llamas a esa persona?")}</h1>
+                <p>{uiT("Un nombre, un apodo o una palabra especial.")}</p>
 
                 <input
                   className="ob-input"
-                  placeholder="Su nombre o apodo"
+                  placeholder={uiT("Su nombre o apodo")}
                   maxLength={40}
                   value={profile.specialPersonName}
                   onChange={e =>
@@ -300,7 +280,7 @@ export default function Onboarding({ onComplete }) {
                   }
                 />
 
-                <h3>Elige un color para su espacio</h3>
+                <h3>{uiT("Elige un color para su espacio")}</h3>
 
                 <ColorPicker
                   value={profile.specialPersonColor}
@@ -313,25 +293,21 @@ export default function Onboarding({ onComplete }) {
                   className="ob-primary"
                   disabled={!profile.specialPersonName.trim()}
                   onClick={() => goTo(6)}
-                >
-                  Continuar <ArrowRight size={20} />
+                >{uiT("Continuar ")}<ArrowRight size={20} />
                 </button>
               </>
             )}
 
             {step === 6 && (
               <>
-                <h1>Una fecha para recordar.</h1>
+                <h1>{uiT("Una fecha para recordar.")}</h1>
 
-                <p>
-                  Si tienen una fecha de aniversario,
-                  puedes guardarla aquí.
-                </p>
+                <p>{uiT("Si tienen una fecha de aniversario, puedes guardarla aquí.")}</p>
 
                 <input
                   className="ob-input"
                   type="date"
-                  aria-label="Fecha de aniversario"
+                  aria-label={uiT("Fecha de aniversario")}
                   value={profile.anniversaryDate}
                   onChange={e =>
                     update('anniversaryDate', e.target.value)
@@ -341,8 +317,7 @@ export default function Onboarding({ onComplete }) {
                 <button
                   className="ob-primary"
                   onClick={() => goTo(7)}
-                >
-                  Continuar <ArrowRight size={20} />
+                >{uiT("Continuar ")}<ArrowRight size={20} />
                 </button>
 
                 <button
@@ -351,20 +326,15 @@ export default function Onboarding({ onComplete }) {
                     update('anniversaryDate', '');
                     goTo(7);
                   }}
-                >
-                  Configurar más adelante
-                </button>
+                >{uiT("Configurar más adelante")}</button>
               </>
             )}
 
             {step === 7 && (
               <>
-                <h1>¿Actualmente estás estudiando?</h1>
+                <h1>{uiT("¿Actualmente estás estudiando?")}</h1>
 
-                <p>
-                  Organiza tus clases, horarios, tareas
-                  y próximos exámenes en un solo lugar.
-                </p>
+                <p>{uiT("Organiza tus clases, horarios, tareas y próximos exámenes en un solo lugar.")}</p>
 
                 <button
                   className="ob-primary"
@@ -373,9 +343,7 @@ export default function Onboarding({ onComplete }) {
                     goTo(8);
                   }}
                 >
-                  <GraduationCap size={21} />
-                  Sí, estoy estudiando
-                </button>
+                  <GraduationCap size={21} />{uiT("Sí, estoy estudiando")}</button>
 
                 <button
                   className="ob-secondary"
@@ -384,20 +352,15 @@ export default function Onboarding({ onComplete }) {
                     update('educationLevel', '');
                     goTo(9);
                   }}
-                >
-                  No, continuar
-                </button>
+                >{uiT("No, continuar")}</button>
               </>
             )}
 
             {step === 8 && (
               <>
-                <h1>¿Dónde estás estudiando?</h1>
+                <h1>{uiT("¿Dónde estás estudiando?")}</h1>
 
-                <p>
-                  Personaliza tu espacio académico
-                  según tu etapa de estudios.
-                </p>
+                <p>{uiT("Personaliza tu espacio académico según tu etapa de estudios.")}</p>
 
                 {educationLevels.map(level => (
                   <button
@@ -424,30 +387,24 @@ export default function Onboarding({ onComplete }) {
                   className="ob-primary"
                   disabled={!profile.educationLevel}
                   onClick={() => goTo(9)}
-                >
-                  Continuar <ArrowRight size={20} />
+                >{uiT("Continuar ")}<ArrowRight size={20} />
                 </button>
               </>
             )}
 
             {step === 9 && (
               <>
-                <span className="ob-eyebrow">
-                  TODO ESTÁ LISTO
-                </span>
+                <span className="ob-eyebrow">{uiT("TODO ESTÁ LISTO")}</span>
 
-                <h1>Bienvenido, {profile.name.trim()}.</h1>
+                <h1>{uiT("Bienvenido, ")}{profile.name.trim()}.</h1>
 
-                <p>
-                  Desde hoy, cada momento cuenta.
-                  The Time es tu espacio personal.
-                </p>
+                <p>{uiT("Desde hoy, cada momento cuenta. The Time es tu espacio personal.")}</p>
 
                 {profile.specialSectionEnabled && (
                   <div className="ob-special-preview">
                     <Heart size={30} />
                     <strong>{profile.specialPersonName}</strong>
-                    <span>Tu espacio especial</span>
+                    <span>{uiT("Tu espacio especial")}</span>
                   </div>
                 )}
 
@@ -458,7 +415,7 @@ export default function Onboarding({ onComplete }) {
                   disabled={saving}
                   onClick={finish}
                 >
-                  {saving ? 'Guardando...' : 'Entrar a The Time'}
+                  {saving ? uiT('Guardando...') : uiT('Entrar a The Time')}
                   <ArrowRight size={20} />
                 </button>
               </>
@@ -474,11 +431,10 @@ export default function Onboarding({ onComplete }) {
             disabled={saving}
             onClick={goBack}
           >
-            <ArrowLeft size={18} /> Volver
-          </button>
+            <ArrowLeft size={18} />{uiT(" Volver")}</button>
         )}
 
-        <span>Tu tiempo, tus recuerdos, tu vida.</span>
+        <span>{uiT("Tu tiempo, tus recuerdos, tu vida.")}</span>
       </footer>
     </div>
   );

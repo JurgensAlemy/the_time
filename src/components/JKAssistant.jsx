@@ -1,4 +1,6 @@
+import { uiT } from "../services/i18n";
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { Capacitor } from '@capacitor/core';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
     getJKStatus,
@@ -6,6 +8,7 @@ import {
     isJKBusy,
     subscribeJKBusy,
     sendJKMessage,
+    sendJKEnglishMessage,
     cancelJKGeneration,
 } from '../services/jkEngineService';
 import {
@@ -54,10 +57,10 @@ import jkPortrait from '../assets/jk-retrato.webp';
 import { Mic as JKMic, Send as JKSend, Settings2 as JKSettings, Minimize2, Maximize2, Volume2, Square, X, MessageCircle, Sparkles, UserRound, AudioLines, Brain, ShieldCheck, Check } from 'lucide-react';
 
 const styles = [
-    ['cercano', 'Cercano y natural'],
-    ['tranquilo', 'Tranquilo y paciente'],
-    ['alegre', 'Alegre y entusiasta'],
-    ['directo', 'Directo y práctico'],
+    ['cercano', uiT('Cercano y natural')],
+    ['tranquilo', uiT('Tranquilo y paciente')],
+    ['alegre', uiT('Alegre y entusiasta')],
+    ['directo', uiT('Directo y práctico')],
 ];
 
 export default function JKAssistant({onNavigate,onSaveProfile,onNavigationLock,widgetVoiceRequest,onWidgetVoiceConsumed}) {
@@ -116,7 +119,13 @@ export default function JKAssistant({onNavigate,onSaveProfile,onNavigationLock,w
     const thinking = useSyncExternalStore(subscribeJKBusy, isJKBusy, isJKBusy);
     const preferences = verifiedPrefs ?? state?.preferences ?? JK_DEFAULTS;
     useEffect(()=>{if(state?.preferences&&verifiedPrefs&&state.preferences.name===verifiedPrefs.name&&state.preferences.color===verifiedPrefs.color)setVerifiedPrefs(null);},[state?.preferences,verifiedPrefs]);
-    const messages = state?.messages ?? [];
+    const isNativeAndroid=Capacitor.getPlatform()==='android';
+    const language=isNativeAndroid&&preferences.language==='en'?'en':'es';
+    const english=language==='en';
+    const draftLanguage=isNativeAndroid&&draft.language==='en'?'en':'es';
+    const draftVoiceId=draftLanguage==='en'?(draft.englishVoiceId||''):draft.voiceId;
+    const voiceConfig=(settings,lang=language)=>({...settings,language:lang,voiceId:lang==='en'?(settings.englishVoiceId||''):settings.voiceId});
+    const messages = (state?.messages ?? []).filter(m=>english?m.scope==='english':m.scope!=='english');
     const memories = state?.memories ?? [];
     const modelReady=Boolean(status?.engineReady&&status?.modelReady);
     // THE_TIME_PWA_IOS_V1
@@ -128,12 +137,12 @@ export default function JKAssistant({onNavigate,onSaveProfile,onNavigationLock,w
     const lastReply=[...messages].reverse().find(item=>item.role==='assistant');
     const canListen=Boolean(voiceStatus?.deviceRecognitionAvailable);
     const modeTitle=listening?(askingToStop?'Transcribiendo…':voicePhase==='preparing'?'Abriendo micrófono…':'Te escucho'):speaking?(speakingPhase==='speaking'?'Reproduciendo respuesta':'Preparando voz…'):thinking||working?'Preparando respuesta':canListen?'Hablar con '+preferences.name:'Micrófono no disponible';
-    const previewText='Hola, soy '+(draft.name.trim()||'JK')+'. Qué gusto verte. Cuéntame, ¿cómo te ha ido hoy?';
+    const previewText=draftLanguage==='en'?'Hello, I am '+(draft.name.trim()||'JK')+'. Nice to see you. How has your day been?':'Hola, soy '+(draft.name.trim()||'JK')+'. Qué gusto verte. Cuéntame, ¿cómo te ha ido hoy?';
     const neuralPreview=Boolean(voiceStatus?.localVoiceAvailable&&(
-        draft.voiceId.startsWith('supertonic-es-')||draft.voiceId==='piper-es-MX-ald-medium'||
-        (!draft.voiceId&&(voiceStatus.superVoiceAvailable||voiceStatus.neuralVoiceAvailable))));
+        draftVoiceId.startsWith('supertonic-es-')||draftVoiceId==='piper-es-MX-ald-medium'||
+        (!draftVoiceId&&(voiceStatus.superVoiceAvailable||voiceStatus.neuralVoiceAvailable))));
     // Only prepare audio when the voice controls are actually visible.
-    const canPrepareSample=panel&&settingsTab==='voice'&&neuralPreview;
+    const canPrepareSample=panel&&settingsTab==='voice'&&draftLanguage===language&&neuralPreview;
     // THE_TIME_RESPUESTA_V5 – silently synthesize sample while editing voice.
     useEffect(()=>{
         if(!canPrepareSample){
@@ -143,12 +152,12 @@ export default function JKAssistant({onNavigate,onSaveProfile,onNavigationLock,w
         let active=true;
         setSampleState('preparing');
         const timer=setTimeout(()=>{
-            prepareJKVoice(previewText,{voiceId:draft.voiceId,voiceRate:draft.voiceRate})
+            prepareJKVoice(previewText,voiceConfig(draft,draftLanguage))
                 .then(result=>{if(active)setSampleState(result.ready?'ready':'idle');})
                 .catch(()=>{if(active)setSampleState('idle');});
         },500);
         return()=>{active=false;clearTimeout(timer);};
-    },[canPrepareSample,previewText,draft.voiceId,draft.voiceRate,locked]);
+    },[canPrepareSample,previewText,draftVoiceId,draft.voiceRate,locked,draftLanguage]);
 
     const modeHint=listening?'Pulsa el cuadrado para terminar.':speaking?'Puedes detener la reproducción.':thinking||working?'Puedes seguir la respuesta en el chat.':canListen?'Pulsa el micrófono y cuéntame.':'También puedes escribir tu mensaje.';
 
@@ -174,7 +183,7 @@ export default function JKAssistant({onNavigate,onSaveProfile,onNavigationLock,w
         widgetHandled.current=widgetVoiceRequest;
         onWidgetVoiceConsumed?.(null);
         if(locked||backupActive||!canListen){
-            if(!listening)setNotice('Pulsa Hablar cuando el micrófono esté disponible.');
+            if(!listening)setNotice(uiT('Pulsa Hablar cuando el micrófono esté disponible.'));
             return;
         }
         void handleListen();
@@ -184,9 +193,6 @@ export default function JKAssistant({onNavigate,onSaveProfile,onNavigationLock,w
         const detach = attachJKView();
         let alive = true;
         aliveRef.current = true;
-        getJKVoiceStatus()
-            .then(value => { if (alive) setVoiceStatus(value); })
-            .catch(err => { if (alive) setError(err.message); });
         getJKStatus()
             .then(value => { if (alive) setStatus(value); })
             .catch(err => { if (alive) setError(err.message); })
@@ -201,6 +207,15 @@ export default function JKAssistant({onNavigate,onSaveProfile,onNavigationLock,w
             detach();
         };
     }, []);
+
+    useEffect(()=>{
+        if(!ready)return;
+        let live=true;
+        setVoiceStatus(null);
+        setVoiceBackend('auto');
+        getJKVoiceStatus(language).then(value=>{if(live)setVoiceStatus(value);}).catch(err=>{if(live)setError(err.message);});
+        return ()=>{live=false;};
+    },[ready,language]);
 
     useEffect(() => {
         const scroll=()=>{const el=chatRef.current;if(el&&followLatest.current)el.scrollTop=el.scrollHeight;};
@@ -237,27 +252,27 @@ export default function JKAssistant({onNavigate,onSaveProfile,onNavigationLock,w
         try {
             await action();
             if (message) setNotice(message);
-        } catch (err) { setError(err.message || 'La operación no pudo completarse.'); }
+        } catch (err) { setError(err.message || uiT('La operación no pudo completarse.')); }
         finally { setWorking(false); }
     }
 
     async function refreshVoiceStatus() {
         try {
             setError('');
-            setVoiceStatus(await getJKVoiceStatus());
+            setVoiceStatus(await getJKVoiceStatus(language));
         } catch (err) {
-            setError(err.message || 'No se pudo consultar la voz.');
+            setError(err.message || uiT('No se pudo consultar la voz.'));
         }
     }
 
-    async function playVoice(text, settings = preferences, preview=false) {
+    async function playVoice(text, settings = preferences, preview=false, replyLanguage=language) {
         if (!aliveRef.current || !voiceStatus?.localVoiceAvailable) return;
         setSpeakingPhase('preparing');
         setSpeaking(true);
         try {
-            await speakJKOffline(text, settings, phase=>{if(aliveRef.current&&phase==='speaking')setSpeakingPhase(phase);},preview);
+            await speakJKOffline(text, voiceConfig(settings,replyLanguage), phase=>{if(aliveRef.current&&phase==='speaking')setSpeakingPhase(phase);},preview);
         } catch (err) {
-            if (aliveRef.current) setError(err.message || 'No se pudo reproducir la voz.');
+            if (aliveRef.current) setError(err.message || uiT('No se pudo reproducir la voz.'));
         } finally {
             if (aliveRef.current) setSpeaking(false);
         }
@@ -269,6 +284,20 @@ export default function JKAssistant({onNavigate,onSaveProfile,onNavigationLock,w
 
     async function submitText(text,clarification='',correctionNote='') {
         if (!text.trim() || !ready || isJKBusy() || actionLock.current) return;
+        if(english){
+            if(draftAction){setError('Finish or cancel the pending action in Spanish first.');return;}
+            actionLock.current=true;
+            jumpToLatest();setInput('');setLiveText('');setError('');setNotice('');setWorking(true);setPendingUtterance(null);
+            try{
+                await cancelJKPreparation().catch(()=>{});
+                if(!modelReady)throw new Error('The local conversation model is not ready.');
+                const answer=await sendJKEnglishMessage(text.trim());
+                setWorking(false);
+                if(answer?.text&&aliveRef.current){if(answer.private)setNotice(answer.text);await playActionAnswer(answer.text);}
+            }catch(err){if(aliveRef.current)setError(err.message||'Unable to generate an English reply.');}
+            finally{actionLock.current=false;if(aliveRef.current){setWorking(false);setStoppingAnswer(false);}}
+            return;
+        }
         actionLock.current = true;
         jumpToLatest();
         void cancelJKPreparation().catch(()=>{});
@@ -342,7 +371,7 @@ export default function JKAssistant({onNavigate,onSaveProfile,onNavigationLock,w
                 else if(aliveRef.current&&(action.navigation||!((action.draft?.kind==='record'&&action.draft.target==='event')||(draftAction?.kind==='record'&&draftAction.target==='event'))))setAgendaView(null);
                 setWorking(false);
                 await playActionAnswer(actionAnswer);
-                if(action.navigation&&aliveRef.current&&!onNavigate(action.navigation))setError('No pude abrir esa pantalla. Revisa que esté habilitada.');
+                if(action.navigation&&aliveRef.current&&!onNavigate(action.navigation))setError(uiT('No pude abrir esa pantalla. Revisa que esté habilitada.'));
             } else {
                 setAgendaView(null);
                 setWorking(false);
@@ -351,10 +380,10 @@ export default function JKAssistant({onNavigate,onSaveProfile,onNavigationLock,w
                 const answer = await sendJKMessage(text.trim(),correctionNote,{conversationOnly:!allowApp});
                 console.debug('[JK] Conversación generativa',Math.round(performance.now()-begin),'ms');
                 if(answer!==null)await playActionAnswer(answer);
-                else if(aliveRef.current)setNotice('Respuesta cancelada.');
+                else if(aliveRef.current)setNotice(uiT('Respuesta cancelada.'));
             }
         } catch (err) {
-            if (aliveRef.current) setError(err.message || 'No se pudo generar una respuesta.');
+            if (aliveRef.current) setError(err.message || uiT('No se pudo generar una respuesta.'));
         } finally {
             actionLock.current = false;
             if (aliveRef.current) {setWorking(false);setStoppingAnswer(false);setPendingUtterance(null);}
@@ -375,7 +404,7 @@ export default function JKAssistant({onNavigate,onSaveProfile,onNavigationLock,w
             await saveJKActionExchange('',answer);
             setWorking(false);
             await playActionAnswer(answer);
-        }catch(e){if(aliveRef.current)setError(e.message||'No pude guardar el mensaje del respaldo.');}
+        }catch(e){if(aliveRef.current)setError(e.message||uiT('No pude guardar el mensaje del respaldo.'));}
         finally{actionLock.current=false;if(aliveRef.current)setWorking(false);}
     }
 
@@ -399,13 +428,13 @@ export default function JKAssistant({onNavigate,onSaveProfile,onNavigationLock,w
                 }catch(e){console.warn('[JK] No se pudo actualizar todo el estado',e);}
             }
             try { await saveJKActionExchange('', answer); }
-            catch { if (aliveRef.current) setError('Guardado realizado, pero no se pudo actualizar el historial.'); }
+            catch { if (aliveRef.current) setError(uiT('Guardado realizado, pero no se pudo actualizar el historial.')); }
             setWorking(false);
             await playActionAnswer(answer);
         } catch (err) {
             if (aliveRef.current) {
                 if (err.uncertain) setDraftAction(null);
-                setError(err.message || 'No se pudo completar la acción.');
+                setError(err.message || uiT('No se pudo completar la acción.'));
             }
         } finally {
             actionLock.current = false;
@@ -459,10 +488,10 @@ export default function JKAssistant({onNavigate,onSaveProfile,onNavigationLock,w
         setListening(true);
         setVoicePhase('preparing');
         try {
-            const result = await listenJKOffline(text=>{if(aliveRef.current&&speechSession.current)setLiveText(text);},level=>{if(aliveRef.current&&speechSession.current)setVoiceLevel(level);},phase=>{if(aliveRef.current&&speechSession.current)setVoicePhase(phase);},voiceBackend);
+            const result = await listenJKOffline(text=>{if(aliveRef.current&&speechSession.current)setLiveText(text);},level=>{if(aliveRef.current&&speechSession.current)setVoiceLevel(level);},phase=>{if(aliveRef.current&&speechSession.current)setVoicePhase(phase);},voiceBackend,language);
             if (!aliveRef.current || result.cancelled) return;
             setVoiceStatus(value => value ? { ...value, verifiedLanguage: result.language, verifiedBackend: result.backend } : value);
-            const speech=assessJKSpeech(result,preferences.name,messages);
+            const speech=english?{text:String(result.text||'').trim(),reviewRequired:true}:assessJKSpeech(result,preferences.name,messages);
             if (!speech.text) throw new Error('No se recibió una transcripción.');
             speechSession.current=false;
             setListening(false);
@@ -474,17 +503,17 @@ export default function JKAssistant({onNavigate,onSaveProfile,onNavigationLock,w
                 speechCorrection.current=null;
                 setInput(combined.slice(0,MAX_JK_INPUT));
                 setNotice(combined.length>MAX_JK_INPUT
-                    ?'Se conservó tu texto y se añadió el dictado hasta el límite de '+MAX_JK_INPUT+' caracteres. Revisa el mensaje.'
-                    :'Dictado añadido a tu texto. Revisa el mensaje antes de enviarlo.');
+                    ?uiT('Se conservó tu texto y se añadió el dictado hasta el límite de ')+MAX_JK_INPUT+uiT(' caracteres. Revisa el mensaje.')
+                    :uiT('Dictado añadido a tu texto. Revisa el mensaje antes de enviarlo.'));
             } else if (preferences.autoSendVoice&&!speech.reviewRequired) {
                 await submitText(speech.text,speech.clarification,speech.correctionNote||'');
             } else {
                 speechCorrection.current=speech.correctionNote||speech.needsClarification?{text:speech.text,note:speech.correctionNote,clarification:speech.needsClarification?speech.clarification:''}:null;
                 setInput(speech.text);
-                setNotice(speech.clarification||speech.correctionNote||'Transcripción lista. Puedes corregirla o enviarla.');
+                setNotice(speech.clarification||speech.correctionNote||uiT('Transcripción lista. Puedes corregirla o enviarla.'));
             }
         } catch (err) {
-            if (aliveRef.current) setError(err.message || 'No se pudo escuchar sin internet.');
+            if (aliveRef.current) setError(err.message || uiT('No se pudo escuchar sin internet.'));
         } finally {
             speechSession.current=false;
             spokenDraft.current='';
@@ -512,54 +541,53 @@ export default function JKAssistant({onNavigate,onSaveProfile,onNavigationLock,w
         <section className="jk-assistant" style={{ '--jk-accent': preferences.color }}>
             {/* THE_TIME_JK_PRESENCE_V1 */}
             <div className={'jk-presence'+(compactPortrait?' jk-compact':'')} data-state={listening?'listening':speaking?'speaking':thinking||working?'thinking':'idle'}>
-                <img className="jk-portrait" src={jkPortrait} alt={'Retrato de '+preferences.name} />
+                <img className="jk-portrait" src={jkPortrait} alt={uiT('Retrato de ')+preferences.name} />
                 <div className="jk-starfield" aria-hidden="true">{Array.from({length:14},(_,i)=><i key={i} style={{'--x':(8+(i*37)%86)+'%','--y':(9+(i*19)%78)+'%','--delay':-(i%7)*.8+'s','--size':(i%3+1)+'px'}}/>)}</div>
                 <div className="jk-presence-top">
-                    <span className="jk-presence-offline"><i/> En tu dispositivo</span>
+                    <span className="jk-presence-offline"><i/>{uiT(" En tu dispositivo")}</span>
                     <div className="jk-presence-tools">
-                        <button type="button" aria-label={compactPortrait?'Ampliar retrato':'Minimizar retrato'} onClick={()=>setCompactPortrait(v=>!v)}>{compactPortrait?<Maximize2 size={17}/>:<Minimize2 size={17}/>}</button>
-                        <button type="button" aria-label="Personalizar asistente" title="Personalizar" aria-expanded={panel} onClick={togglePanel} disabled={!state}><JKSettings size={19}/></button>
+                        <button type="button" aria-label={compactPortrait?uiT('Ampliar retrato'):uiT('Minimizar retrato')} onClick={()=>setCompactPortrait(v=>!v)}>{compactPortrait?<Maximize2 size={17}/>:<Minimize2 size={17}/>}</button>
+                        <button type="button" aria-label={uiT("Personalizar asistente")} title={uiT("Personalizar")} aria-expanded={panel} onClick={togglePanel} disabled={!state}><JKSettings size={19}/></button>
                     </div>
                 </div>
                 <div className="jk-presence-info">
                     <div><h2>{preferences.name}</h2>
-                        <p className="jk-presence-state" role="status">{listening?(voicePhase==='preparing'?'Preparando micrófono…':'Te escucho…'):speaking?(speakingPhase==='speaking'?'Hablando…':'Preparando voz…'):thinking||working?'Pensando…':modelReady?'Aquí para ti':ready?'Funciones locales disponibles':'Preparando asistente…'}</p>
+                        <p className="jk-presence-state" role="status">{listening?(voicePhase==='preparing'?uiT('Preparando micrófono…'):uiT('Te escucho…')):speaking?(speakingPhase==='speaking'?uiT('Hablando…'):uiT('Preparando voz…')):thinking||working?uiT('Pensando…'):modelReady?uiT('Aquí para ti'):ready?uiT('Funciones locales disponibles'):uiT('Preparando asistente…')}</p>
                     </div>
                     <div className="jk-presence-meter" aria-hidden="true">{[.4,.7,1,.7,.4].map((height,i)=><i key={i} style={{'--i':i,'--bar-height':(listening?5+18*height*Math.max(.12,voiceLevel):6+13*height)+'px'}}/>)}</div>
                 </div>
             </div>
 
-            {pwaMode && <div className="jk-model-status" role="status"><div><strong>JK · modo web</strong><p>Las funciones locales por texto se conservan. El modelo generativo y el motor de voz requieren la APK de Android; no están incluidos en esta versión para iPhone.</p></div></div>}
+            {english&&<div className="jk-model-status" role="status"><div><strong>English conversation · Preview</strong><p>Voice and conversation work locally when the English model is installed. App actions still use Spanish. Transcriptions are reviewed before sending.</p></div></div>}
+            {pwaMode && <div className="jk-model-status" role="status"><div><strong>{uiT("JK · modo web")}</strong><p>{uiT("Las funciones locales por texto se conservan. El modelo generativo y el motor de voz requieren la APK de Android; no están incluidos en esta versión para iPhone.")}</p></div></div>}
             {!modelReady && !pwaMode && (
                 <div className="jk-model-status" role="status">
-                    <div><strong>{statusLoading?'Preparando modelo local…':'Modelo de conversación no disponible'}</strong>
-                    <p>{statusLoading?'Si es la primera apertura, la preparación puede tardar. No se usa internet.':status?.modelImportError||'Puedes seguir usando las funciones locales de The Time.'}</p></div>
+                    <div><strong>{statusLoading?uiT('Preparando modelo local…'):uiT('Modelo de conversación no disponible')}</strong>
+                    <p>{statusLoading?uiT('Si es la primera apertura, la preparación puede tardar. No se usa internet.'):status?.modelImportError||uiT('Puedes seguir usando las funciones locales de The Time.')}</p></div>
                     <button type="button" className="jk-button jk-secondary" onClick={refreshStatus} disabled={statusLoading}>
-                        {statusLoading?'Preparando…':'Comprobar de nuevo'}
+                        {statusLoading?uiT('Preparando…'):uiT('Comprobar de nuevo')}
                     </button>
                 </div>
             )}
             <details className="jk-presence-details" open={(!voiceStatus?.deviceRecognitionAvailable||!voiceStatus?.localVoiceAvailable)||undefined}>
-                <summary>Estado del micrófono y voz local</summary>
+                <summary>{uiT("Estado del micrófono y voz local")}</summary>
             <div className="jk-voice-status">
                 <div><span className={voiceStatus?.deviceRecognitionAvailable ? 'jk-dot jk-dot-ready' : 'jk-dot'} />
-                    {voiceStatus === null ? 'Comprobando micrófono local…' : voiceStatus.deviceRecognitionAvailable
-                        ? (voiceStatus.spanishStreamingAvailable&&voiceBackend!=='android'
-                            ? 'Reconocedor español Zipformer · local y continuo'+(voiceStatus.verifiedBackend==='zipformer-es'?' (probado)':'')
-                            : 'Reconocedor Android local'+(voiceStatus.verifiedBackend==='android'&&voiceStatus.verifiedLanguage?' · '+voiceStatus.verifiedLanguage:''))
-                        : 'Reconocedor local no disponible'}
+                    {voiceStatus === null ? uiT('Comprobando micrófono local…') : voiceStatus.deviceRecognitionAvailable
+                        ? (english?'English Zipformer · offline and continuous':voiceStatus.spanishStreamingAvailable&&voiceBackend!=='android'
+                            ? uiT('Reconocedor español Zipformer · local y continuo')+(voiceStatus.verifiedBackend==='zipformer-es'?uiT(' (probado)'):'')
+                            : uiT('Reconocedor Android local')+(voiceStatus.verifiedBackend==='android'&&voiceStatus.verifiedLanguage?' · '+voiceStatus.verifiedLanguage:''))
+                        : english?'English offline recognition model unavailable':uiT('Reconocedor local no disponible')}
                 </div>
                 <div><span className={voiceStatus?.localVoiceAvailable ? 'jk-dot jk-dot-ready' : 'jk-dot'} />
-                    {voiceStatus === null ? 'Comprobando voces…' : voiceStatus.localVoiceAvailable
-                        ? (voiceStatus.superVoiceAvailable?'Supertonic disponible · 10 voces locales':voiceStatus.superVoiceBundled?'Supertonic presente · motor no compatible':voiceStatus.neuralVoiceAvailable?'Piper disponible · local':voiceStatus.neuralVoiceBundled?'Piper presente · motor no compatible':'Voz española de Android disponible') : 'Sin voz española local instalada'}
+                    {voiceStatus === null ? uiT('Comprobando voces…') : voiceStatus.localVoiceAvailable
+                        ? (voiceStatus.superVoiceAvailable?uiT('Supertonic disponible · 10 voces locales'):voiceStatus.superVoiceBundled?uiT('Supertonic presente · motor no compatible'):voiceStatus.neuralVoiceAvailable?uiT('Piper disponible · local'):voiceStatus.neuralVoiceBundled?uiT('Piper presente · motor no compatible'):uiT('Voz española de Android disponible')) : english?'No offline English voice installed':uiT('Sin voz española local instalada')}
                 </div>
-                <button type="button" className="jk-button jk-secondary" disabled={locked} onClick={refreshVoiceStatus}>
-                    Comprobar voz
-                </button>
+                <button type="button" className="jk-button jk-secondary" disabled={locked} onClick={refreshVoiceStatus}>{uiT("Comprobar voz")}</button>
                 {voiceStatus?.spanishStreamingAvailable&&voiceStatus?.androidRecognitionAvailable&&(
                     <button type="button" className="jk-button jk-secondary" disabled={locked}
                         onClick={()=>setVoiceBackend(v=>v==='android'?'auto':'android')}>
-                        {voiceBackend==='android'?'Usar Zipformer español':'Probar reconocedor Android'}
+                        {voiceBackend==='android'?uiT('Usar Zipformer español'):uiT('Probar reconocedor Android')}
                     </button>
                 )}
             </div>
@@ -569,89 +597,83 @@ export default function JKAssistant({onNavigate,onSaveProfile,onNavigationLock,w
                 <div className="jk-panel jk-studio" style={{'--studio-accent':draft.color}}>
                     <header className="jk-studio-header">
                         <img src={jkPortrait} alt=""/>
-                        <div><span><Sparkles size={13}/> The Time</span><h3>Personalizar a {draft.name.trim()||'JK'}</h3><p>Tu asistente, a tu manera.</p></div>
-                        <button type="button" className="jk-studio-close" aria-label="Cerrar configuración" onClick={togglePanel}><X size={20}/></button>
+                        <div><span><Sparkles size={13}/> The Time</span><h3>{uiT("Personalizar a ")}{draft.name.trim()||'JK'}</h3><p>{uiT("Tu asistente, a tu manera.")}</p></div>
+                        <button type="button" className="jk-studio-close" aria-label={uiT("Cerrar configuración")} onClick={togglePanel}><X size={20}/></button>
                     </header>
-                    <nav className="jk-studio-tabs" aria-label="Configuración de JK">
+                    <nav className="jk-studio-tabs" aria-label={uiT("Configuración de JK")}>
                         {[['profile',UserRound,'Perfil'],['voice',AudioLines,'Voz'],['memory',Brain,'Memoria']].map(([key,Icon,label])=><button type="button" key={key} aria-pressed={settingsTab===key} className={settingsTab===key?'jk-studio-active':''} onClick={()=>{setSettingsTab(key);setConfirm(null);}}><Icon size={18}/>{label}</button>)}
                     </nav>
                     <form className="jk-fields" hidden={settingsTab==='memory'} onSubmit={event => {
                         event.preventDefault();
-                        void runAction(() => saveJKPreferences(draft), 'Personalización guardada.');
+                        void runAction(async()=>{if(draftAction&&draftLanguage!==language)throw new Error('Termina o cancela la acción pendiente antes de cambiar de idioma.');await saveJKPreferences(draft);}, 'Personalización guardada.');
                     }}>
                         <div className="jk-studio-group" hidden={settingsTab!=='profile'}>
-                        <div className="jk-studio-heading"><UserRound size={17}/><div><h3>Identidad</h3><p>Nombre, personalidad y color.</p></div></div>
-                        <label>Nombre de JK
-                            <input value={draft.name} required maxLength={24}
+                        <div className="jk-studio-heading"><UserRound size={17}/><div><h3>{uiT("Identidad")}</h3><p>{uiT("Nombre, personalidad y color.")}</p></div></div>
+                        <label>{uiT("Nombre de JK")}<input value={draft.name} required maxLength={24}
                                 onChange={event => setDraft(value => ({ ...value, name: event.target.value }))}
                                 disabled={locked} />
                         </label>
-                        <label>Personalidad
-                            <select value={draft.personality} disabled={locked}
+                        <label>{uiT("Personalidad")}<select value={draft.personality} disabled={locked}
                                 onChange={event => setDraft(value => ({ ...value, personality: event.target.value }))}>
                                 {styles.map(([value, text]) => <option key={value} value={value}>{text}</option>)}
                             </select>
                         </label>
-                        <label className="jk-color-label">Color del asistente
-                            <input type="color" value={draft.color} disabled={locked}
+                        <label className="jk-color-label">{uiT("Color del asistente")}<input type="color" value={draft.color} disabled={locked}
                                 onChange={event => setDraft(value => ({ ...value, color: event.target.value }))} />
                         </label>
                         <label className="jk-switch">
                             <input type="checkbox" checked={draft.autoLearn} disabled={locked}
-                                onChange={event => setDraft(value => ({ ...value, autoLearn: event.target.checked }))} />
-                            Aprender nombre y color favorito cuando se los digas
-                        </label>
+                                onChange={event => setDraft(value => ({ ...value, autoLearn: event.target.checked }))} />{uiT("Aprender nombre y color favorito cuando se los digas")}</label>
                         </div>
                         <div className="jk-studio-group" hidden={settingsTab!=='voice'}>
-                        <div className="jk-studio-heading"><AudioLines size={20}/><div><h3>Voz y conversación</h3><p>Ajusta cómo te escucha y te responde.</p></div></div>
+                        <div className="jk-studio-heading"><AudioLines size={20}/><div><h3>{uiT("Voz y conversación")}</h3><p>{uiT("Ajusta cómo te escucha y te responde.")}</p></div></div>
+                        {isNativeAndroid&&<label>{uiT("Idioma de JK / JK language")}<select value={draftLanguage} disabled={locked||Boolean(draftAction)} onChange={event=>setDraft(value=>({...value,language:event.target.value}))}>
+                                <option value="es">Español</option>
+                                <option value="en">English · preview</option>
+                            </select>
+                            {draftLanguage!==language&&<small>{uiT("Guarda los cambios para cargar los motores del idioma seleccionado.")}</small>}
+                        </label>}
                         <label className="jk-switch">
                             <input type="checkbox" checked={draft.voiceEnabled} disabled={locked}
-                                onChange={event => setDraft(value => ({ ...value, voiceEnabled: event.target.checked }))} />
-                            Responder en voz alta
-                        </label>
+                                onChange={event => setDraft(value => ({ ...value, voiceEnabled: event.target.checked }))} />{uiT("Responder en voz alta")}</label>
                         <label className="jk-switch">
-                            <input type="checkbox" checked={draft.autoSendVoice} disabled={locked}
-                                onChange={event => setDraft(value => ({ ...value, autoSendVoice: event.target.checked }))} />
-                            Enviar automáticamente lo que digo
-                        </label>
-                        <label>Voz española instalada
-                            <select value={(voiceStatus?.voices || []).some(voice => voice.id === draft.voiceId) ? draft.voiceId : ''}
-                                disabled={locked || !voiceStatus?.localVoiceAvailable}
-                                onChange={event => setDraft(value => ({ ...value, voiceId: event.target.value }))}>
+                            <input type="checkbox" checked={draftLanguage==="en"?false:draft.autoSendVoice} disabled={locked||draftLanguage==="en"}
+                                onChange={event => setDraft(value => ({ ...value, autoSendVoice: event.target.checked }))} />{uiT("Enviar automáticamente lo que digo")}</label>
+                        <label>{draftLanguage==="en"?"Offline English voice":uiT("Voz española instalada")}
+                            <select value={draftLanguage===language&&(voiceStatus?.voices || []).some(voice => voice.id === draftVoiceId) ? draftVoiceId : ''}
+                                disabled={locked || draftLanguage!==language || !voiceStatus?.localVoiceAvailable}
+                                onChange={event => setDraft(value => ({ ...value, [draftLanguage==='en'?'englishVoiceId':'voiceId']: event.target.value }))}>
                                 {/* THE_TIME_SUPERTONIC_UI_V2 */}
-                                <option value="">Automática · Supertonic voz 8 si está disponible</option>
-                                {(voiceStatus?.voices || []).map((voice, index) => (
+                                <option value="">{uiT("Automática · Supertonic voz 8 si está disponible")}</option>
+                                {(draftLanguage===language?voiceStatus?.voices || []:[]).map((voice, index) => (
                                     <option key={voice.id} value={voice.id}>
-                                        {voice.label || (voice.language+' · Voz Android '+(index+1)+(voice.quality>=400?' · Alta calidad':''))}
+                                        {voice.label || (voice.language+uiT(' · Voz Android ')+(index+1)+(voice.quality>=400?uiT(' · Alta calidad'):''))}
                                     </option>
                                 ))}
                             </select>
                         </label>
-                        <p className="jk-voice-hint">Elige una voz local. La velocidad y el tono son independientes; un tono de 1.10 a 1.15 suena menos grave.</p>
-                        <button type="button" className="jk-button jk-secondary" disabled={locked} onClick={()=>setDraft(v=>({...v,voiceId:"",voiceRate:1.0,voicePitch:1.0}))}>Restablecer voz automática y velocidad</button>
-                        <label>Velocidad: {draft.voiceRate.toFixed(2)}
+                        <p className="jk-voice-hint">{uiT("Elige una voz local. La velocidad y el tono son independientes; un tono de 1.10 a 1.15 suena menos grave.")}</p>
+                        <button type="button" className="jk-button jk-secondary" disabled={locked} onClick={()=>setDraft(v=>({...v,[draftLanguage==='en'?'englishVoiceId':'voiceId']:"",voiceRate:1.0,voicePitch:1.0}))}>{uiT("Restablecer voz automática y velocidad")}</button>
+                        <label>{uiT("Velocidad: ")}{draft.voiceRate.toFixed(2)}
                             <input type="range" min="0.8" max="1.2" step="0.05" value={draft.voiceRate}
                                 disabled={locked} onChange={event => setDraft(value => ({ ...value, voiceRate: Number(event.target.value) }))} />
                         </label>
-                        <label>Tono: {draft.voicePitch.toFixed(2)}
+                        <label>{uiT("Tono: ")}{draft.voicePitch.toFixed(2)}
                             <input type="range" min="0.8" max="1.2" step="0.05" value={draft.voicePitch}
                                 disabled={locked} onChange={event => setDraft(value => ({ ...value, voicePitch: Number(event.target.value) }))} />
                         </label>
                         <div className="jk-voice-preview" data-phase={speaking?speakingPhase:sampleState}>
                             <div className="jk-preview-wave" aria-hidden="true">{[12,25,18,34,22,39,16,28,12].map((n,i)=><i key={i} style={{'--h':n+'px','--i':i}}/>)}</div>
-                            <div><strong>Muestra de voz</strong><p role="status">{speaking?(speakingPhase==='speaking'?'Reproduciendo…':'Preparando voz…'):sampleState==='ready'?'Lista para escuchar':sampleState==='preparing'?'Preparando muestra…':'Escucha el timbre elegido'}</p></div>
-                            <button type="button" className="jk-button" disabled={(!speaking&&locked)||!voiceStatus?.localVoiceAvailable} onClick={()=>void(speaking?stopVoice():playVoice(previewText,draft,true))}>{speaking?<Square size={17}/>:<Volume2 size={17}/>} {speaking?'Detener':'Probar voz'}</button>
+                            <div><strong>{uiT("Muestra de voz")}</strong><p role="status">{speaking?(speakingPhase==='speaking'?uiT('Reproduciendo…'):uiT('Preparando voz…')):sampleState==='ready'?uiT('Lista para escuchar'):sampleState==='preparing'?uiT('Preparando muestra…'):uiT('Escucha el timbre elegido')}</p></div>
+                            <button type="button" className="jk-button" disabled={(!speaking&&locked)||draftLanguage!==language||!voiceStatus?.localVoiceAvailable} onClick={()=>void(speaking?stopVoice():playVoice(previewText,draft,true,draftLanguage))}>{speaking?<Square size={17}/>:<Volume2 size={17}/>} {speaking?uiT('Detener'):uiT('Probar voz')}</button>
                         </div>
                         </div>
-                        <button className="jk-button jk-studio-save" disabled={locked || !draft.name.trim()}><Check size={18}/> Guardar cambios</button>
+                        <button className="jk-button jk-studio-save" disabled={locked || !draft.name.trim()}><Check size={18}/>{uiT(" Guardar cambios")}</button>
                     </form>
 
                     <div className="jk-studio-memory" hidden={settingsTab!=='memory'}>
-                    <div className="jk-studio-heading"><Brain size={19}/><div><h3>Memoria local ({memories.length}/{MAX_MEMORIES})</h3><p>Lo que JK recuerda de ti.</p></div></div>
-                    <p className="jk-help">
-                        Puedes decir «Recuerda que...» o añadir un recuerdo aquí.
-                        Los recuerdos y el historial se guardan en el dispositivo y se incluyen en tus respaldos personales.
-                    </p>
+                    <div className="jk-studio-heading"><Brain size={19}/><div><h3>{uiT("Memoria local (")}{memories.length}/{MAX_MEMORIES})</h3><p>{uiT("Lo que JK recuerda de ti.")}</p></div></div>
+                    <p className="jk-help">{uiT("Puedes decir «Recuerda que...» o añadir un recuerdo aquí. Los recuerdos y el historial se guardan en el dispositivo y se incluyen en tus respaldos personales.")}</p>
                     <form className="jk-add" onSubmit={event => {
                         event.preventDefault();
                         void runAction(async () => {
@@ -659,59 +681,49 @@ export default function JKAssistant({onNavigate,onSaveProfile,onNavigationLock,w
                             setMemoryText('');
                         }, 'Recuerdo guardado.');
                     }}>
-                        <input value={memoryText} maxLength={180} placeholder="Añadir un recuerdo"
-                            aria-label="Nuevo recuerdo" disabled={locked || memories.length >= MAX_MEMORIES}
+                        <input value={memoryText} maxLength={180} placeholder={uiT("Añadir un recuerdo")}
+                            aria-label={uiT("Nuevo recuerdo")} disabled={locked || memories.length >= MAX_MEMORIES}
                             onChange={event => setMemoryText(event.target.value)} />
-                        <button className="jk-button" disabled={locked || !memoryText.trim() || memories.length >= MAX_MEMORIES}>
-                            Añadir
-                        </button>
+                        <button className="jk-button" disabled={locked || !memoryText.trim() || memories.length >= MAX_MEMORIES}>{uiT("Añadir")}</button>
                     </form>
 
-                    {memories.length === 0 && <p className="jk-help">Todavía no hay recuerdos guardados.</p>}
+                    {memories.length === 0 && <p className="jk-help">{uiT("Todavía no hay recuerdos guardados.")}</p>}
                     <ul className="jk-memory-list">
                         {[...memories].reverse().map(memory => (
                             <li key={memory.id}>
                                 <div>
-                                    <small>{memory.kind === 'name' ? 'Nombre preferido' : memory.kind === 'color' ? 'Color favorito' : 'Recuerdo'}</small>
+                                    <small>{memory.kind === 'name' ? uiT('Nombre preferido') : memory.kind === 'color' ? uiT('Color favorito') : uiT('Recuerdo')}</small>
                                     <div>{memory.text}</div>
                                 </div>
                                 <button type="button" className="jk-button jk-danger"
                                     disabled={locked}
-                                    onClick={() => setConfirm({ id: memory.id, text: '¿Eliminar este recuerdo?' })}>
-                                    Eliminar
-                                </button>
+                                    onClick={() => setConfirm({ id: memory.id, text: uiT('¿Eliminar este recuerdo?') })}>{uiT("Eliminar")}</button>
                             </li>
                         ))}
                     </ul>
 
-                    <div className="jk-studio-heading"><ShieldCheck size={19}/><div><h3>Privacidad</h3><p>El control de tus datos.</p></div></div>
-                    <p className="jk-help">Borrar recuerdos no borra lo que ya escribiste en el chat. Borra ambos para olvidar también el contexto de esas conversaciones.</p>
+                    <div className="jk-studio-heading"><ShieldCheck size={19}/><div><h3>{uiT("Privacidad")}</h3><p>{uiT("El control de tus datos.")}</p></div></div>
+                    <p className="jk-help">{uiT("Borrar recuerdos no borra lo que ya escribiste en el chat. Borra ambos para olvidar también el contexto de esas conversaciones.")}</p>
                     <div className="jk-actions">
                         <button type="button" className="jk-button jk-secondary" disabled={locked || !messages.length}
-                            onClick={() => setConfirm({ history: true, text: '¿Borrar todo el historial de conversación?' })}>
-                            Borrar historial
-                        </button>
+                            onClick={() => setConfirm({ history: true, text: uiT('¿Borrar todo el historial de conversación?') })}>{uiT("Borrar historial")}</button>
                         <button type="button" className="jk-button jk-secondary" disabled={locked || !memories.length}
-                            onClick={() => setConfirm({ memory: true, text: '¿Borrar todos los recuerdos de JK?' })}>
-                            Borrar recuerdos
-                        </button>
+                            onClick={() => setConfirm({ memory: true, text: uiT('¿Borrar todos los recuerdos de JK?') })}>{uiT("Borrar recuerdos")}</button>
                         <button type="button" className="jk-button jk-danger" disabled={locked || (!memories.length && !messages.length)}
-                            onClick={() => setConfirm({ history: true, memory: true, text: '¿Borrar el historial y todos los recuerdos?' })}>
-                            Borrar ambos
-                        </button>
+                            onClick={() => setConfirm({ history: true, memory: true, text: uiT('¿Borrar el historial y todos los recuerdos?') })}>{uiT("Borrar ambos")}</button>
                     </div>
                     {confirm && (
                         <div className="jk-confirm" role="alert">
-                            <p>{confirm.text} Esto no elimina las copias de respaldo que ya exportaste.</p>
+                            <p>{confirm.text}{uiT(" Esto no elimina las copias de respaldo que ya exportaste.")}</p>
                             <div className="jk-actions">
                                 <button type="button" className="jk-button jk-secondary" disabled={locked}
-                                    onClick={() => setConfirm(null)}>Cancelar</button>
+                                    onClick={() => setConfirm(null)}>{uiT("Cancelar")}</button>
                                 <button type="button" className="jk-button jk-danger" disabled={locked}
                                     onClick={() => void runAction(async () => {
                                         if (confirm.id) await deleteJKMemory(confirm.id);
                                         else await clearJKData({ history: confirm.history, memory: confirm.memory });
                                         setConfirm(null);
-                                    }, 'Datos eliminados.')}>Confirmar</button>
+                                    }, 'Datos eliminados.')}>{uiT("Confirmar")}</button>
                             </div>
                         </div>
                     )}
@@ -723,31 +735,31 @@ export default function JKAssistant({onNavigate,onSaveProfile,onNavigationLock,w
             {error && <div role="alert" className="jk-error">{error}</div>}
             {/* THE_TIME_DIALOGUE_V2 */}
             <div className="jk-conversation">
-            <div className="jk-conversation-head"><MessageCircle size={17}/><h3>Conversación</h3><small>Solo en tu dispositivo</small></div>
-            <div ref={chatRef} onScroll={trackChatScroll} className="jk-chat" role="log" aria-label="Conversación">
+            <div className="jk-conversation-head"><MessageCircle size={17}/><h3>{uiT("Conversación")}</h3><small>{uiT("Solo en tu dispositivo")}</small></div>
+            <div ref={chatRef} onScroll={trackChatScroll} className="jk-chat" role="log" aria-label={uiT("Conversación")}>
                 {!messages.length && (
-                    <div className="jk-empty jk-welcome"><img src={jkPortrait} alt=""/><strong>Hola, soy {preferences.name}.</strong><p>Cuéntame cómo estás o qué necesitas organizar hoy.</p></div>
+                    <div className="jk-empty jk-welcome"><img src={jkPortrait} alt=""/><strong>{english?"Hello, I am ":uiT("Hola, soy ")}{preferences.name}.</strong><p>{english?"Tell me how your day is going.":uiT("Cuéntame cómo estás o qué necesitas organizar hoy.")}</p></div>
                 )}
                 {messages.map(message => (
                     <div key={message.id} className={'jk-message-row'+(message.role==='user'?' jk-mine':'')}>
                         {message.role==='assistant'&&<img className="jk-chat-avatar" src={jkPortrait} alt=""/>}
                         <article className={'jk-message '+(message.role==='user'?'jk-user':'jk-reply')}>
-                            <div className="jk-message-meta"><strong>{message.role==='user'?'Tú':preferences.name}</strong>
-                                {message.createdAt&&!Number.isNaN(Date.parse(message.createdAt))&&<time dateTime={message.createdAt}>{new Date(message.createdAt).toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit'})}</time>}
+                            <div className="jk-message-meta"><strong>{message.role==='user'?(english?'You':uiT('Tú')):preferences.name}</strong>
+                                {message.createdAt&&!Number.isNaN(Date.parse(message.createdAt))&&<time dateTime={message.createdAt}>{new Date(message.createdAt) .toLocaleTimeString(english?'en-US':'es-PE',{hour:'2-digit',minute:'2-digit'})}</time>}
                             </div>
                             <p>{message.content}</p>
                         </article>
                     </div>
                 ))}
-                {pendingUtterance&&messages.at(-1)?.id===pendingUtterance.base&&<article className="jk-message jk-user"><strong>Tú</strong><p>{pendingUtterance.content}</p></article>}
+                {pendingUtterance&&messages.at(-1)?.id===pendingUtterance.base&&<article className="jk-message jk-user"><strong>{uiT("Tú")}</strong><p>{pendingUtterance.content}</p></article>}
                 {agendaView&&!draftAction&&!listening&&!thinking&&<JKLiveAgendaCard query={agendaView} onClose={()=>setAgendaView(null)} onLoaded={()=>{const el=chatRef.current;if(el&&followLatest.current)el.scrollTop=el.scrollHeight;}}/>}
-                {listening&&<article className="jk-dictation" aria-label="Transcripción en curso">
-                    <strong>{askingToStop?'Terminando dictado…':voicePhase==='preparing'?'Abriendo micrófono…':'Escuchando…'}</strong><p>{liveText||(voicePhase==='preparing'?'Abriendo el micrófono local…':'Las palabras aparecerán cuando el motor las reconozca.')}</p>
+                {listening&&<article className="jk-dictation" aria-label={uiT("Transcripción en curso")}>
+                    <strong>{askingToStop?uiT('Terminando dictado…'):voicePhase==='preparing'?uiT('Abriendo micrófono…'):uiT('Escuchando…')}</strong><p>{liveText||(voicePhase==='preparing'?uiT('Abriendo el micrófono local…'):uiT('Las palabras aparecerán cuando el motor las reconozca.'))}</p>
                 </article>}
-                {thinking && <div className="jk-thinking" role="status"><span className="jk-typing-dots" aria-hidden="true">{[0,1,2].map(i=><i key={i} style={{'--i':i}}/>)}</span>{stoppingAnswer?'Cancelando respuesta…':preferences.name+' está pensando…'}</div>}
+                {thinking && <div className="jk-thinking" role="status"><span className="jk-typing-dots" aria-hidden="true">{[0,1,2].map(i=><i key={i} style={{'--i':i}}/>)}</span>{stoppingAnswer?uiT('Cancelando respuesta…'):preferences.name+uiT(' está pensando…')}</div>}
                 <div ref={bottomRef} aria-hidden="true"/>
             </div>
-            {showLatest&&<button type="button" className="jk-latest" onClick={jumpToLatest}>↓ Ir al último mensaje</button>}
+            {showLatest&&<button type="button" className="jk-latest" onClick={jumpToLatest}>{uiT("↓ Ir al último mensaje")}</button>}
             </div>
 
             {draftAction && (
@@ -766,13 +778,13 @@ export default function JKAssistant({onNavigate,onSaveProfile,onNavigationLock,w
                 <JKActionCard draft={draftAction} disabled={locked} onChange={setDraftAction}
                     onConfirm={confirmDraft} onCancel={() => void cancelDraft()} />
             )}
-            {backupActive&&speaking&&<button type="button" className="jk-button jk-danger" onClick={()=>void stopVoice()}>Detener voz</button>}
+            {backupActive&&speaking&&<button type="button" className="jk-button jk-danger" onClick={()=>void stopVoice()}>{uiT("Detener voz")}</button>}
             {!backupActive&&<>
             <div className="jk-composer" data-mode={dialogueMode}>
                 <div className="jk-voice-dock">
                     <div className="jk-mic-wrap">
                         <span className="jk-mic-glow" aria-hidden="true"/>
-                        <button type="button" className="jk-mic-main" aria-label={listening?'Terminar dictado':'Hablar con '+preferences.name}
+                        <button type="button" className="jk-mic-main" aria-label={listening?uiT('Terminar dictado'):uiT('Hablar con ')+preferences.name}
                             disabled={!canListen||(listening?askingToStop||voicePhase==='preparing'||thinking||speaking:locked||!ready)}
                             onClick={()=>void handleListen()}>{listening?<Square size={21} fill="currentColor"/>:<JKMic size={26}/>}</button>
                     </div>
@@ -782,22 +794,22 @@ export default function JKAssistant({onNavigate,onSaveProfile,onNavigationLock,w
                             {[.35,.70,1,.85,.55,.9,.60,.35].map((v,i)=><i key={i} style={{'--i':i,'--lvl':(4+18*v*(listening?Math.max(.12,voiceLevel):.65))+'px'}}/>)}
                         </div>}
                     </div>
-                    {listening&&!thinking&&!speaking?<button type="button" className="jk-dock-action jk-stop-action" aria-label="Cancelar dictado" onClick={()=>void stopVoice()}><X size={18}/>Cancelar</button>
-                    :thinking?<button type="button" className="jk-dock-action jk-stop-action" disabled={stoppingAnswer} onClick={async()=>{setStoppingAnswer(true);try{await cancelJKGeneration();}catch(e){setError(e.message);setStoppingAnswer(false);}}}><Square size={17}/>Detener</button>
-                    :speaking?<button type="button" className="jk-dock-action jk-stop-action" onClick={()=>void stopVoice()}><Square size={17}/>Detener</button>
-                    :lastReply&&voiceStatus?.localVoiceAvailable?<button type="button" className="jk-dock-action" aria-label="Repetir última respuesta" disabled={locked} onClick={()=>void playVoice(lastReply.content)}><Volume2 size={19}/>Repetir</button>:null}
+                    {listening&&!thinking&&!speaking?<button type="button" className="jk-dock-action jk-stop-action" aria-label={uiT("Cancelar dictado")} onClick={()=>void stopVoice()}><X size={18}/>{uiT("Cancelar")}</button>
+                    :thinking?<button type="button" className="jk-dock-action jk-stop-action" disabled={stoppingAnswer} onClick={async()=>{setStoppingAnswer(true);try{await cancelJKGeneration();}catch(e){setError(e.message);setStoppingAnswer(false);}}}><Square size={17}/>{uiT("Detener")}</button>
+                    :speaking?<button type="button" className="jk-dock-action jk-stop-action" onClick={()=>void stopVoice()}><Square size={17}/>{uiT("Detener")}</button>
+                    :lastReply&&voiceStatus?.localVoiceAvailable?<button type="button" className="jk-dock-action" aria-label={uiT("Repetir última respuesta")} disabled={locked} onClick={()=>void playVoice(lastReply.content,preferences,false,lastReply.scope==='english'?'en':'es')}><Volume2 size={19}/>{uiT("Repetir")}</button>:null}
                 </div>
                 <form className="jk-send jk-editor" onSubmit={sendMessage}>
                     <textarea ref={composerRef} rows={1} value={listening?[spokenDraft.current,liveText].filter(Boolean).join(" "):input} onFocus={()=>setCompactPortrait(true)}
                         onChange={event=>{speechCorrection.current=null;setInput(event.target.value);}}
                         onKeyDown={event=>{if(event.key==='Enter'&&(event.ctrlKey||event.metaKey)&&!event.nativeEvent.isComposing){event.preventDefault();void sendMessage(event);}}}
-                        placeholder={listening?(voicePhase==='preparing'?'Abriendo micrófono…':'Dictando…'):'Escribe a '+preferences.name+'…'} aria-label="Mensaje" maxLength={MAX_JK_INPUT} disabled={!ready||locked}/>
-                    <button type="submit" className="jk-button" aria-label="Enviar mensaje" disabled={!ready||locked||!input.trim()}><JKSend size={21}/></button>
+                        placeholder={listening?(voicePhase==='preparing'?uiT('Abriendo micrófono…'):uiT('Dictando…')):(english?'Write to ':uiT('Escribe a '))+preferences.name+'…'} aria-label={uiT("Mensaje")} maxLength={MAX_JK_INPUT} disabled={!ready||locked}/>
+                    <button type="submit" className="jk-button" aria-label={uiT("Enviar mensaje")} disabled={!ready||locked||!input.trim()}><JKSend size={21}/></button>
                 </form>
-                <div className="jk-composer-note"><span>{preferences.voiceEnabled?'Respuestas con voz':'Respuestas escritas'}</span>{input.length>=MAX_JK_INPUT-100&&<span>{input.length}/{MAX_JK_INPUT}</span>}</div>
+                <div className="jk-composer-note"><span>{preferences.voiceEnabled?uiT('Respuestas con voz'):uiT('Respuestas escritas')}</span>{input.length>=MAX_JK_INPUT-100&&<span>{input.length}/{MAX_JK_INPUT}</span>}</div>
             </div>
             </>}
-            <small className="jk-help">Historial: últimas 80 intervenciones. Procesamiento local.</small>
+            <small className="jk-help">{uiT("Historial: últimas 80 intervenciones. Procesamiento local.")}</small>
         </section>
     );
 }

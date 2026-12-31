@@ -1,3 +1,4 @@
+import { uiT } from './i18n';
 
 import { db } from './database';
 import {
@@ -6,10 +7,10 @@ import {
 } from './notificationService';
 
 export const academicTaskTypes = [
-    { id: 'task', label: 'Tarea', color: '#60a5fa' },
-    { id: 'assignment', label: 'Trabajo', color: '#a78bfa' },
-    { id: 'project', label: 'Proyecto', color: '#34d399' },
-    { id: 'exam', label: 'Examen', color: '#fb7185' }
+    { id: 'task', label: uiT('Tarea'), color: '#60a5fa' },
+    { id: 'assignment', label: uiT('Trabajo'), color: '#a78bfa' },
+    { id: 'project', label: uiT('Proyecto'), color: '#34d399' },
+    { id: 'exam', label: uiT('Examen'), color: '#fb7185' }
 ];
 
 export async function getAcademicTasks() {

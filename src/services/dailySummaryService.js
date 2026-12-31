@@ -1,3 +1,4 @@
+import { uiT, uiFmt } from './i18n';
 import { db } from './database';
 import { getActivityStatus } from './statisticsService';
 import { format } from 'date-fns';
@@ -77,10 +78,10 @@ export async function getDailySummary(
         : 0;
 
     const greeting = hour < 12
-        ? 'Buenos días'
+        ? uiT('Buenos días')
         : hour < 19
-            ? 'Buenas tardes'
-            : 'Buenas noches';
+            ? uiT('Buenas tardes')
+            : uiT('Buenas noches');
 
     return {
         date: today,
@@ -101,46 +102,46 @@ export function getDailyMessage(summary) {
     if (summary.overdue.length > 0) {
         return {
             type: 'attention',
-            title: 'Un paso a la vez',
-            message: `Tienes ${summary.overdue.length} actividad(es) vencida(s). Puedes empezar por la más importante.`
+            title: uiT('Un paso a la vez'),
+            message: uiFmt("Tienes {{0}} actividad(es) vencida(s). Puedes empezar por la más importante.", summary.overdue.length)
         };
     }
 
     if (summary.total > 0 && summary.progress === 100) {
         return {
             type: 'success',
-            title: '¡Lo lograste!',
-            message: 'Completaste todas tus actividades de hoy. Disfruta tu tiempo y reconoce tu esfuerzo.'
+            title: uiT('¡Lo lograste!'),
+            message: uiT('Completaste todas tus actividades de hoy. Disfruta tu tiempo y reconoce tu esfuerzo.')
         };
     }
 
     if (summary.progress >= 50) {
         return {
             type: 'progress',
-            title: '¡Vas por buen camino!',
-            message: 'Ya completaste al menos la mitad de tus actividades. Sigue avanzando a tu ritmo.'
+            title: uiT('¡Vas por buen camino!'),
+            message: uiT('Ya completaste al menos la mitad de tus actividades. Sigue avanzando a tu ritmo.')
         };
     }
 
     if (summary.pending.length >= 5) {
         return {
             type: 'busy',
-            title: 'Organiza tus prioridades',
-            message: 'Tienes varias actividades por realizar. Concéntrate en una a la vez.'
+            title: uiT('Organiza tus prioridades'),
+            message: uiT('Tienes varias actividades por realizar. Concéntrate en una a la vez.')
         };
     }
 
     if (summary.total === 0 && summary.classes.length === 0) {
         return {
             type: 'free',
-            title: 'Un día para ti',
-            message: 'No tienes compromisos programados para hoy. Aprovecha para descansar o hacer algo que disfrutes.'
+            title: uiT('Un día para ti'),
+            message: uiT('No tienes compromisos programados para hoy. Aprovecha para descansar o hacer algo que disfrutes.')
         };
     }
 
     return {
         type: 'normal',
-        title: 'Cada pequeño paso cuenta',
-        message: 'Organiza tu tiempo, confía en tu esfuerzo y disfruta el proceso.'
+        title: uiT('Cada pequeño paso cuenta'),
+        message: uiT('Organiza tu tiempo, confía en tu esfuerzo y disfruta el proceso.')
     };
 }

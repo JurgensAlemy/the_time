@@ -1,3 +1,4 @@
+import { uiT, uiFmt, uiLocale, uiLanguage } from "../services/i18n";
 
 import { useState, useEffect, useRef } from 'react';
 
@@ -37,19 +38,19 @@ const colors = {
 const activityFilters = [
     {
         value: 'all',
-        label: 'Todas'
+        label: uiT('Todas')
     },
     {
         value: 'pending',
-        label: 'Pendientes'
+        label: uiT('Pendientes')
     },
     {
         value: 'completed',
-        label: 'Completadas'
+        label: uiT('Completadas')
     },
     {
         value: 'overdue',
-        label: 'Vencidas'
+        label: uiT('Vencidas')
     }
 ];
 
@@ -314,18 +315,14 @@ export default function AgendaCalendar({
                     className={viewMode === 'calendar' ? 'active' : ''}
                     onClick={() => setViewMode('calendar')}
                 >
-                    <CalendarDays size={18} />
-                    Calendario
-                </button>
+                    <CalendarDays size={18} />{uiT("Calendario")}</button>
 
                 <button
                     type="button"
                     className={viewMode === 'list' ? 'active' : ''}
                     onClick={() => setViewMode('list')}
                 >
-                    <List size={18} />
-                    Actividades
-                </button>
+                    <List size={18} />{uiT("Actividades")}</button>
             </div>
 
             {viewMode === 'calendar' && (
@@ -346,13 +343,13 @@ export default function AgendaCalendar({
                             center: 'title',
                             right: 'dayGridMonth,timeGridWeek,timeGridDay'
                         }}
-                        locale="es"
-                        todayText="Hoy"
-                        monthText="Mes"
-                        weekTextLong="Semana"
-                        weekTextShort="Sem"
-                        dayText="Día"
-                        allDayText="Todo el día"
+                        locale={uiLanguage()}
+                        todayText={uiT("Hoy")}
+                        monthText={uiT("Mes")}
+                        weekTextLong={uiT("Semana")}
+                        weekTextShort={uiT("Sem")}
+                        dayText={uiT("Día")}
+                        allDayText={uiT("Todo el día")}
                         events={calendarEvents}
                         height="auto"
                         dayMaxEvents={2}
@@ -383,17 +380,16 @@ export default function AgendaCalendar({
                 <div className="agenda-activities">
 
                     <div className="agenda-list-heading">
-                        <h3>Mis actividades</h3>
+                        <h3>{uiT("Mis actividades")}</h3>
                         <span>
-                            {filteredEvents.length} actividades
-                        </span>
+                            {filteredEvents.length}{uiT(" actividades")}</span>
                         {onBulkDelete && (selecting || filteredEvents.length > 0) && (
                             <button type="button" className="agenda-select-button" disabled={bulkDeleting}
                                 onClick={() => {
                                     if (selecting) cancelSelection();
                                     else { setOpenActions(null); setSelecting(true); }
                                 }}>
-                                {selecting ? 'Cancelar' : 'Seleccionar'}
+                                {selecting ? uiT('Cancelar') : uiT('Seleccionar')}
                             </button>
                         )}
                     </div>
@@ -401,15 +397,13 @@ export default function AgendaCalendar({
                     {dateRange && (
                         <div className="agenda-period-info">
                             <span>
-                                {dateRange.label || 'Periodo seleccionado'}
+                                {dateRange.label || uiT('Periodo seleccionado')}
                             </span>
 
                             <button
                                 type="button"
                                 onClick={() => setDateRange(null)}
-                            >
-                                Ver todas las fechas
-                            </button>
+                            >{uiT("Ver todas las fechas")}</button>
                         </div>
                     )}
 
@@ -440,20 +434,16 @@ export default function AgendaCalendar({
                             <label>
                                 <input type="checkbox" checked={pageSelected}
                                     disabled={bulkDeleting || !visibleEvents.length}
-                                    onChange={togglePageSelection} />
-                                Seleccionar página
-                            </label>
-                            <span>{selectedCount} seleccionadas</span>
+                                    onChange={togglePageSelection} />{uiT("Seleccionar página")}</label>
+                            <span>{selectedCount}{uiT(" seleccionadas")}</span>
                         </div>
                     )}
                     <div className="agenda-activity-list">
                         {filteredEvents.length === 0 ? (
                             <div className="agenda-list-empty">
                                 <CalendarDays size={32} />
-                                <h4>No hay actividades</h4>
-                                <p>
-                                    No tienes actividades en este filtro.
-                                </p>
+                                <h4>{uiT("No hay actividades")}</h4>
+                                <p>{uiT("No tienes actividades en este filtro.")}</p>
                             </div>
                         ) : (
                             visibleEvents.map(event => {
@@ -496,7 +486,7 @@ export default function AgendaCalendar({
                                                 {new Date(
                                                     `${event.date}T12:00:00`
                                                 ).toLocaleDateString(
-                                                    'es-PE',
+                                                    uiLocale(),
                                                     {
                                                         day: 'numeric',
                                                         month: 'short',
@@ -505,7 +495,7 @@ export default function AgendaCalendar({
                                                 )}
                                                 {' · '}
                                                 {event.allDay || !event.time
-                                                    ? 'Todo el día'
+                                                    ? uiT('Todo el día')
                                                     : event.time}
                                             </span>
 
@@ -522,7 +512,7 @@ export default function AgendaCalendar({
                                     </button>
                                     {!selecting && <div className="agenda-quick-actions">
                                         <button type="button" className="agenda-more-button"
-                                            aria-label={`Acciones de ${event.title}`}
+                                            aria-label={uiFmt("Acciones de {{0}}",(event.title))}
                                             aria-expanded={openActions === event.id}
                                             onClick={() => setOpenActions(openActions === event.id ? null : event.id)}>
                                             <MoreVertical size={20} />
@@ -530,12 +520,12 @@ export default function AgendaCalendar({
                                         {openActions === event.id && (
                                             <div className="agenda-action-menu">
                                                 {event.status === 'completed' ? (
-                                                    onReopen && <button type="button" onClick={() => { setOpenActions(null); onReopen(event.id); }}><RotateCcw size={17} /> Reabrir</button>
+                                                    onReopen && <button type="button" onClick={() => { setOpenActions(null); onReopen(event.id); }}><RotateCcw size={17} />{uiT(" Reabrir")}</button>
                                                 ) : (
-                                                    onComplete && <button type="button" onClick={() => { setOpenActions(null); onComplete(event.id); }}><CheckCircle2 size={17} /> Completar</button>
+                                                    onComplete && <button type="button" onClick={() => { setOpenActions(null); onComplete(event.id); }}><CheckCircle2 size={17} />{uiT(" Completar")}</button>
                                                 )}
-                                                {onEdit && <button type="button" onClick={() => { setOpenActions(null); onEdit(event); }}><Pencil size={17} /> Editar</button>}
-                                                {onDelete && <button type="button" className="agenda-action-danger" onClick={() => { setOpenActions(null); onDelete(event.id); }}><Trash2 size={17} /> Eliminar</button>}
+                                                {onEdit && <button type="button" onClick={() => { setOpenActions(null); onEdit(event); }}><Pencil size={17} />{uiT(" Editar")}</button>}
+                                                {onDelete && <button type="button" className="agenda-action-danger" onClick={() => { setOpenActions(null); onDelete(event.id); }}><Trash2 size={17} />{uiT(" Eliminar")}</button>}
                                             </div>
                                         )}
                                     </div>}
@@ -549,16 +539,16 @@ export default function AgendaCalendar({
                             disabled={!selectedCount || bulkDeleting}
                             onClick={() => onBulkDelete(selectedIds.filter(id => events.some(event => event.id === id)))}>
                             <Trash2 size={18} />
-                            {bulkDeleting ? 'Eliminando...' : `Eliminar (${selectedCount})`}
+                            {bulkDeleting ? uiT('Eliminando...') : uiFmt("Eliminar ({{0}})",(selectedCount))}
                         </button>
                     )}
                     {filteredEvents.length > 0 && (
                         <div className="agenda-pagination">
-                            <span>{(currentPage - 1) * 10 + 1}–{Math.min(currentPage * 10, filteredEvents.length)} de {filteredEvents.length}</span>
+                            <span>{(currentPage - 1) * 10 + 1}–{Math.min(currentPage * 10, filteredEvents.length)}{uiT(" de ")}{filteredEvents.length}</span>
                             <div>
-                                <button type="button" aria-label="Página anterior" disabled={currentPage === 1} onClick={() => changePage(currentPage - 1)}><ChevronLeft size={19} /></button>
+                                <button type="button" aria-label={uiT("Página anterior")} disabled={currentPage === 1} onClick={() => changePage(currentPage - 1)}><ChevronLeft size={19} /></button>
                                 <span>{currentPage} / {pageCount}</span>
-                                <button type="button" aria-label="Página siguiente" disabled={currentPage === pageCount} onClick={() => changePage(currentPage + 1)}><ChevronRight size={19} /></button>
+                                <button type="button" aria-label={uiT("Página siguiente")} disabled={currentPage === pageCount} onClick={() => changePage(currentPage + 1)}><ChevronRight size={19} /></button>
                             </div>
                         </div>
                     )}

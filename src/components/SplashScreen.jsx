@@ -1,3 +1,4 @@
+import { uiT } from "../services/i18n";
 import Logo from './Logo';
 import '../styles/splash-screen.css';
 
@@ -19,9 +20,7 @@ export default function SplashScreen({ ready = false }) {
       </div>
 
       <div className="splash-footer">
-        <p className="splash-tagline">
-          Tu tiempo, tus recuerdos, tu vida.
-        </p>
+        <p className="splash-tagline">{uiT("Tu tiempo, tus recuerdos, tu vida.")}</p>
 
         <div className="splash-progress">
           <div className="splash-progress-fill" />

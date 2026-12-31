@@ -1,3 +1,4 @@
+import { uiT } from "../services/i18n";
 import {
     useState,
     useEffect,
@@ -156,7 +157,7 @@ export default function SharedNotificationVisual({
                 <img
                     className="nc-shared-photo"
                     src={photoUrl}
-                    alt="Fotografía del recuerdo compartido"
+                    alt={uiT("Fotografía del recuerdo compartido")}
                     loading="lazy"
                     onError={() => setPhotoUrl('')}
                 />

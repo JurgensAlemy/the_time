@@ -1,3 +1,4 @@
+import { uiT } from "../services/i18n";
 import {
     CheckCircle2,
     BookOpen,
@@ -21,22 +22,22 @@ export default function ImportSuccess({
         {
             icon: BookOpen,
             value: summary.createdCourses,
-            label: 'Cursos nuevos'
+            label: uiT('Cursos nuevos')
         },
         {
             icon: Layers,
             value: summary.reusedCourses,
-            label: 'Cursos conservados'
+            label: uiT('Cursos conservados')
         },
         {
             icon: CalendarDays,
             value: summary.createdSchedules,
-            label: 'Horarios registrados'
+            label: uiT('Horarios registrados')
         },
         {
             icon: ShieldCheck,
             value: summary.skippedSchedules,
-            label: 'Duplicados evitados'
+            label: uiT('Duplicados evitados')
         }
     ];
 
@@ -60,21 +61,16 @@ export default function ImportSuccess({
                     <CheckCircle2 size={54} />
                 </motion.div>
 
-                <small>IMPORTACIÓN COMPLETADA</small>
+                <small>{uiT("IMPORTACIÓN COMPLETADA")}</small>
 
-                <h2>¡Todo listo!</h2>
+                <h2>{uiT("¡Todo listo!")}</h2>
 
-                <p>
-                    Tus cursos y horarios se han guardado
-                    correctamente.
-                </p>
+                <p>{uiT("Tus cursos y horarios se han guardado correctamente.")}</p>
             </div>
 
             <div className="icf-card">
                 <h3>
-                    <CalendarDays size={21} />
-                    Ciclo académico
-                </h3>
+                    <CalendarDays size={21} />{uiT("Ciclo académico")}</h3>
 
                 <strong>{cycle?.name}</strong>
 
@@ -83,9 +79,7 @@ export default function ImportSuccess({
                 </p>
 
                 {summary.createdCycle && (
-                    <span className="isu-new-cycle">
-                        Nuevo ciclo creado
-                    </span>
+                    <span className="isu-new-cycle">{uiT("Nuevo ciclo creado")}</span>
                 )}
             </div>
 
@@ -114,15 +108,10 @@ export default function ImportSuccess({
             {summary.removedSchedules > 0 && (
                 <div className="icf-card">
                     <h3>
-                        <RefreshCw size={21} />
-                        Horarios reemplazados
-                    </h3>
+                        <RefreshCw size={21} />{uiT("Horarios reemplazados")}</h3>
 
-                    <p>
-                        Se sustituyeron
-                        {' '}{summary.removedSchedules}
-                        {' '}horarios anteriores.
-                    </p>
+                    <p>{uiT("Se sustituyeron")}{' '}{summary.removedSchedules}
+                        {' '}{uiT("horarios anteriores.")}</p>
                 </div>
             )}
 
@@ -137,13 +126,9 @@ export default function ImportSuccess({
                 <ShieldCheck size={24} />
 
                 <div>
-                    <strong>Tus datos están protegidos</strong>
+                    <strong>{uiT("Tus datos están protegidos")}</strong>
 
-                    <p>
-                        Tus actividades académicas, notas,
-                        eventos personales y demás ciclos
-                        se conservaron.
-                    </p>
+                    <p>{uiT("Tus actividades académicas, notas, eventos personales y demás ciclos se conservaron.")}</p>
                 </div>
             </div>
 
@@ -151,9 +136,7 @@ export default function ImportSuccess({
                 type="button"
                 className="primary-button"
                 onClick={onFinish}
-            >
-                Finalizar importación
-                <ArrowRight size={19} />
+            >{uiT("Finalizar importación")}<ArrowRight size={19} />
             </button>
         </motion.section>
     );

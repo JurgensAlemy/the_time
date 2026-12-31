@@ -1,3 +1,4 @@
+import { uiT, uiLocale } from "../services/i18n";
 
 import { useState, useEffect } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
@@ -25,7 +26,7 @@ import '../styles/academic-tasks.css';
 
 function formatDate(date) {
     return new Date(`${date}T12:00:00`)
-        .toLocaleDateString('es-PE', {
+        .toLocaleDateString(uiLocale(), {
             day: 'numeric',
             month: 'short',
             year: 'numeric'
@@ -175,10 +176,10 @@ export default function AcademicTasks({
         try {
             if (editing) {
                 await updateAcademicTask(editing.id, data);
-                setToast('Actividad actualizada.');
+                setToast(uiT('Actividad actualizada.'));
             } else {
                 await createAcademicTask(data);
-                setToast('Actividad añadida a tu agenda.');
+                setToast(uiT('Actividad añadida a tu agenda.'));
             }
 
             closeForm();
@@ -196,10 +197,10 @@ export default function AcademicTasks({
         try {
             if (task.status === 'completed') {
                 await reopenAcademicTask(task.id);
-                setToast('Actividad marcada como pendiente.');
+                setToast(uiT('Actividad marcada como pendiente.'));
             } else {
                 await completeAcademicTask(task.id);
-                setToast('¡Una meta más cumplida!');
+                setToast(uiT('¡Una meta más cumplida!'));
             }
         } catch (error) {
             setError(error.message);
@@ -217,7 +218,7 @@ export default function AcademicTasks({
         try {
             await deleteAcademicTask(deleting.id);
             setDeleting(null);
-            setToast('Actividad eliminada.');
+            setToast(uiT('Actividad eliminada.'));
         } catch (error) {
             setError(error.message);
             setDeleting(null);
@@ -245,9 +246,7 @@ export default function AcademicTasks({
                 className="at-back"
                 onClick={onBack}
             >
-                <ArrowLeft size={19} />
-                Volver
-            </button>
+                <ArrowLeft size={19} />{uiT("Volver")}</button>
 
             <motion.div
                 className="at-hero"
@@ -260,21 +259,16 @@ export default function AcademicTasks({
                 />
 
                 <span className="at-hero-label">
-                    <Sparkles size={14} />
-                    ORGANIZA TUS METAS
-                </span>
+                    <Sparkles size={14} />{uiT("ORGANIZA TUS METAS")}</span>
 
-                <h2>Mis actividades</h2>
+                <h2>{uiT("Mis actividades")}</h2>
 
-                <p>
-                    Cada tarea completada es un paso
-                    más hacia tu futuro.
-                </p>
+                <p>{uiT("Cada tarea completada es un paso más hacia tu futuro.")}</p>
 
                 <small>{cycle.name}</small>
 
                 <div className="at-progress-heading">
-                    <span>Progreso académico</span>
+                    <span>{uiT("Progreso académico")}</span>
                     <strong>{progress}%</strong>
                 </div>
 
@@ -290,19 +284,19 @@ export default function AcademicTasks({
                 <div>
                     <ClipboardList size={22} />
                     <strong>{pending}</strong>
-                    <small>Pendientes</small>
+                    <small>{uiT("Pendientes")}</small>
                 </div>
 
                 <div>
                     <CheckCircle2 size={22} />
                     <strong>{completed}</strong>
-                    <small>Completadas</small>
+                    <small>{uiT("Completadas")}</small>
                 </div>
 
                 <div>
                     <Clock size={22} />
                     <strong>{overdue}</strong>
-                    <small>Vencidas</small>
+                    <small>{uiT("Vencidas")}</small>
                 </div>
             </div>
 
@@ -311,22 +305,17 @@ export default function AcademicTasks({
                 disabled={!courses.length || busy}
                 onClick={() => openForm()}
             >
-                <Plus size={20} />
-                Nueva actividad
-            </button>
+                <Plus size={20} />{uiT("Nueva actividad")}</button>
 
             {!courses.length && (
-                <p className="form-hint">
-                    Registra un curso para comenzar
-                    a crear actividades académicas.
-                </p>
+                <p className="form-hint">{uiT("Registra un curso para comenzar a crear actividades académicas.")}</p>
             )}
 
             <div className="at-search">
                 <Search size={19} />
 
                 <input
-                    placeholder="Buscar actividades..."
+                    placeholder={uiT("Buscar actividades...")}
                     value={search}
                     onChange={e => setSearch(e.target.value)}
                 />
@@ -358,7 +347,7 @@ export default function AcademicTasks({
                         setTypeFilter(e.target.value)
                     }
                 >
-                    <option value="all">Todos los tipos</option>
+                    <option value="all">{uiT("Todos los tipos")}</option>
 
                     {academicTaskTypes.map(type => (
                         <option key={type.id} value={type.id}>
@@ -373,7 +362,7 @@ export default function AcademicTasks({
                         setCourseFilter(e.target.value)
                     }
                 >
-                    <option value="all">Todos los cursos</option>
+                    <option value="all">{uiT("Todos los cursos")}</option>
 
                     {courses.map(course => (
                         <option key={course.id} value={course.id}>
@@ -391,12 +380,12 @@ export default function AcademicTasks({
                 <div className="at-empty">
                     <ClipboardList size={42} />
 
-                    <h3>No hay actividades</h3>
+                    <h3>{uiT("No hay actividades")}</h3>
 
                     <p>
                         {tasks.length
-                            ? 'No encontramos resultados.'
-                            : 'Organiza tus próximas entregas y exámenes.'}
+                            ? uiT('No encontramos resultados.')
+                            : uiT('Organiza tus próximas entregas y exámenes.')}
                     </p>
                 </div>
             ) : (
@@ -430,7 +419,7 @@ export default function AcademicTasks({
                                 >
                                     <div className="at-card-top">
                                         <span className="at-type-tag">
-                                            {type?.label || 'Actividad'}
+                                            {type?.label || uiT('Actividad')}
                                         </span>
 
                                         <span className={`at-status ${done
@@ -440,10 +429,10 @@ export default function AcademicTasks({
                                                 : ''
                                             }`}>
                                             {done
-                                                ? 'Completada'
+                                                ? uiT('Completada')
                                                 : isOverdue(task)
-                                                    ? 'Vencida'
-                                                    : 'Pendiente'}
+                                                    ? uiT('Vencida')
+                                                    : uiT('Pendiente')}
                                         </span>
                                     </div>
 
@@ -451,7 +440,7 @@ export default function AcademicTasks({
 
                                     <div className="at-course-name">
                                         <BookOpen size={15} />
-                                        {course?.name || 'Curso'}
+                                        {course?.name || uiT('Curso')}
                                     </div>
 
                                     {task.description && (
@@ -468,7 +457,7 @@ export default function AcademicTasks({
 
                                         <span>
                                             <Clock size={15} />
-                                            {task.dueTime || 'Todo el día'}
+                                            {task.dueTime || uiT('Todo el día')}
                                         </span>
 
                                         <span>
@@ -478,9 +467,7 @@ export default function AcademicTasks({
                                     </div>
 
                                     <div className="at-linked">
-                                        <CalendarDays size={14} />
-                                        Vinculada con mi agenda
-                                    </div>
+                                        <CalendarDays size={14} />{uiT("Vinculada con mi agenda")}</div>
 
                                     <div className="at-card-actions">
                                         <button
@@ -492,11 +479,11 @@ export default function AcademicTasks({
                                                 ? <RotateCcw size={17} />
                                                 : <CheckCircle2 size={17} />}
 
-                                            {done ? 'Reabrir' : 'Completar'}
+                                            {done ? uiT('Reabrir') : uiT('Completar')}
                                         </button>
 
                                         <button
-                                            aria-label="Editar actividad"
+                                            aria-label={uiT("Editar actividad")}
                                             disabled={busy}
                                             onClick={() => openForm(task)}
                                         >
@@ -505,7 +492,7 @@ export default function AcademicTasks({
 
                                         <button
                                             className="at-delete-button"
-                                            aria-label="Eliminar actividad"
+                                            aria-label={uiT("Eliminar actividad")}
                                             disabled={busy}
                                             onClick={() => setDeleting(task)}
                                         >
@@ -538,28 +525,22 @@ export default function AcademicTasks({
                                 <Trash2 size={30} />
                             </div>
 
-                            <h3>¿Eliminar actividad?</h3>
+                            <h3>{uiT("¿Eliminar actividad?")}</h3>
 
-                            <p>
-                                Se eliminará «{deleting.title}»
-                                de tus estudios y de tu agenda,
-                                junto con sus recordatorios.
-                            </p>
+                            <p>{uiT("Se eliminará «")}{deleting.title}{uiT("» de tus estudios y de tu agenda, junto con sus recordatorios.")}</p>
 
                             <div className="uf-dialog-actions">
                                 <button
                                     disabled={busy}
                                     onClick={() => setDeleting(null)}
-                                >
-                                    Cancelar
-                                </button>
+                                >{uiT("Cancelar")}</button>
 
                                 <button
                                     className="uni-confirm-delete"
                                     disabled={busy}
                                     onClick={handleDelete}
                                 >
-                                    {busy ? 'Eliminando...' : 'Eliminar'}
+                                    {busy ? uiT('Eliminando...') : uiT('Eliminar')}
                                 </button>
                             </div>
                         </motion.div>

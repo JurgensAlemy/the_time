@@ -1,3 +1,4 @@
+import { uiT, uiLocale } from "../services/i18n";
 import { useEffect, useRef, useState } from 'react';
 
 import {
@@ -288,7 +289,7 @@ export default function CoupleLink({
             return '';
         }
 
-        return date.toLocaleString('es-PE', {
+        return date.toLocaleString(uiLocale(), {
             day: 'numeric',
             month: 'long',
             year: 'numeric',
@@ -304,20 +305,15 @@ export default function CoupleLink({
                 <Heart size={32} />
             </div>
 
-            <h2>Conecta con tu persona especial</h2>
+            <h2>{uiT("Conecta con tu persona especial")}</h2>
 
-            <p>
-                Crea un espacio para compartir momentos,
-                deseos, fechas especiales y cartas.
-            </p>
+            <p>{uiT("Crea un espacio para compartir momentos, deseos, fechas especiales y cartas.")}</p>
 
             {loading ? (
                 <div className="couple-link-loading">
                     <RefreshCw size={20} />
 
-                    <span>
-                        Comprobando vinculación...
-                    </span>
+                    <span>{uiT("Comprobando vinculación...")}</span>
                 </div>
 
             ) : error ? (
@@ -328,25 +324,18 @@ export default function CoupleLink({
                         type="button"
                         onClick={onRefresh}
                     >
-                        <RefreshCw size={16} />
-                        Reintentar
-                    </button>
+                        <RefreshCw size={16} />{uiT("Reintentar")}</button>
                 </div>
 
             ) : unavailable ? (
                 <div className="couple-link-error">
-                    <p>
-                        Tu vinculación no está disponible
-                        en este momento.
-                    </p>
+                    <p>{uiT("Tu vinculación no está disponible en este momento.")}</p>
 
                     <button
                         type="button"
                         onClick={onRefresh}
                     >
-                        <RefreshCw size={16} />
-                        Comprobar nuevamente
-                    </button>
+                        <RefreshCw size={16} />{uiT("Comprobar nuevamente")}</button>
                 </div>
 
             ) : invitation ? (
@@ -354,19 +343,14 @@ export default function CoupleLink({
                     <div className="couple-link-status">
                         <Link2 size={20} />
 
-                        <span>
-                            Tienes una invitación pendiente
-                        </span>
+                        <span>{uiT("Tienes una invitación pendiente")}</span>
                     </div>
 
                     <div className="couple-invitation-card">
 
-                        <h3>Tu código de invitación</h3>
+                        <h3>{uiT("Tu código de invitación")}</h3>
 
-                        <p>
-                            Comparte este código únicamente
-                            con tu persona especial.
-                        </p>
+                        <p>{uiT("Comparte este código únicamente con tu persona especial.")}</p>
 
                         <div
                             className="couple-invitation-code"
@@ -390,15 +374,14 @@ export default function CoupleLink({
                             )}
 
                             {copied
-                                ? 'Código copiado'
-                                : 'Copiar código'}
+                                ? uiT('Código copiado')
+                                : uiT('Copiar código')}
                         </button>
 
                         <div className="couple-invitation-expiration">
                             <Clock size={15} />
 
-                            <span>
-                                Válido hasta el{' '}
+                            <span>{uiT("Válido hasta el")}{' '}
                                 {formatExpiration(
                                     invitation.expires_at
                                 )}
@@ -410,13 +393,9 @@ export default function CoupleLink({
                     {showCancel ? (
                         <div className="couple-cancel-confirm">
 
-                            <h3>¿Cancelar invitación?</h3>
+                            <h3>{uiT("¿Cancelar invitación?")}</h3>
 
-                            <p>
-                                El código dejará de ser válido.
-                                Podrás crear otra invitación
-                                cuando quieras.
-                            </p>
+                            <p>{uiT("El código dejará de ser válido. Podrás crear otra invitación cuando quieras.")}</p>
 
                             <button
                                 type="button"
@@ -424,8 +403,8 @@ export default function CoupleLink({
                                 onClick={handleCancelInvitation}
                             >
                                 {busy
-                                    ? 'Cancelando...'
-                                    : 'Sí, cancelar'}
+                                    ? uiT('Cancelando...')
+                                    : uiT('Sí, cancelar')}
                             </button>
 
                             <button
@@ -434,9 +413,7 @@ export default function CoupleLink({
                                 onClick={() =>
                                     setShowCancel(false)
                                 }
-                            >
-                                Conservar invitación
-                            </button>
+                            >{uiT("Conservar invitación")}</button>
 
                         </div>
                     ) : (
@@ -445,9 +422,7 @@ export default function CoupleLink({
                             disabled={busy || joinBusy}
                             onClick={() => setShowCancel(true)}
                         >
-                            <X size={16} />
-                            Cancelar invitación
-                        </button>
+                            <X size={16} />{uiT("Cancelar invitación")}</button>
                     )}
 
                     <button
@@ -460,9 +435,7 @@ export default function CoupleLink({
                             onRefresh();
                         }}
                     >
-                        <RefreshCw size={16} />
-                        Actualizar estado
-                    </button>
+                        <RefreshCw size={16} />{uiT("Actualizar estado")}</button>
                 </>
 
             ) : (
@@ -470,9 +443,7 @@ export default function CoupleLink({
                     <div className="couple-link-status">
                         <Link2 size={20} />
 
-                        <span>
-                            Todavía no tienes una pareja vinculada
-                        </span>
+                        <span>{uiT("Todavía no tienes una pareja vinculada")}</span>
                     </div>
 
                     <button
@@ -487,8 +458,8 @@ export default function CoupleLink({
                         )}
 
                         {busy
-                            ? 'Creando invitación...'
-                            : 'Crear invitación'}
+                            ? uiT('Creando invitación...')
+                            : uiT('Crear invitación')}
                     </button>
                 </>
             )}
@@ -507,18 +478,13 @@ export default function CoupleLink({
                                 setShowJoin(true);
                             }}
                         >
-                            <Link2 size={18} />
-                            Ingresar código de invitación
-                        </button>
+                            <Link2 size={18} />{uiT("Ingresar código de invitación")}</button>
                     ) : (
                         <div className="couple-join-card">
 
-                            <h3>Únete a tu persona especial</h3>
+                            <h3>{uiT("Únete a tu persona especial")}</h3>
 
-                            <p>
-                                Ingresa el código que te compartió
-                                tu persona especial.
-                            </p>
+                            <p>{uiT("Ingresa el código que te compartió tu persona especial.")}</p>
 
                             <form
                                 className="couple-join-form"
@@ -526,7 +492,7 @@ export default function CoupleLink({
                             >
                                 <input
                                     type="text"
-                                    placeholder="Pega el código aquí"
+                                    placeholder={uiT("Pega el código aquí")}
                                     value={joinCode}
                                     maxLength={36}
                                     autoComplete="off"
@@ -550,8 +516,8 @@ export default function CoupleLink({
                                     <RefreshCw size={16} />
 
                                     {joinBusy
-                                        ? 'Comprobando...'
-                                        : 'Comprobar invitación'}
+                                        ? uiT('Comprobando...')
+                                        : uiT('Comprobar invitación')}
                                 </button>
                             </form>
 
@@ -582,15 +548,9 @@ export default function CoupleLink({
                                         {invitationPreview.display_name}
                                     </h3>
 
-                                    <p>
-                                        Quiere compartir un espacio contigo.
-                                    </p>
+                                    <p>{uiT("Quiere compartir un espacio contigo.")}</p>
 
-                                    <p className="couple-join-notice">
-                                        Al aceptar, ambas cuentas quedarán vinculadas.
-                                        Tus momentos, deseos, fechas y cartas personales
-                                        no se compartirán automáticamente.
-                                    </p>
+                                    <p className="couple-join-notice">{uiT("Al aceptar, ambas cuentas quedarán vinculadas. Tus momentos, deseos, fechas y cartas personales no se compartirán automáticamente.")}</p>
 
                                     <button
                                         type="button"
@@ -604,15 +564,14 @@ export default function CoupleLink({
                                         )}
 
                                         {joinBusy
-                                            ? 'Procesando...'
-                                            : 'Aceptar y vincularnos'}
+                                            ? uiT('Procesando...')
+                                            : uiT('Aceptar y vincularnos')}
                                     </button>
 
                                     <div className="couple-invitation-expiration">
                                         <Clock size={15} />
 
-                                        <span>
-                                            Válido hasta el{' '}
+                                        <span>{uiT("Válido hasta el")}{' '}
                                             {formatExpiration(
                                                 invitationPreview.expires_at
                                             )}
@@ -628,9 +587,7 @@ export default function CoupleLink({
                                 disabled={busy || joinBusy}
                                 onClick={closeJoinInvitation}
                             >
-                                <X size={16} />
-                                Cerrar
-                            </button>
+                                <X size={16} />{uiT("Cerrar")}</button>
 
                         </div>
                     )}
@@ -647,10 +604,7 @@ export default function CoupleLink({
                 </div>
             )}
 
-            <div className="couple-link-privacy">
-                Tu información personal seguirá siendo privada.
-                Solo compartirás aquello que decidas.
-            </div>
+            <div className="couple-link-privacy">{uiT("Tu información personal seguirá siendo privada. Solo compartirás aquello que decidas.")}</div>
 
         </section>
     );

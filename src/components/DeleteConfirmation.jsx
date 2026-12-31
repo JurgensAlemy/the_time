@@ -1,3 +1,4 @@
+import { uiT, uiLocale } from "../services/i18n";
 import { motion } from 'motion/react';
 import { Trash2 } from 'lucide-react';
 import { useState } from 'react';
@@ -40,31 +41,28 @@ export default function DeleteConfirmation({
                 onClick={e => e.stopPropagation()}
                 role="alertdialog"
                 aria-modal="true"
-                aria-label="Eliminar actividad"
+                aria-label={uiT("Eliminar actividad")}
             >
                 <div className="delete-modal-icon">
                     <Trash2 size={28} />
                 </div>
 
-                <h2>¿Eliminar actividad?</h2>
+                <h2>{uiT("¿Eliminar actividad?")}</h2>
 
-                <p>
-                    Esta actividad y sus recordatorios serán
-                    eliminados permanentemente.
-                </p>
+                <p>{uiT("Esta actividad y sus recordatorios serán eliminados permanentemente.")}</p>
 
                 <div className="delete-event-preview">
-                    <span>ACTIVIDAD SELECCIONADA</span>
+                    <span>{uiT("ACTIVIDAD SELECCIONADA")}</span>
                     <strong>{event.title}</strong>
                     <small>
                         {new Date(
                             `${event.date}T12:00:00`
-                        ).toLocaleDateString('es-PE', {
+                        ).toLocaleDateString(uiLocale(), {
                             day: 'numeric',
                             month: 'long'
                         })}
                         {' · '}
-                        {event.time || 'Todo el día'}
+                        {event.time || uiT('Todo el día')}
                         {event.endTime && ` - ${event.endTime}`}
                     </small>
                 </div>
@@ -74,18 +72,18 @@ export default function DeleteConfirmation({
                         {[
                             {
                                 value: 'single',
-                                title: 'Solo esta actividad',
-                                description: 'Conservar las demás repeticiones.'
+                                title: uiT('Solo esta actividad'),
+                                description: uiT('Conservar las demás repeticiones.')
                             },
                             {
                                 value: 'future',
-                                title: 'Esta y las siguientes',
-                                description: 'Conservar las actividades anteriores.'
+                                title: uiT('Esta y las siguientes'),
+                                description: uiT('Conservar las actividades anteriores.')
                             },
                             {
                                 value: 'all',
-                                title: 'Toda la serie',
-                                description: 'Eliminar todas las repeticiones.'
+                                title: uiT('Toda la serie'),
+                                description: uiT('Eliminar todas las repeticiones.')
                             }
                         ].map(option => (
                             <button
@@ -113,18 +111,14 @@ export default function DeleteConfirmation({
                         className="delete-cancel-button"
                         onClick={onCancel}
                         disabled={deleting}
-                    >
-                        Cancelar
-                    </button>
+                    >{uiT("Cancelar")}</button>
 
                     <button
                         className="delete-confirm-button"
                         onClick={handleConfirm}
                         disabled={deleting}
                     >
-                        <Trash2 size={17} />
-                        Eliminar
-                    </button>
+                        <Trash2 size={17} />{uiT("Eliminar")}</button>
                 </div>
             </motion.section>
         </div>

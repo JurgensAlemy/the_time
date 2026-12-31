@@ -29,7 +29,10 @@ import java.util.concurrent.atomic.AtomicBoolean;
  */
 final class JKSpanishStreaming {
     static final String BACKEND = "zipformer-es";
-    private static final String ASSETS = "jk-asr/es/";
+    static String language(String value){ return "en".equals(value)?"en":"es"; }
+    static String backend(String lang){ return "zipformer-"+language(lang); }
+    private static String assets(String lang){ return "jk-asr/"+language(lang)+"/"; }
+    private final String language;
     private static final int SAMPLE_RATE = 16000;
     private static final int MAX_CHARS = 1500;
     private static final long MAX_MS = 300000L;
@@ -47,6 +50,7 @@ final class JKSpanishStreaming {
     private static final AtomicBoolean warmQueued=new AtomicBoolean();
     private static volatile boolean keepWanted;
     private static OnlineRecognizer cached;
+    private static String cachedLanguage;
     private static boolean borrowed;
     private static long cacheEpoch;
     private final long startedAt=SystemClock.elapsedRealtime();
@@ -59,14 +63,15 @@ final class JKSpanishStreaming {
         manager.getMemoryInfo(info);
         return !info.lowMemory && info.availMem>=minMB*1024L*1024L;
     }
-    private static OnlineRecognizer createRecognizer(Context context){
+    private static OnlineRecognizer createRecognizer(Context context,String lang){
+        final String assetPath=assets(lang);
         OnlineTransducerModelConfig transducer=new OnlineTransducerModelConfig();
-        transducer.setEncoder(ASSETS+"encoder.onnx");
-        transducer.setDecoder(ASSETS+"decoder.onnx");
-        transducer.setJoiner(ASSETS+"joiner.onnx");
+        transducer.setEncoder(assetPath+"encoder.onnx");
+        transducer.setDecoder(assetPath+"decoder.onnx");
+        transducer.setJoiner(assetPath+"joiner.onnx");
         OnlineModelConfig models=new OnlineModelConfig();
         models.setTransducer(transducer);
-        models.setTokens(ASSETS+"tokens.txt");
+        models.setTokens(assetPath+"tokens.txt");
         models.setNumThreads(Math.min(3,Math.max(2,Runtime.getRuntime().availableProcessors()/2)));
         models.setDebug(false);
         OnlineRecognizerConfig config=new OnlineRecognizerConfig();
@@ -77,7 +82,7 @@ final class JKSpanishStreaming {
     private static void evictLocked(){
         if(cached!=null&&!borrowed){
             try{cached.release();}catch(Exception|LinkageError ex){Log.w("JKVoicePerf","Error al liberar ASR");}
-            cached=null;cacheEpoch++;
+            cached=null;cachedLanguage=null;cacheEpoch++;
         }
     }
     // Mientras el asistente siga visible, conserva el reconocedor hasta cinco
@@ -98,16 +103,20 @@ final class JKSpanishStreaming {
             }
         },30,TimeUnit.SECONDS);
     }
-    static void warmUp(Context context){
+    static void warmUp(Context context){ warmUp(context,"es"); }
+    static void warmUp(Context context,String lang){
+        final String requested=language(lang);
         keepWanted=true;
         if(!warmQueued.compareAndSet(false,true))return;
         final Context c=context.getApplicationContext();
         CACHE_WORKER.execute(()->{
             try{
                 synchronized(CACHE_LOCK){
-                    if(!keepWanted||borrowed||cached!=null||!hasMemory(c,750))return;
+                    if(!keepWanted||borrowed||!hasMemory(c,750))return;
+                    if(cached!=null&&!requested.equals(cachedLanguage))evictLocked();
+                    if(cached!=null)return;
                     long start=SystemClock.elapsedRealtime();
-                    cached=createRecognizer(c);
+                    cached=createRecognizer(c,requested);cachedLanguage=requested;
                     Log.i("JKVoicePerf","warm_ms="+(SystemClock.elapsedRealtime()-start));
                     if(!keepWanted||!hasMemory(c,450))evictLocked();else scheduleIdleLocked(c);
                 }
@@ -123,8 +132,9 @@ final class JKSpanishStreaming {
         synchronized(CACHE_LOCK){
             if(borrowed)throw new IllegalStateException("Ya existe un dictado en curso.");
             long start=SystemClock.elapsedRealtime();
+            if(cached!=null&&!language.equals(cachedLanguage))evictLocked();
             boolean hit=cached!=null;
-            if(cached==null)cached=createRecognizer(context);
+            if(cached==null){cached=createRecognizer(context,language);cachedLanguage=language;}
             borrowed=true;
             cacheEpoch++;
             Log.i("JKVoicePerf","cache_hit="+hit+" acquire_ms="+(SystemClock.elapsedRealtime()-start));
@@ -152,14 +162,17 @@ final class JKSpanishStreaming {
         void onFinished(String text, boolean cancelled, boolean review, String error);
     }
 
-    JKSpanishStreaming(Context context, Listener listener) {
+    JKSpanishStreaming(Context context, Listener listener) { this(context,"es",listener); }
+    JKSpanishStreaming(Context context,String lang,Listener listener) {
         this.context = context.getApplicationContext();
         this.listener = listener;
+        this.language = language(lang);
     }
 
-    static boolean assetsAvailable(Context context) {
+    static boolean assetsAvailable(Context context){ return assetsAvailable(context,"es"); }
+    static boolean assetsAvailable(Context context,String lang) {
         for (String file : new String[] { "encoder.onnx", "decoder.onnx", "joiner.onnx", "tokens.txt" }) {
-            try (InputStream in = context.getAssets().open(ASSETS + file)) {
+            try (InputStream in = context.getAssets().open(assets(lang) + file)) {
                 if (in.read() < 0)
                     return false;
             } catch (Exception ex) {
@@ -171,7 +184,7 @@ final class JKSpanishStreaming {
 
     void start() {
         keepWanted=true;
-        new Thread(this::run, "JK-Spanish-ASR").start();
+        new Thread(this::run, "JK-ASR-"+language).start();
     }
 
     void stop() {
@@ -429,7 +442,7 @@ final class JKSpanishStreaming {
             result = lastPartial;
             review = !result.isEmpty();
             if (!review)
-                error = "No pude usar el reconocedor español: " + ex.getMessage()
+                error = ("en".equals(language)?"Could not use the English recognizer: ":"No pude usar el reconocedor español: ") + ex.getMessage()
                         + ". Puedes usar el reconocedor Android.";
         } finally {
             stopping = true;

@@ -1,3 +1,4 @@
+import { uiT } from "../services/i18n";
 import { motion, useReducedMotion } from 'motion/react';
 
 import {
@@ -75,7 +76,7 @@ export default function CoupleCelebration({
             className="cc-overlay"
             role="dialog"
             aria-modal="true"
-            aria-label="Celebración de vinculación"
+            aria-label={uiT("Celebración de vinculación")}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -133,7 +134,7 @@ export default function CoupleCelebration({
                 type="button"
                 className="cc-close"
                 onClick={onClose}
-                aria-label="Cerrar celebración"
+                aria-label={uiT("Cerrar celebración")}
             >
                 <X size={24} />
             </button>
@@ -154,9 +155,7 @@ export default function CoupleCelebration({
                     className="cc-label"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
-                >
-                    EL COMIENZO DE ALGO ESPECIAL
-                </motion.span>
+                >{uiT("EL COMIENZO DE ALGO ESPECIAL")}</motion.span>
 
                 <div className="cc-stage">
 
@@ -313,9 +312,7 @@ export default function CoupleCelebration({
                     transition={{
                         delay: reducedMotion ? 0 : 2
                     }}
-                >
-                    ¡Ahora están juntos!
-                </motion.h1>
+                >{uiT("¡Ahora están juntos!")}</motion.h1>
 
                 <motion.p
                     className="cc-message"
@@ -324,10 +321,7 @@ export default function CoupleCelebration({
                     transition={{
                         delay: reducedMotion ? 0 : 2.3
                     }}
-                >
-                    Hoy comienza un nuevo capítulo
-                    de su historia.
-                </motion.p>
+                >{uiT("Hoy comienza un nuevo capítulo de su historia.")}</motion.p>
 
                 <motion.p
                     className="cc-dedication"
@@ -336,11 +330,7 @@ export default function CoupleCelebration({
                     transition={{
                         delay: reducedMotion ? 0 : 2.6
                     }}
-                >
-                    Un lugar para guardar sus recuerdos,
-                    compartir sus sueños y disfrutar
-                    cada pequeño momento juntos.
-                </motion.p>
+                >{uiT("Un lugar para guardar sus recuerdos, compartir sus sueños y disfrutar cada pequeño momento juntos.")}</motion.p>
 
                 <motion.div
                     className="cc-actions"
@@ -358,10 +348,7 @@ export default function CoupleCelebration({
                         <Heart
                             size={18}
                             fill="currentColor"
-                        />
-
-                        Descubrir nuestro espacio
-                    </button>
+                        />{uiT("Descubrir nuestro espacio")}</button>
 
                     {soundEnabled && (
                         <button
@@ -371,16 +358,11 @@ export default function CoupleCelebration({
                                 void playCelebrationSound()
                             }
                         >
-                            <Music size={16} />
-
-                            Reproducir melodía
-                        </button>
+                            <Music size={16} />{uiT("Reproducir melodía")}</button>
                     )}
                 </motion.div>
 
-                <span className="cc-footer">
-                    Con cariño, The Time.
-                </span>
+                <span className="cc-footer">{uiT("Con cariño, The Time.")}</span>
 
             </motion.div>
         </motion.div>

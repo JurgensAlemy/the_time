@@ -1,3 +1,4 @@
+import { uiT } from "../services/i18n";
 import {
     Layers,
     RefreshCw,
@@ -15,14 +16,9 @@ export default function ImportModeSelector({
         return (
             <div className="icf-card">
                 <h3>
-                    <ShieldCheck size={21} />
-                    Importación nueva
-                </h3>
+                    <ShieldCheck size={21} />{uiT("Importación nueva")}</h3>
 
-                <p>
-                    Este ciclo no contiene cursos ni horarios.
-                    Puedes importar tus datos directamente.
-                </p>
+                <p>{uiT("Este ciclo no contiene cursos ni horarios. Puedes importar tus datos directamente.")}</p>
             </div>
         );
     }
@@ -30,15 +26,9 @@ export default function ImportModeSelector({
     return (
         <div className="icf-card">
             <h3>
-                <Layers size={21} />
-                Método de importación
-            </h3>
+                <Layers size={21} />{uiT("Método de importación")}</h3>
 
-            <p>
-                Este ciclo ya contiene
-                {' '}{existingData.totalCourses} cursos y
-                {' '}{existingData.totalSchedules} horarios.
-            </p>
+            <p>{uiT("Este ciclo ya contiene")}{' '}{existingData.totalCourses}{uiT(" cursos y")}{' '}{existingData.totalSchedules}{uiT(" horarios.")}</p>
 
             <button
                 type="button"
@@ -49,14 +39,11 @@ export default function ImportModeSelector({
                 <Layers size={25} />
 
                 <div>
-                    <strong>Combinar horarios</strong>
+                    <strong>{uiT("Combinar horarios")}</strong>
 
-                    <small>Recomendado</small>
+                    <small>{uiT("Recomendado")}</small>
 
-                    <p>
-                        Conserva los datos existentes y agrega
-                        los nuevos sin duplicarlos.
-                    </p>
+                    <p>{uiT("Conserva los datos existentes y agrega los nuevos sin duplicarlos.")}</p>
                 </div>
 
                 {mode === 'merge' && (
@@ -73,12 +60,9 @@ export default function ImportModeSelector({
                 <RefreshCw size={25} />
 
                 <div>
-                    <strong>Reemplazar horarios</strong>
+                    <strong>{uiT("Reemplazar horarios")}</strong>
 
-                    <p>
-                        Sustituye los horarios anteriores
-                        por los del documento importado.
-                    </p>
+                    <p>{uiT("Sustituye los horarios anteriores por los del documento importado.")}</p>
                 </div>
 
                 {mode === 'replace' && (
@@ -90,23 +74,15 @@ export default function ImportModeSelector({
                 <div className="ims-warning">
                     <AlertTriangle size={21} />
 
-                    <p>
-                        Se eliminarán los
-                        {' '}{existingData.totalSchedules}
-                        {' '}horarios anteriores de este ciclo
-                        y sus recordatorios. Los cursos y
-                        actividades académicas se conservarán.
-                    </p>
+                    <p>{uiT("Se eliminarán los")}{' '}{existingData.totalSchedules}
+                        {' '}{uiT("horarios anteriores de este ciclo y sus recordatorios. Los cursos y actividades académicas se conservarán.")}</p>
                 </div>
             )}
 
             <div className="ims-protection">
                 <ShieldCheck size={18} />
 
-                <span>
-                    Tus demás ciclos y datos personales
-                    no serán modificados.
-                </span>
+                <span>{uiT("Tus demás ciclos y datos personales no serán modificados.")}</span>
             </div>
         </div>
     );

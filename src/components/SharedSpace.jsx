@@ -1,3 +1,4 @@
+import { uiT, uiLocale } from "../services/i18n";
 import {
     useCallback,
     useEffect,
@@ -479,7 +480,7 @@ export default function SharedSpace({
 
         if (Number.isNaN(date.getTime())) return '';
 
-        return date.toLocaleDateString('es-PE', {
+        return date.toLocaleDateString(uiLocale(), {
             day: 'numeric',
             month: 'long',
             year: 'numeric'
@@ -618,15 +619,15 @@ export default function SharedSpace({
                 <Heart size={26} />
 
                 <div>
-                    <h2>Nuestro espacio</h2>
-                    <p>Un lugar para los dos</p>
+                    <h2>{uiT("Nuestro espacio")}</h2>
+                    <p>{uiT("Un lugar para los dos")}</p>
                 </div>
             </header>
 
             {sessionLoading ? (
                 <div className="shared-space-loading">
                     <RefreshCw size={22} />
-                    <p>Comprobando tu cuenta...</p>
+                    <p>{uiT("Comprobando tu cuenta...")}</p>
                 </div>
             ) : sessionError ? (
                 <div className="shared-space-empty">
@@ -636,12 +637,9 @@ export default function SharedSpace({
                 <div className="shared-space-empty">
                     <Heart size={36} />
 
-                    <h3>Un espacio para compartir</h3>
+                    <h3>{uiT("Un espacio para compartir")}</h3>
 
-                    <p>
-                        Inicia sesión desde Mi cuenta
-                        para vincularte con tu persona especial.
-                    </p>
+                    <p>{uiT("Inicia sesión desde Mi cuenta para vincularte con tu persona especial.")}</p>
                 </div>
             ) : networkConnected === false ? (
 
@@ -667,9 +665,7 @@ export default function SharedSpace({
                     <div className="shared-space-connected">
 
                         <div className="shared-connected-status">
-                            <span className="shared-connected-dot" />
-                            Vinculación activa
-                        </div>
+                            <span className="shared-connected-dot" />{uiT("Vinculación activa")}</div>
 
                         <div className="shared-couple-avatars">
 
@@ -688,7 +684,7 @@ export default function SharedSpace({
 
                                 <strong>{ownName}</strong>
 
-                                <small>Tú</small>
+                                <small>{uiT("Tú")}</small>
 
                             </div>
 
@@ -717,24 +713,22 @@ export default function SharedSpace({
 
                                 <strong>{partnerName}</strong>
 
-                                <small>Tu persona especial</small>
+                                <small>{uiT("Tu persona especial")}</small>
 
                             </div>
 
                         </div>
 
                         <div className="shared-connected-heading">
-                            <h3>Nuestra historia, juntos</h3>
+                            <h3>{uiT("Nuestra historia, juntos")}</h3>
 
-                            <p>
-                                Tú y <strong>{partnerName}</strong>
-                                {' '}ahora tienen un espacio para los dos.
-                            </p>
+                            <p>{uiT("Tú y ")}<strong>{partnerName}</strong>
+                                {' '}{uiT("ahora tienen un espacio para los dos.")}</p>
                         </div>
 
                         {coupleStatus.created_at && (
                             <div className="shared-connected-date">
-                                <span>Conectados desde</span>
+                                <span>{uiT("Conectados desde")}</span>
 
                                 <strong>
                                     {formatLinkedDate(coupleStatus.created_at)}
@@ -742,25 +736,18 @@ export default function SharedSpace({
                             </div>
                         )}
 
-                        <div className="shared-connected-message">
-                            Cada momento compartido será una nueva
-                            página de su historia.
-                        </div>
+                        <div className="shared-connected-message">{uiT("Cada momento compartido será una nueva página de su historia.")}</div>
 
                         {backgroundError && (
                             <div
                                 className="shared-connection-warning"
                                 role="status"
                             >
-                                <strong>Estado sin actualizar</strong>
+                                <strong>{uiT("Estado sin actualizar")}</strong>
 
                                 <p>{backgroundError}</p>
 
-                                <small>
-                                    Estás viendo el último estado consultado.
-                                    Se actualizará automáticamente cuando
-                                    sea posible.
-                                </small>
+                                <small>{uiT("Estás viendo el último estado consultado. Se actualizará automáticamente cuando sea posible.")}</small>
                             </div>
                         )}
 
@@ -769,9 +756,7 @@ export default function SharedSpace({
                             onClick={refreshStatus}
                             disabled={showUnlink || unlinkBusy || Boolean(backgroundError)}
                         >
-                            <RefreshCw size={16} />
-                            Actualizar estado
-                        </button>
+                            <RefreshCw size={16} />{uiT("Actualizar estado")}</button>
 
                         <div className="shared-unlink-section">
 
@@ -782,9 +767,7 @@ export default function SharedSpace({
                                     disabled={unlinkBusy || Boolean(backgroundError)}
                                     onClick={openUnlinkConfirmation}
                                 >
-                                    <Unlink size={15} />
-                                    Finalizar vinculación
-                                </button>
+                                    <Unlink size={15} />{uiT("Finalizar vinculación")}</button>
                             ) : (
                                 <div className="shared-unlink-confirm">
 
@@ -792,33 +775,19 @@ export default function SharedSpace({
                                         <AlertTriangle size={26} />
                                     </div>
 
-                                    <h3>¿Finalizar la vinculación?</h3>
+                                    <h3>{uiT("¿Finalizar la vinculación?")}</h3>
 
-                                    <p>
-                                        Tú y <strong>{partnerName}</strong> dejarán
-                                        de estar vinculados en Nuestro espacio.
-                                    </p>
+                                    <p>{uiT("Tú y ")}<strong>{partnerName}</strong>{uiT(" dejarán de estar vinculados en Nuestro espacio.")}</p>
 
                                     <div className="shared-unlink-notice">
-                                        <p>
-                                            Tu información personal permanecerá intacta.
-                                        </p>
+                                        <p>{uiT("Tu información personal permanecerá intacta.")}</p>
 
-                                        <p>
-                                            Los recuerdos compartidos ya descargados
-                                            se conservarán como historial de solo lectura.
-                                        </p>
+                                        <p>{uiT("Los recuerdos compartidos ya descargados se conservarán como historial de solo lectura.")}</p>
 
-                                        <p>
-                                            Los cambios pendientes de sincronización
-                                            de esta vinculación serán descartados.
-                                        </p>
+                                        <p>{uiT("Los cambios pendientes de sincronización de esta vinculación serán descartados.")}</p>
                                     </div>
 
-                                    <p>
-                                        Si desean volver a conectarse, deberán
-                                        crear una nueva invitación.
-                                    </p>
+                                    <p>{uiT("Si desean volver a conectarse, deberán crear una nueva invitación.")}</p>
 
                                     {unlinkError && (
                                         <div
@@ -834,9 +803,7 @@ export default function SharedSpace({
                                         className="shared-unlink-keep"
                                         disabled={unlinkBusy}
                                         onClick={closeUnlinkConfirmation}
-                                    >
-                                        Conservar vinculación
-                                    </button>
+                                    >{uiT("Conservar vinculación")}</button>
 
                                     <button
                                         type="button"
@@ -851,8 +818,8 @@ export default function SharedSpace({
                                         )}
 
                                         {unlinkBusy
-                                            ? 'Finalizando...'
-                                            : 'Sí, finalizar vinculación'}
+                                            ? uiT('Finalizando...')
+                                            : uiT('Sí, finalizar vinculación')}
                                     </button>
 
                                 </div>

@@ -1,3 +1,4 @@
+import { uiT, uiLocale } from "../services/i18n";
 import { useState, useEffect } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { motion } from 'motion/react';
@@ -38,74 +39,74 @@ import { Capacitor } from '@capacitor/core';
 import '../styles/notification-center.css';
 
 const filters = [
-    { id: 'all', label: 'Recibidas' },
-    { id: 'unread', label: 'Sin leer' },
-    { id: 'scheduled', label: 'Próximas' },
-    { id: 'shared', label: 'Compartidas' },
-    { id: 'history', label: 'Historial' }
+    { id: 'all', label: uiT('Recibidas') },
+    { id: 'unread', label: uiT('Sin leer') },
+    { id: 'scheduled', label: uiT('Próximas') },
+    { id: 'shared', label: uiT('Compartidas') },
+    { id: 'history', label: uiT('Historial') }
 ];
 
 const types = {
     backupReminder: {
-        label: 'Copias de seguridad',
+        label: uiT('Copias de seguridad'),
         icon: ShieldCheck,
         color: '#34d399'
     },
     dailySummary: {
-        label: 'Resumen diario',
+        label: uiT('Resumen diario'),
         icon: Sunrise,
         color: '#fbbf24'
     },
     event: {
-        label: 'Agenda',
+        label: uiT('Agenda'),
         icon: CalendarDays,
         color: 'var(--accent)'
     },
     note: {
-        label: 'Notas',
+        label: uiT('Notas'),
         icon: StickyNote,
         color: '#fbbf24'
     },
     schedule: {
-        label: 'Mis estudios',
+        label: uiT('Mis estudios'),
         icon: GraduationCap,
         color: '#60a5fa'
     },
     specialDate: {
-        label: 'Fecha especial',
+        label: uiT('Fecha especial'),
         icon: Heart,
         color: 'var(--special-accent, #f472b6)'
     },
     anniversary: {
-        label: 'Aniversario',
+        label: uiT('Aniversario'),
         icon: Heart,
         color: 'var(--special-accent, #f472b6)'
     },
     letter: {
-        label: 'Carta',
+        label: uiT('Carta'),
         icon: Mail,
         color: 'var(--special-accent, #f472b6)'
     },
     sharedMoment: {
-        label: 'Recuerdo compartido',
+        label: uiT('Recuerdo compartido'),
         icon: Camera,
         color: '#f472b6'
     },
 
     sharedWish: {
-        label: 'Deseo compartido',
+        label: uiT('Deseo compartido'),
         icon: Gift,
         color: '#a78bfa'
     },
 
     sharedSpecialDate: {
-        label: 'Fecha compartida',
+        label: uiT('Fecha compartida'),
         icon: CalendarHeart,
         color: '#fbbf24'
     },
 
     sharedLetter: {
-        label: 'Carta compartida',
+        label: uiT('Carta compartida'),
         icon: Mail,
         color: '#fb7185'
     },
@@ -131,7 +132,7 @@ function formatDate(value) {
 
     if (Number.isNaN(date.getTime())) return '';
 
-    return date.toLocaleString('es-PE', {
+    return date.toLocaleString(uiLocale(), {
         day: 'numeric',
         month: 'short',
         year: 'numeric',
@@ -168,7 +169,7 @@ export default function NotificationCenter({
 
     async function handleTestNotification() {
         if (!Capacitor.isNativePlatform()) {
-            setMessage('Disponible en la aplicación de Android.');
+            setMessage(uiT('Disponible en la aplicación de Android.'));
             return;
         }
 
@@ -176,9 +177,9 @@ export default function NotificationCenter({
 
         try {
             await testNotification();
-            setMessage('Recibirás una notificación en 10 segundos.');
+            setMessage(uiT('Recibirás una notificación en 10 segundos.'));
         } catch (error) {
-            setMessage(error.message || 'No se pudo enviar la prueba.');
+            setMessage(error.message || uiT('No se pudo enviar la prueba.'));
         } finally {
             setTesting(false);
         }
@@ -189,10 +190,10 @@ export default function NotificationCenter({
             const deleted = await deleteNotification(id, accountId);
 
             if (deleted) {
-                setMessage('Notificación eliminada correctamente.');
+                setMessage(uiT('Notificación eliminada correctamente.'));
             }
         } catch (error) {
-            setMessage('No se pudo eliminar la notificación.');
+            setMessage(uiT('No se pudo eliminar la notificación.'));
         }
     }
 
@@ -200,9 +201,9 @@ export default function NotificationCenter({
         try {
             await clearNotificationHistory(accountId);
             setConfirmClear(false);
-            setMessage('Historial eliminado correctamente.');
+            setMessage(uiT('Historial eliminado correctamente.'));
         } catch (error) {
-            setMessage('No se pudo limpiar el historial.');
+            setMessage(uiT('No se pudo limpiar el historial.'));
         }
     }
 
@@ -271,16 +272,11 @@ export default function NotificationCenter({
                     <Bell size={28} />
                 </div>
 
-                <span className="nc-eyebrow">
-                    TU CENTRO DE AVISOS
-                </span>
+                <span className="nc-eyebrow">{uiT("TU CENTRO DE AVISOS")}</span>
 
-                <h2>Siempre al tanto.</h2>
+                <h2>{uiT("Siempre al tanto.")}</h2>
 
-                <p>
-                    Tus recordatorios y momentos importantes,
-                    en un solo lugar.
-                </p>
+                <p>{uiT("Tus recordatorios y momentos importantes, en un solo lugar.")}</p>
             </section>
 
             <div className="nc-stats">
@@ -290,7 +286,7 @@ export default function NotificationCenter({
                 >
                     <Bell size={22} />
                     <strong>{unreadCount}</strong>
-                    <span>Sin leer</span>
+                    <span>{uiT("Sin leer")}</span>
                 </button>
 
                 <button
@@ -299,7 +295,7 @@ export default function NotificationCenter({
                 >
                     <CalendarClock size={22} />
                     <strong>{scheduledCount}</strong>
-                    <span>Programadas</span>
+                    <span>{uiT("Programadas")}</span>
                 </button>
             </div>
 
@@ -333,14 +329,12 @@ export default function NotificationCenter({
                             markAllNotificationsAsRead(accountId)
                                 .catch(() =>
                                     setMessage(
-                                        'No se pudieron marcar todos los avisos.'
+                                        uiT('No se pudieron marcar todos los avisos.')
                                     )
                                 );
                         }}
                     >
-                        <CheckCheck size={17} />
-                        Leer todas
-                    </button>
+                        <CheckCheck size={17} />{uiT("Leer todas")}</button>
                 )}
             </div>
 
@@ -350,12 +344,9 @@ export default function NotificationCenter({
                         <BellOff size={32} />
                     </div>
 
-                    <h3>No hay notificaciones</h3>
+                    <h3>{uiT("No hay notificaciones")}</h3>
 
-                    <p>
-                        Los avisos aparecerán aquí cuando
-                        tengas recordatorios disponibles.
-                    </p>
+                    <p>{uiT("Los avisos aparecerán aquí cuando tengas recordatorios disponibles.")}</p>
                 </div>
             ) : (
                 <div className="nc-list">
@@ -426,8 +417,8 @@ export default function NotificationCenter({
                                         >
                                             {item.status === 'delivered'
                                                 ? item.read
-                                                    ? 'Leída'
-                                                    : 'Sin leer'
+                                                    ? uiT('Leída')
+                                                    : uiT('Sin leer')
                                                 : statuses[item.status]}
                                         </span>
                                     </div>
@@ -442,7 +433,7 @@ export default function NotificationCenter({
                                 {item.status !== 'scheduled' && (
                                     <button
                                         className="nc-delete"
-                                        aria-label="Eliminar del historial"
+                                        aria-label={uiT("Eliminar del historial")}
                                         onClick={() =>
                                             handleDeleteNotification(item.id)
                                         }
@@ -460,16 +451,14 @@ export default function NotificationCenter({
                 <button
                     className="nc-load-more"
                     onClick={() => setVisibleLimit(current => current + 10)}
-                >
-                    Ver más notificaciones
-                    <span>
-                        {visibleLimit} de {visibleNotifications.length}
+                >{uiT("Ver más notificaciones")}<span>
+                        {visibleLimit}{uiT(" de ")}{visibleNotifications.length}
                     </span>
                 </button>
             )}
 
             <section className="nc-tools">
-                <h3>Herramientas de notificaciones</h3>
+                <h3>{uiT("Herramientas de notificaciones")}</h3>
 
                 <button
                     className="nc-tool-button"
@@ -477,39 +466,30 @@ export default function NotificationCenter({
                     disabled={testing}
                 >
                     <Bell size={19} />
-                    {testing ? 'Programando...' : 'Probar notificación'}
+                    {testing ? uiT('Programando...') : uiT('Probar notificación')}
                 </button>
 
                 <button
                     className="nc-tool-button nc-tool-danger"
                     onClick={() => setConfirmClear(true)}
                 >
-                    <Trash2 size={19} />
-                    Limpiar historial
-                </button>
+                    <Trash2 size={19} />{uiT("Limpiar historial")}</button>
 
                 {confirmClear && (
                     <div className="nc-confirm">
-                        <h4>¿Limpiar el historial?</h4>
+                        <h4>{uiT("¿Limpiar el historial?")}</h4>
 
-                        <p>
-                            Se eliminarán los avisos del historial.
-                            Tus recordatorios programados se conservarán.
-                        </p>
+                        <p>{uiT("Se eliminarán los avisos del historial. Tus recordatorios programados se conservarán.")}</p>
 
                         <div className="nc-confirm-actions">
                             <button
                                 onClick={() => setConfirmClear(false)}
-                            >
-                                Cancelar
-                            </button>
+                            >{uiT("Cancelar")}</button>
 
                             <button
                                 className="nc-confirm-delete"
                                 onClick={handleClearHistory}
-                            >
-                                Eliminar
-                            </button>
+                            >{uiT("Eliminar")}</button>
                         </div>
                     </div>
                 )}
@@ -524,11 +504,7 @@ export default function NotificationCenter({
             <div className="nc-info">
                 <AlertCircle size={16} />
 
-                <p>
-                    Tus recordatorios se almacenan localmente.
-                    Algunas entregas pueden no ser confirmadas
-                    por Android.
-                </p>
+                <p>{uiT("Tus recordatorios se almacenan localmente. Algunas entregas pueden no ser confirmadas por Android.")}</p>
             </div>
 
         </div>

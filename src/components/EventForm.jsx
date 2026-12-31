@@ -1,3 +1,4 @@
+import { uiT, uiFmt } from "../services/i18n";
 
 import { useState } from 'react';
 import { motion } from 'motion/react';
@@ -15,15 +16,15 @@ import {
 } from '../services/recurrenceService';
 
 const reminderOptions = [
-  { value: 0, label: 'A la hora del evento' },
-  { value: 5, label: '5 minutos antes' },
-  { value: 15, label: '15 minutos antes' },
-  { value: 30, label: '30 minutos antes' },
-  { value: 60, label: '1 hora antes' },
-  { value: 120, label: '2 horas antes' },
-  { value: 1440, label: '1 día antes' },
-  { value: 2880, label: '2 días antes' },
-  { value: 10080, label: '1 semana antes' }
+  { value: 0, label: uiT('A la hora del evento') },
+  { value: 5, label: uiT('5 minutos antes') },
+  { value: 15, label: uiT('15 minutos antes') },
+  { value: 30, label: uiT('30 minutos antes') },
+  { value: 60, label: uiT('1 hora antes') },
+  { value: 120, label: uiT('2 horas antes') },
+  { value: 1440, label: uiT('1 día antes') },
+  { value: 2880, label: uiT('2 días antes') },
+  { value: 10080, label: uiT('1 semana antes') }
 ];
 
 export default function EventForm({
@@ -43,10 +44,10 @@ export default function EventForm({
 
   const categories = [
     { value: 'personal', label: 'Personal' },
-    { value: 'university', label: 'Estudios' },
+    { value: 'university', label: uiT('Estudios') },
     { value: 'dalia', label: profile?.specialPersonName || 'Persona especial' },
-    { value: 'work', label: 'Trabajo' },
-    { value: 'other', label: 'Otros' }
+    { value: 'work', label: uiT('Trabajo') },
+    { value: 'other', label: uiT('Otros') }
   ].filter(category =>
     category.value !== 'dalia' ||
     profile?.specialSectionEnabled ||
@@ -126,12 +127,12 @@ export default function EventForm({
     event.preventDefault();
 
     if (!form.title.trim() || !form.date) {
-      setError('Completa el asunto y la fecha.');
+      setError(uiT('Completa el asunto y la fecha.'));
       return;
     }
 
     if (form.endTime && (!form.time || form.endTime <= form.time)) {
-      setError('La hora final debe ser posterior a la inicial.');
+      setError(uiT('La hora final debe ser posterior a la inicial.'));
       return;
     }
 
@@ -178,7 +179,7 @@ export default function EventForm({
       await onConfirm(data, editScope);
 
     } catch (err) {
-      setError(err.message || 'No se pudo guardar la actividad.');
+      setError(err.message || uiT('No se pudo guardar la actividad.'));
     } finally {
       setSaving(false);
     }
@@ -193,39 +194,36 @@ export default function EventForm({
       >
         <div className="form-heading">
           <Check size={26} />
-          <h2>Confirmar actividad</h2>
-          <p>Revisa los datos antes de guardar.</p>
+          <h2>{uiT("Confirmar actividad")}</h2>
+          <p>{uiT("Revisa los datos antes de guardar.")}</p>
         </div>
 
         <div className="confirmation-details">
 
           {isRecurringEdit && (
             <div>
-              <span>Alcance de edición</span>
+              <span>{uiT("Alcance de edición")}</span>
 
               <strong>
                 {editScope === 'single'
-                  ? 'Solo esta actividad'
+                  ? uiT('Solo esta actividad')
                   : editScope === 'future'
-                    ? 'Esta y las siguientes'
-                    : 'Toda la serie'}
+                    ? uiT('Esta y las siguientes')
+                    : uiT('Toda la serie')}
               </strong>
 
               {editScope !== 'single' && (
-                <small>
-                  Las actividades completadas y las fechas
-                  originales se conservarán.
-                </small>
+                <small>{uiT("Las actividades completadas y las fechas originales se conservarán.")}</small>
               )}
             </div>
           )}
           <div>
-            <span>Asunto</span>
+            <span>{uiT("Asunto")}</span>
             <strong>{form.title}</strong>
           </div>
 
           <div>
-            <span>Categoría</span>
+            <span>{uiT("Categoría")}</span>
             <strong>
               {categories.find(c => c.value === form.category)?.label}
             </strong>
@@ -234,8 +232,8 @@ export default function EventForm({
           <div>
             <span>
               {isRecurringEdit && editScope !== 'single'
-                ? 'Fecha de la actividad seleccionada'
-                : 'Fecha'}
+                ? uiT('Fecha de la actividad seleccionada')
+                : uiT('Fecha')}
             </span>
             <strong>{form.date.split('-').reverse().join('/')}</strong>
           </div>
@@ -243,11 +241,11 @@ export default function EventForm({
           {!isAcademicTask && !initialData.id && (
             <>
               <div>
-                <span>Repetición</span>
+                <span>{uiT("Repetición")}</span>
                 <strong>
                   {form.recurrence.frequency === 'custom'
                     ? form.recurrence.customUnit === 'days'
-                      ? `Cada ${form.recurrence.interval} día(s)`
+                      ? uiFmt("Cada {{0}} día(s)",(form.recurrence.interval))
                       : recurrenceDays
                         .filter(day =>
                           form.recurrence.weekdays.includes(day.value)
@@ -263,14 +261,14 @@ export default function EventForm({
 
               {form.recurrence.frequency !== 'none' && (
                 <div>
-                  <span>Fin de repetición</span>
+                  <span>{uiT("Fin de repetición")}</span>
                   <strong>
                     {form.recurrence.endType === 'date'
                       ? form.recurrence.endDate
                         .split('-')
                         .reverse()
                         .join('/')
-                      : 'Sin fecha de finalización'}
+                      : uiT('Sin fecha de finalización')}
                   </strong>
                 </div>
               )}
@@ -278,42 +276,42 @@ export default function EventForm({
           )}
 
           <div>
-            <span>Horario</span>
+            <span>{uiT("Horario")}</span>
             <strong>
-              {form.time || 'Todo el día'}
+              {form.time || uiT('Todo el día')}
               {form.endTime && ` - ${form.endTime}`}
             </strong>
           </div>
 
           <div>
-            <span>Motivo o descripción</span>
-            <strong>{form.description || 'Sin descripción'}</strong>
+            <span>{uiT("Motivo o descripción")}</span>
+            <strong>{form.description || uiT('Sin descripción')}</strong>
           </div>
 
           <div>
-            <span>Ubicación</span>
-            <strong>{form.location || 'Sin especificar'}</strong>
+            <span>{uiT("Ubicación")}</span>
+            <strong>{form.location || uiT('Sin especificar')}</strong>
           </div>
 
           <div>
-            <span>Prioridad</span>
+            <span>{uiT("Prioridad")}</span>
             <strong>
-              {form.priority === 'high' ? 'Alta' :
-                form.priority === 'low' ? 'Baja' : 'Normal'}
+              {form.priority === 'high' ? uiT('Alta') :
+                form.priority === 'low' ? uiT('Baja') : 'Normal'}
             </strong>
           </div>
 
           <div>
-            <span>Recordatorios</span>
+            <span>{uiT("Recordatorios")}</span>
             <strong>
               {form.reminders.length
                 ? form.reminders.map(value =>
                   reminderOptions.find(r => r.value === value)?.label
                 ).join(', ')
-                : 'Sin recordatorios'}
+                : uiT('Sin recordatorios')}
             </strong>
             {!form.time && form.reminders.length > 0 && (
-              <small>Hora de referencia: 9:00 a. m.</small>
+              <small>{uiT("Hora de referencia: 9:00 a. m.")}</small>
             )}
           </div>
         </div>
@@ -326,7 +324,7 @@ export default function EventForm({
           disabled={saving}
         >
           <Check size={19} />
-          {saving ? 'Guardando...' : 'Confirmar y guardar'}
+          {saving ? uiT('Guardando...') : uiT('Confirmar y guardar')}
         </button>
 
         <div className="form-actions">
@@ -335,16 +333,14 @@ export default function EventForm({
             onClick={() => setPreview(false)}
             disabled={saving}
           >
-            <ArrowLeft size={17} /> Modificar
-          </button>
+            <ArrowLeft size={17} />{uiT(" Modificar")}</button>
 
           <button
             className="secondary-button"
             onClick={onCancel}
             disabled={saving}
           >
-            <X size={17} /> Cancelar
-          </button>
+            <X size={17} />{uiT(" Cancelar")}</button>
         </div>
       </motion.div>
     );
@@ -354,8 +350,8 @@ export default function EventForm({
     <form className="event-form" onSubmit={review}>
       <div className="form-heading">
         <CalendarDays size={26} />
-        <h2>Datos de la actividad</h2>
-        <p>Organiza lo que necesitas recordar.</p>
+        <h2>{uiT("Datos de la actividad")}</h2>
+        <p>{uiT("Organiza lo que necesitas recordar.")}</p>
       </div>
 
       {isAcademicTask && (
@@ -363,15 +359,11 @@ export default function EventForm({
           <CalendarDays size={22} />
 
           <div>
-            <strong>Actividad académica vinculada</strong>
+            <strong>{uiT("Actividad académica vinculada")}</strong>
 
-            <p>
-              Los cambios también se reflejarán
-              en tus estudios.
-            </p>
+            <p>{uiT("Los cambios también se reflejarán en tus estudios.")}</p>
 
-            <p>
-              Curso: {initialData.courseName}
+            <p>{uiT("Curso: ")}{initialData.courseName}
             </p>
           </div>
         </div>
@@ -379,24 +371,24 @@ export default function EventForm({
 
       {isRecurringEdit && (
         <div className="form-field">
-          <span>🔁 Editar actividad recurrente</span>
+          <span>{uiT("🔁 Editar actividad recurrente")}</span>
 
           <div className="recurrence-delete-options">
             {[
               {
                 value: 'single',
-                title: 'Solo esta actividad',
-                description: 'Modificar únicamente esta repetición.'
+                title: uiT('Solo esta actividad'),
+                description: uiT('Modificar únicamente esta repetición.')
               },
               {
                 value: 'future',
-                title: 'Esta y las siguientes',
-                description: 'Conservar las actividades anteriores.'
+                title: uiT('Esta y las siguientes'),
+                description: uiT('Conservar las actividades anteriores.')
               },
               {
                 value: 'all',
-                title: 'Toda la serie',
-                description: 'Modificar todas las repeticiones pendientes.'
+                title: uiT('Toda la serie'),
+                description: uiT('Modificar todas las repeticiones pendientes.')
               }
             ].map(option => (
               <button
@@ -424,20 +416,17 @@ export default function EventForm({
           </div>
 
           {editScope !== 'single' && (
-            <p className="form-hint">
-              Se conservarán las fechas originales y las
-              actividades completadas.
-            </p>
+            <p className="form-hint">{uiT("Se conservarán las fechas originales y las actividades completadas.")}</p>
           )}
         </div>
       )}
 
       <label className="form-field">
-        <span>Asunto *</span>
+        <span>{uiT("Asunto *")}</span>
         <input
           required
           maxLength={150}
-          placeholder="¿Qué necesitas hacer?"
+          placeholder={uiT("¿Qué necesitas hacer?")}
           value={form.title}
           onChange={e => update('title', e.target.value)}
         />
@@ -445,17 +434,17 @@ export default function EventForm({
 
 
       <label className="form-field">
-        <span><FileText size={16} /> Motivo o descripción</span>
+        <span><FileText size={16} />{uiT(" Motivo o descripción")}</span>
         <textarea
           rows={3}
-          placeholder="Agrega los detalles..."
+          placeholder={uiT("Agrega los detalles...")}
           value={form.description}
           onChange={e => update('description', e.target.value)}
         />
       </label>
 
       <label className="form-field">
-        <span>Categoría</span>
+        <span>{uiT("Categoría")}</span>
         <select
           value={form.category}
           disabled={isAcademicTask}
@@ -470,7 +459,7 @@ export default function EventForm({
       </label>
 
       <label className="form-field">
-        <span><CalendarDays size={16} /> Fecha *</span>
+        <span><CalendarDays size={16} />{uiT(" Fecha *")}</span>
         <input
           type="date"
           required
@@ -482,7 +471,7 @@ export default function EventForm({
 
       <div className="form-grid">
         <label className="form-field">
-          <span><Clock size={16} /> Hora inicial</span>
+          <span><Clock size={16} />{uiT(" Hora inicial")}</span>
           <input
             type="time"
             value={form.time}
@@ -494,7 +483,7 @@ export default function EventForm({
         </label>
 
         <label className="form-field">
-          <span>Hora final</span>
+          <span>{uiT("Hora final")}</span>
           <input
             type="time"
             disabled={!form.time || isAcademicTask}
@@ -504,13 +493,11 @@ export default function EventForm({
         </label>
       </div>
 
-      <p className="form-hint">
-        Si no seleccionas una hora, se registrará como actividad de todo el día.
-      </p>
+      <p className="form-hint">{uiT("Si no seleccionas una hora, se registrará como actividad de todo el día.")}</p>
 
       {!isAcademicTask && !initialData.id && (
         <div className="form-field">
-          <span>🔁 Repetición</span>
+          <span>{uiT("🔁 Repetición")}</span>
 
           <select
             value={form.recurrence.frequency}
@@ -533,13 +520,13 @@ export default function EventForm({
                   updateRecurrence('customUnit', e.target.value)
                 }
               >
-                <option value="days">Cada ciertos días</option>
-                <option value="weekdays">Días de la semana</option>
+                <option value="days">{uiT("Cada ciertos días")}</option>
+                <option value="weekdays">{uiT("Días de la semana")}</option>
               </select>
 
               {form.recurrence.customUnit === 'days' && (
                 <label className="form-field">
-                  <span>Repetir cada (días)</span>
+                  <span>{uiT("Repetir cada (días)")}</span>
                   <input
                     type="number"
                     min="1"
@@ -575,7 +562,7 @@ export default function EventForm({
 
           {form.recurrence.frequency !== 'none' && (
             <div className="form-field">
-              <span>Finalizar repetición</span>
+              <span>{uiT("Finalizar repetición")}</span>
 
               <select
                 value={form.recurrence.endType}
@@ -583,8 +570,8 @@ export default function EventForm({
                   updateRecurrence('endType', e.target.value)
                 }
               >
-                <option value="never">Nunca</option>
-                <option value="date">En una fecha específica</option>
+                <option value="never">{uiT("Nunca")}</option>
+                <option value="date">{uiT("En una fecha específica")}</option>
               </select>
 
               {form.recurrence.endType === 'date' && (
@@ -604,31 +591,29 @@ export default function EventForm({
       )}
 
       <label className="form-field">
-        <span><MapPin size={16} /> Ubicación</span>
+        <span><MapPin size={16} />{uiT(" Ubicación")}</span>
         <input
-          placeholder="Lugar de la actividad (opcional)"
+          placeholder={uiT("Lugar de la actividad (opcional)")}
           value={form.location}
           onChange={e => update('location', e.target.value)}
         />
       </label>
 
       <label className="form-field">
-        <span>Prioridad</span>
+        <span>{uiT("Prioridad")}</span>
         <select
           value={form.priority}
           onChange={e => update('priority', e.target.value)}
         >
-          <option value="low">Baja</option>
+          <option value="low">{uiT("Baja")}</option>
           <option value="normal">Normal</option>
-          <option value="high">Alta</option>
+          <option value="high">{uiT("Alta")}</option>
         </select>
       </label>
 
       <div className="form-field">
-        <span><Bell size={16} /> Recordatorios</span>
-        <p className="form-hint">
-          Puedes seleccionar varios recordatorios.
-        </p>
+        <span><Bell size={16} />{uiT(" Recordatorios")}</span>
+        <p className="form-hint">{uiT("Puedes seleccionar varios recordatorios.")}</p>
 
         <div className="reminder-grid">
           {reminderOptions.map(option => (
@@ -647,26 +632,19 @@ export default function EventForm({
         </div>
 
         {!form.time && (
-          <p className="form-hint">
-            Las actividades sin hora utilizarán las 9:00 a. m.
-            como referencia para sus recordatorios.
-          </p>
+          <p className="form-hint">{uiT("Las actividades sin hora utilizarán las 9:00 a. m. como referencia para sus recordatorios.")}</p>
         )}
       </div>
 
       {error && <p className="form-error" role="alert">{error}</p>}
 
-      <button type="submit" className="primary-button full-button">
-        Revisar actividad
-      </button>
+      <button type="submit" className="primary-button full-button">{uiT("Revisar actividad")}</button>
 
       <button
         type="button"
         className="secondary-button full-button"
         onClick={onCancel}
-      >
-        Cancelar
-      </button>
+      >{uiT("Cancelar")}</button>
     </form>
   );
 }

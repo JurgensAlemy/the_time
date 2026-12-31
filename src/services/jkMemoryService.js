@@ -12,6 +12,8 @@ export const JK_DEFAULTS = Object.freeze({
     color: '#9471dc',
     autoLearn: true,
     voiceEnabled: true,
+    language: 'es',
+    englishVoiceId: '',
     autoSendVoice: false,
     voiceId: '',
     voiceRate: 0.90,
@@ -37,6 +39,8 @@ function normalizeSettings(raw = {}) {
         color: /^#[\da-f]{6}$/i.test(raw?.color ?? '') ? raw.color : JK_DEFAULTS.color,
         autoLearn: raw?.autoLearn !== false,
         voiceEnabled: raw?.voiceEnabled !== false,
+        language: raw?.language === 'en' ? 'en' : 'es',
+        englishVoiceId: cleanJKText(raw?.englishVoiceId, 200),
         autoSendVoice: raw?.autoSendVoice === true,
         voiceId: cleanJKText(raw?.voiceId, 200),
         voiceRate: Number.isFinite(raw?.voiceRate) ? Math.max(0.8, Math.min(1.2, raw.voiceRate)) : JK_DEFAULTS.voiceRate,
@@ -63,7 +67,7 @@ function normalize(raw = {}) {
             .map(item => ({
                 id: item.id,
                 role: item.role,
-                scope:item.scope === 'action' ? 'action' : 'chat',
+                scope:item.scope === 'action' || item.scope === 'english' ? item.scope : 'chat',
                 content: cleanJKText(item.content, item.role === 'user' ? MAX_JK_INPUT : 2000),
                 createdAt: String(item.createdAt || ''),
             }))
@@ -247,4 +251,10 @@ export async function saveJKActionExchange(userText, assistantText) {
         if (cleanJKText(userText)) pushMessage(state, 'user', userText, 'action');
         if (cleanJKText(assistantText, 2000)) pushMessage(state, 'assistant', assistantText, 'action');
     });
+}
+
+// English conversation beta never invokes app tools or learns preferences automatically.
+export async function saveJKEnglishMessage(role,content) {
+    if(!['user','assistant'].includes(role)||!cleanJKText(content,role==='user'?MAX_JK_INPUT:2000))return;
+    return updateState(state=>pushMessage(state,role,content,'english'));
 }

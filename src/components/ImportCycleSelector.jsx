@@ -1,3 +1,4 @@
+import { uiT } from "../services/i18n";
 import {
     GraduationCap,
     CalendarDays,
@@ -24,14 +25,11 @@ export default function ImportCycleSelector({
         >
             <div className="ics-heading">
                 <GraduationCap size={38} />
-                <small>PASO 2 DE 4</small>
+                <small>{uiT("PASO 2 DE 4")}</small>
 
-                <h2>Selecciona tu ciclo académico</h2>
+                <h2>{uiT("Selecciona tu ciclo académico")}</h2>
 
-                <p>
-                    Elige dónde deseas guardar los cursos
-                    y horarios de tu documento.
-                </p>
+                <p>{uiT("Elige dónde deseas guardar los cursos y horarios de tu documento.")}</p>
             </div>
 
             <div className="ics-options">
@@ -55,7 +53,7 @@ export default function ImportCycleSelector({
                             </small>
 
                             {cycle.active && (
-                                <span>Ciclo activo</span>
+                                <span>{uiT("Ciclo activo")}</span>
                             )}
                         </div>
 
@@ -76,10 +74,8 @@ export default function ImportCycleSelector({
                     <Plus size={26} />
 
                     <div className="ics-info">
-                        <strong>Crear nuevo ciclo</strong>
-                        <small>
-                            Inicia una nueva etapa académica.
-                        </small>
+                        <strong>{uiT("Crear nuevo ciclo")}</strong>
+                        <small>{uiT("Inicia una nueva etapa académica.")}</small>
                     </div>
 
                     {targetCycleId === 'new' && (
@@ -94,18 +90,14 @@ export default function ImportCycleSelector({
                     className="ics-back"
                     onClick={onBack}
                 >
-                    <ArrowLeft size={18} />
-                    Atrás
-                </button>
+                    <ArrowLeft size={18} />{uiT("Atrás")}</button>
 
                 <button
                     type="button"
                     className="primary-button"
                     disabled={!targetCycleId}
                     onClick={onContinue}
-                >
-                    Continuar
-                    <ArrowRight size={18} />
+                >{uiT("Continuar")}<ArrowRight size={18} />
                 </button>
             </div>
         </motion.section>

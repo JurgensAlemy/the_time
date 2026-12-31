@@ -1,3 +1,4 @@
+import { uiT, uiFmt, uiLocale } from "../services/i18n";
 import { useState, useEffect } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
@@ -35,7 +36,7 @@ function formatDate(date) {
     if (!date) return '';
 
     return new Date(`${date}T12:00:00`)
-        .toLocaleDateString('es-PE', {
+        .toLocaleDateString(uiLocale(), {
             day: 'numeric',
             month: 'long',
             year: 'numeric'
@@ -81,8 +82,7 @@ export default function SpecialLetters({
             setFilter('locked');
 
             setError(
-                `Podrás abrir esta carta el ${formatDate(letter.openDate)
-                }.`
+                uiFmt("Podrás abrir esta carta el {{0}}.",(formatDate(letter.openDate)))
             );
 
         } else {
@@ -171,10 +171,10 @@ export default function SpecialLetters({
     async function handleSave(data) {
         if (editing) {
             await updateLetter(editing.id, data);
-            setToast('Carta actualizada correctamente');
+            setToast(uiT('Carta actualizada correctamente'));
         } else {
             await createLetter(data);
-            setToast('Tu carta ha sido sellada');
+            setToast(uiT('Tu carta ha sido sellada'));
         }
 
         setFilter('all');
@@ -189,8 +189,7 @@ export default function SpecialLetters({
             !canOpenLetter(letter)
         ) {
             setError(
-                `Podrás abrir esta carta el ${formatDate(letter.openDate)
-                }.`
+                uiFmt("Podrás abrir esta carta el {{0}}.",(formatDate(letter.openDate)))
             );
 
             return;
@@ -217,9 +216,9 @@ export default function SpecialLetters({
         try {
             await deleteLetter(deleting.id);
             setDeleting(null);
-            setToast('Carta eliminada correctamente');
+            setToast(uiT('Carta eliminada correctamente'));
         } catch (error) {
-            setError('No se pudo eliminar la carta.');
+            setError(uiT('No se pudo eliminar la carta.'));
             setDeleting(null);
         } finally {
             setBusy(false);
@@ -242,14 +241,14 @@ export default function SpecialLetters({
                         <button
                             className="lf-close"
                             onClick={onBack}
-                            aria-label="Volver"
+                            aria-label={uiT("Volver")}
                         >
                             <ArrowLeft size={21} />
                         </button>
 
                         <div>
-                            <h2>Nuestras cartas</h2>
-                            <p>Palabras que guardan sentimientos.</p>
+                            <h2>{uiT("Nuestras cartas")}</h2>
+                            <p>{uiT("Palabras que guardan sentimientos.")}</p>
                         </div>
                     </div>
 
@@ -263,14 +262,11 @@ export default function SpecialLetters({
                             <Heart size={15} fill="currentColor" />
                         </div>
 
-                        <span>NUESTRO BUZÓN DE AMOR</span>
+                        <span>{uiT("NUESTRO BUZÓN DE AMOR")}</span>
 
-                        <h2>Cartas para el corazón</h2>
+                        <h2>{uiT("Cartas para el corazón")}</h2>
 
-                        <p>
-                            Hay sentimientos que merecen
-                            convertirse en palabras.
-                        </p>
+                        <p>{uiT("Hay sentimientos que merecen convertirse en palabras.")}</p>
                     </motion.div>
 
                     <div className="sl-stats">
@@ -278,17 +274,17 @@ export default function SpecialLetters({
                             {
                                 icon: Mail,
                                 value: availableCount,
-                                label: 'Por abrir'
+                                label: uiT('Por abrir')
                             },
                             {
                                 icon: Lock,
                                 value: lockedCount,
-                                label: 'Futuras'
+                                label: uiT('Futuras')
                             },
                             {
                                 icon: MailOpen,
                                 value: openedCount,
-                                label: 'Abiertas'
+                                label: uiT('Abiertas')
                             }
                         ].map(({ icon: Icon, value, label }) => (
                             <div
@@ -306,9 +302,7 @@ export default function SpecialLetters({
                         className="lf-save"
                         onClick={openCreate}
                     >
-                        <Plus size={20} />
-                        Escribir una carta
-                    </button>
+                        <Plus size={20} />{uiT("Escribir una carta")}</button>
 
                     <div className="sl-filters">
                         {[
@@ -341,14 +335,11 @@ export default function SpecialLetters({
 
                             <h3>
                                 {filter === 'all'
-                                    ? 'Nuestro buzón está vacío'
-                                    : 'No hay cartas aquí'}
+                                    ? uiT('Nuestro buzón está vacío')
+                                    : uiT('No hay cartas aquí')}
                             </h3>
 
-                            <p>
-                                Cada carta puede guardar
-                                una parte de nuestra historia.
-                            </p>
+                            <p>{uiT("Cada carta puede guardar una parte de nuestra historia.")}</p>
                         </div>
                     ) : (
                         <div className="sl-list">
@@ -386,7 +377,7 @@ export default function SpecialLetters({
                                                 }
                                                 disabled={busy}
                                                 aria-label={
-                                                    `Abrir ${letter.title}`
+                                                    uiFmt("Abrir {{0}}",(letter.title))
                                                 }
                                             >
                                                 <LetterEnvelope
@@ -404,17 +395,16 @@ export default function SpecialLetters({
                                                             : <Heart size={13} />}
 
                                                     {locked
-                                                        ? 'Para el futuro'
+                                                        ? uiT('Para el futuro')
                                                         : opened
-                                                            ? 'Abierta'
-                                                            : 'Sin abrir'}
+                                                            ? uiT('Abierta')
+                                                            : uiT('Sin abrir')}
                                                 </span>
 
                                                 <h3>{letter.title}</h3>
 
-                                                <p>
-                                                    De {letter.sender}
-                                                    {' para '}
+                                                <p>{uiT("De ")}{letter.sender}
+                                                    {uiT(' para ')}
                                                     {letter.recipient}
                                                 </p>
 
@@ -428,9 +418,7 @@ export default function SpecialLetters({
                                                 {letter.reminderEnabled &&
                                                     !opened && (
                                                         <span className="sl-date">
-                                                            <Bell size={13} />
-                                                            Aviso configurado
-                                                        </span>
+                                                            <Bell size={13} />{uiT("Aviso configurado")}</span>
                                                     )
                                                 }
                                             </div>
@@ -448,10 +436,10 @@ export default function SpecialLetters({
                                                         : <MailOpen size={16} />}
 
                                                     {locked
-                                                        ? 'Sellada'
+                                                        ? uiT('Sellada')
                                                         : opened
-                                                            ? 'Leer'
-                                                            : 'Abrir'}
+                                                            ? uiT('Leer')
+                                                            : uiT('Abrir')}
                                                 </button>
 
                                                 {!locked && (
@@ -459,7 +447,7 @@ export default function SpecialLetters({
                                                         onClick={() =>
                                                             openEdit(letter)
                                                         }
-                                                        aria-label="Editar carta"
+                                                        aria-label={uiT("Editar carta")}
                                                         disabled={busy}
                                                     >
                                                         <Pencil size={17} />
@@ -471,7 +459,7 @@ export default function SpecialLetters({
                                                     onClick={() =>
                                                         setDeleting(letter)
                                                     }
-                                                    aria-label="Eliminar carta"
+                                                    aria-label={uiT("Eliminar carta")}
                                                     disabled={busy}
                                                 >
                                                     <Trash2 size={17} />
@@ -485,9 +473,7 @@ export default function SpecialLetters({
                     )}
 
                     <div className="sl-footer">
-                        <Heart size={15} />
-                        El amor también se escribe.
-                    </div>
+                        <Heart size={15} />{uiT("El amor también se escribe.")}</div>
                 </>
             )}
 
@@ -512,32 +498,25 @@ export default function SpecialLetters({
                             animate={{ scale: 1 }}
                             role="dialog"
                             aria-modal="true"
-                            aria-label="Eliminar carta"
+                            aria-label={uiT("Eliminar carta")}
                         >
                             <Trash2 size={30} />
 
-                            <h3>¿Eliminar esta carta?</h3>
+                            <h3>{uiT("¿Eliminar esta carta?")}</h3>
 
-                            <p>
-                                La carta "{deleting.title}"
-                                se eliminará permanentemente.
-                            </p>
+                            <p>{uiT("La carta \"")}{deleting.title}{uiT("\" se eliminará permanentemente.")}</p>
 
                             <div>
                                 <button
                                     onClick={() => setDeleting(null)}
                                     disabled={busy}
-                                >
-                                    Cancelar
-                                </button>
+                                >{uiT("Cancelar")}</button>
 
                                 <button
                                     className="danger"
                                     onClick={handleDelete}
                                     disabled={busy}
-                                >
-                                    Eliminar
-                                </button>
+                                >{uiT("Eliminar")}</button>
                             </div>
                         </motion.div>
                     </motion.div>

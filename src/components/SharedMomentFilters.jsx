@@ -1,3 +1,4 @@
+import { uiT, uiFmt } from "../services/i18n";
 import { useState } from 'react';
 
 import {
@@ -122,8 +123,8 @@ export default function SharedMomentFilters({
 
                     <input
                         type="search"
-                        placeholder={`Buscar ${plural}...`}
-                        aria-label={`Buscar ${plural}`}
+                        placeholder={uiFmt("Buscar {{0}}...",(plural))}
+                        aria-label={uiFmt("Buscar {{0}}",(plural))}
                         value={filters.query}
                         onChange={event =>
                             update('query', event.target.value)
@@ -137,18 +138,14 @@ export default function SharedMomentFilters({
                     aria-expanded={expanded}
                     onClick={() => setExpanded(value => !value)}
                 >
-                    <SlidersHorizontal size={17} />
-                    Filtros
-                </button>
+                    <SlidersHorizontal size={17} />{uiT("Filtros")}</button>
 
             </div>
 
             {expanded && (
                 <div className="moment-filter-grid">
 
-                    <label>
-                        Desde
-                        <input
+                    <label>{uiT("Desde")}<input
                             type="date"
                             value={filters.from}
                             max={filters.to || undefined}
@@ -158,9 +155,7 @@ export default function SharedMomentFilters({
                         />
                     </label>
 
-                    <label>
-                        Hasta
-                        <input
+                    <label>{uiT("Hasta")}<input
                             type="date"
                             value={filters.to}
                             min={filters.from || undefined}
@@ -170,45 +165,37 @@ export default function SharedMomentFilters({
                         />
                     </label>
 
-                    <label>
-                        Compartido por
-
-                        <select
+                    <label>{uiT("Compartido por")}<select
                             value={filters.author}
                             onChange={event =>
                                 update('author', event.target.value)
                             }
                         >
-                            <option value="all">Ambos</option>
-                            <option value="mine">Por mí</option>
-                            <option value="partner">Mi pareja</option>
+                            <option value="all">{uiT("Ambos")}</option>
+                            <option value="mine">{uiT("Por mí")}</option>
+                            <option value="partner">{uiT("Mi pareja")}</option>
                         </select>
                     </label>
 
-                    <label>
-                        Ordenar
-
-                        <select
+                    <label>{uiT("Ordenar")}<select
                             value={filters.order}
                             onChange={event =>
                                 update('order', event.target.value)
                             }
                         >
-                            <option value="recent">Más recientes</option>
-                            <option value="oldest">Más antiguos</option>
+                            <option value="recent">{uiT("Más recientes")}</option>
+                            <option value="oldest">{uiT("Más antiguos")}</option>
                         </select>
                     </label>
 
                     {categoryOptions.length > 0 && (
-                        <label>
-                            Categoría
-                            <select
+                        <label>{uiT("Categoría")}<select
                                 value={filters.category ?? 'all'}
                                 onChange={event =>
                                     update('category', event.target.value)
                                 }
                             >
-                                <option value="all">Todas</option>
+                                <option value="all">{uiT("Todas")}</option>
 
                                 {categoryOptions.map(category => (
                                     <option
@@ -223,15 +210,13 @@ export default function SharedMomentFilters({
                     )}
 
                     {statusOptions.length > 0 && (
-                        <label>
-                            Estado
-                            <select
+                        <label>{uiT("Estado")}<select
                                 value={filters.status ?? 'all'}
                                 onChange={event =>
                                     update('status', event.target.value)
                                 }
                             >
-                                <option value="all">Todos</option>
+                                <option value="all">{uiT("Todos")}</option>
 
                                 {statusOptions.map(status => (
                                     <option
@@ -260,9 +245,7 @@ export default function SharedMomentFilters({
                             onChange({ ...defaultFilters })
                         }
                     >
-                        <RotateCcw size={13} />
-                        Limpiar filtros
-                    </button>
+                        <RotateCcw size={13} />{uiT("Limpiar filtros")}</button>
                 )}
             </div>
         </fieldset>

@@ -1,3 +1,4 @@
+import { uiT, uiLocale } from "../services/i18n";
 
 import { motion } from 'motion/react';
 import {
@@ -9,10 +10,10 @@ import { getActivityStatus } from '../services/statisticsService';
 
 const categories = {
     personal: 'Personal',
-    university: 'Estudios',
-    dalia: 'Persona especial',
-    work: 'Trabajo',
-    other: 'Otros'
+    university: uiT('Estudios'),
+    dalia: uiT('Persona especial'),
+    work: uiT('Trabajo'),
+    other: uiT('Otros')
 };
 
 const colors = {
@@ -39,7 +40,7 @@ export default function EventDetails({
 
     const formattedDate = new Date(
         `${date}T12:00:00`
-    ).toLocaleDateString('es-PE', {
+    ).toLocaleDateString(uiLocale(), {
         weekday: 'long',
         day: 'numeric',
         month: 'long'
@@ -58,17 +59,17 @@ export default function EventDetails({
                 onClick={e => e.stopPropagation()}
                 role="dialog"
                 aria-modal="true"
-                aria-label="Actividades del día"
+                aria-label={uiT("Actividades del día")}
             >
                 <div className="event-modal-handle" />
 
                 <div className="event-modal-header">
-                    <span>MI AGENDA</span>
+                    <span>{uiT("MI AGENDA")}</span>
 
                     <button
                         className="icon-button"
                         onClick={onClose}
-                        aria-label="Cerrar"
+                        aria-label={uiT("Cerrar")}
                     >
                         <X size={21} />
                     </button>
@@ -81,8 +82,8 @@ export default function EventDetails({
                 <p className="event-modal-subtitle">
                     {events.length} {
                         events.length === 1
-                            ? 'actividad programada'
-                            : 'actividades programadas'
+                            ? uiT('actividad programada')
+                            : uiT('actividades programadas')
                     }
                 </p>
 
@@ -90,8 +91,8 @@ export default function EventDetails({
                     {events.length === 0 && (
                         <div className="empty-state">
                             <CalendarDays size={34} />
-                            <h3>Tu día está libre</h3>
-                            <p>No tienes actividades programadas.</p>
+                            <h3>{uiT("Tu día está libre")}</h3>
+                            <p>{uiT("No tienes actividades programadas.")}</p>
                         </div>
                     )}
 
@@ -134,8 +135,8 @@ export default function EventDetails({
                                     <div>
                                         <span style={{ color }}>
                                             {event.category === 'dalia'
-                                                ? profile?.specialPersonName || 'Persona especial'
-                                                : categories[event.category] || 'Otros'}
+                                                ? profile?.specialPersonName || uiT('Persona especial')
+                                                : categories[event.category] || uiT('Otros')}
                                         </span>
 
                                         <h3>{event.title}</h3>
@@ -160,7 +161,7 @@ export default function EventDetails({
                                                     ? ` - ${event.endTime.slice(0, 5)}`
                                                     : ''
                                                 }`
-                                                : 'Todo el día'}
+                                                : uiT('Todo el día')}
                                         </span>
                                     </div>
 
@@ -168,21 +169,20 @@ export default function EventDetails({
                                         <Bell size={18} />
                                         <span>
                                             {event.reminders?.length || 0}
-                                            {' recordatorio(s)'}
+                                            {uiT(' recordatorio(s)')}
                                         </span>
                                     </div>
 
                                     <div>
                                         <MapPin size={18} />
                                         <span>
-                                            {event.location || 'Sin ubicación'}
+                                            {event.location || uiT('Sin ubicación')}
                                         </span>
                                     </div>
 
                                     <div>
                                         <Flag size={18} />
-                                        <span>
-                                            Prioridad: {
+                                        <span>{uiT("Prioridad: ")}{
                                                 ({
                                                     high: 'Alta',
                                                     medium: 'Media',
@@ -200,9 +200,7 @@ export default function EventDetails({
                                             className="secondary-button full-button"
                                             onClick={() => onReopen(event.id)}
                                         >
-                                            <RotateCcw size={18} />
-                                            Marcar como pendiente
-                                        </button>
+                                            <RotateCcw size={18} />{uiT("Marcar como pendiente")}</button>
                                     )
                                 ) : (
                                     onComplete && (
@@ -210,9 +208,7 @@ export default function EventDetails({
                                             className="primary-button full-button"
                                             onClick={() => onComplete(event.id)}
                                         >
-                                            <CheckCircle2 size={18} />
-                                            Marcar como completada
-                                        </button>
+                                            <CheckCircle2 size={18} />{uiT("Marcar como completada")}</button>
                                     )
                                 )}
 
@@ -221,9 +217,7 @@ export default function EventDetails({
                                         <button
                                             onClick={() => onEdit(event)}
                                         >
-                                            <Pencil size={17} />
-                                            Editar
-                                        </button>
+                                            <Pencil size={17} />{uiT("Editar")}</button>
                                     )}
 
                                     {onDelete && (
@@ -231,9 +225,7 @@ export default function EventDetails({
                                             className="event-delete-button"
                                             onClick={() => onDelete(event.id)}
                                         >
-                                            <Trash2 size={17} />
-                                            Eliminar
-                                        </button>
+                                            <Trash2 size={17} />{uiT("Eliminar")}</button>
                                     )}
                                 </div>
                             </article>
@@ -246,9 +238,7 @@ export default function EventDetails({
                         className="event-add-button"
                         onClick={() => onCreate(date)}
                     >
-                        <Plus size={19} />
-                        Añadir actividad a este día
-                    </button>
+                        <Plus size={19} />{uiT("Añadir actividad a este día")}</button>
                 )}
             </motion.section>
         </div>

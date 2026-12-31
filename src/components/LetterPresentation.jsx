@@ -1,3 +1,4 @@
+import { uiT } from "../services/i18n";
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 
@@ -166,7 +167,7 @@ export function LetterReader({
             exit={{ opacity: 0 }}
             role="dialog"
             aria-modal="true"
-            aria-label="Leer carta"
+            aria-label={uiT("Leer carta")}
             style={{
                 '--letter-color': template.accent
             }}
@@ -175,7 +176,7 @@ export function LetterReader({
                 type="button"
                 className="sl-reader-close"
                 onClick={onClose}
-                aria-label="Cerrar carta"
+                aria-label={uiT("Cerrar carta")}
                 autoFocus
             >
                 <X size={23} />
@@ -208,7 +209,7 @@ export function LetterReader({
                             large
                         />
 
-                        <p>Una carta para ti...</p>
+                        <p>{uiT("Una carta para ti...")}</p>
                     </motion.div>
                 ) : (
                     <motion.article
@@ -245,8 +246,7 @@ export function LetterReader({
 
                         <div className="sl-paper-divider" />
 
-                        <p className="sl-reading-recipient">
-                            Para {letter.recipient}:
+                        <p className="sl-reading-recipient">{uiT("Para ")}{letter.recipient}:
                         </p>
 
                         <div className="sl-reading-content">
@@ -254,7 +254,7 @@ export function LetterReader({
                         </div>
 
                         <div className="sl-reading-signature">
-                            <span>Con cariño,</span>
+                            <span>{uiT("Con cariño,")}</span>
                             <strong>{letter.sender}</strong>
                         </div>
 

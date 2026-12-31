@@ -113,24 +113,24 @@ final class JKNeuralVoice {
     // THE_TIME_VOICE_TONE_V3
     // Only the latest synthesized reply is cached in RAM. Never persisted.
     private static final class SavedAudio {
-        final String text,voiceId;
+        final String text,voiceId,language;
         final float rate;
         final int hz;
         final short[] pcm;
         final long time=SystemClock.elapsedRealtime();
-        SavedAudio(String text,String voiceId,float rate,int hz,short[] pcm){
-            this.text=text;this.voiceId=voiceId;this.rate=rate;this.hz=hz;this.pcm=pcm;
+        SavedAudio(String text,String voiceId,String language,float rate,int hz,short[] pcm){
+            this.text=text;this.voiceId=voiceId;this.language=language;this.rate=rate;this.hz=hz;this.pcm=pcm;
         }
     }
     // THE_TIME_RESPUESTA_V5: bounded PCM caches, worker owns all synthesis.
     private static SavedAudio lastAudio, previewAudio;
-    static Job prepare(Context context,String text,float rate,String voiceId,Listener listener) {
-        Job job=new Job(context.getApplicationContext(),text,rate,1f,voiceId,listener,true,true);
+    static Job prepare(Context context,String text,float rate,String voiceId,String language,Listener listener) {
+        Job job=new Job(context.getApplicationContext(),text,rate,1f,voiceId,language,listener,true,true);
         WORKER.execute(job::run);
         return job;
     }
-    static Job start(Context context,String text,float rate,float pitch,String voiceId,boolean preview,Listener listener) {
-        Job job=new Job(context.getApplicationContext(),text,rate,pitch,voiceId,listener,false,preview);
+    static Job start(Context context,String text,float rate,float pitch,String voiceId,String language,boolean preview,Listener listener) {
+        Job job=new Job(context.getApplicationContext(),text,rate,pitch,voiceId,language,listener,false,preview);
         WORKER.execute(job::run);
         return job;
     }
@@ -139,7 +139,7 @@ final class JKNeuralVoice {
         final Context context;
         final String text;
         final float rate,pitch;
-        final String voiceId;
+        final String voiceId,language;
         final Listener listener;
         final AtomicBoolean cancelled=new AtomicBoolean();
         private AudioTrack track;
@@ -175,8 +175,8 @@ final class JKNeuralVoice {
             }
         }
         interface PcmSource { short[] next() throws Exception; }
-        Job(Context context,String text,float rate,float pitch,String voiceId,Listener listener,boolean prepareOnly,boolean preview){
-            this.context=context;this.text=text;this.rate=rate;this.pitch=pitch;this.voiceId=voiceId;this.listener=listener;this.prepareOnly=prepareOnly;this.preview=preview;
+        Job(Context context,String text,float rate,float pitch,String voiceId,String language,Listener listener,boolean prepareOnly,boolean preview){
+            this.context=context;this.text=text;this.rate=rate;this.pitch=pitch;this.voiceId=voiceId;this.language=JKSpanishStreaming.language(language);this.listener=listener;this.prepareOnly=prepareOnly;this.preview=preview;
         }
         synchronized void cancel(){
             cancelled.set(true);
@@ -190,13 +190,14 @@ final class JKNeuralVoice {
                 if(cancelled.get())return;
                 final long begun=SystemClock.elapsedRealtime();
                 SavedAudio saved=preview?previewAudio:lastAudio;
-                if(saved!=null&&begun-saved.time<(preview?300000:120000)&&saved.voiceId.equals(voiceId)&&saved.text.equals(text)&&Float.compare(saved.rate,rate)==0){
+                if(saved!=null&&begun-saved.time<(preview?300000:120000)&&saved.voiceId.equals(voiceId)&&saved.language.equals(language)&&saved.text.equals(text)&&Float.compare(saved.rate,rate)==0){
                     Log.i("JKVoicePerf","TTS cache hit");
                     if(!prepareOnly)play(saved.pcm,saved.hz);
                     return;
                 }
                 if(preview)previewAudio=null;else lastAudio=null;
                 final boolean useSuper=isSuper(voiceId);
+                if(!useSuper&&"en".equals(language))throw new IllegalStateException("English requires Supertonic or an English Android voice.");
                 File root=useSuper?prepareSuperFiles(context,cancelled):prepareFiles(context,cancelled);
                 if(cancelled.get())return;
                 Class<?> modelsClass=Class.forName(API+"OfflineTtsModelConfig");
@@ -235,7 +236,7 @@ final class JKNeuralVoice {
                 if(useSuper){
                     Class<?> genClass=Class.forName(API+"GenerationConfig");
                     generation=genClass.getConstructor().newInstance();
-                    set(generation,"setExtra",Map.class,Collections.singletonMap("lang","es"));
+                    set(generation,"setExtra",Map.class,Collections.singletonMap("lang",language));
                     set(generation,"setSpeed",float.class,rate);
                     // Five diffusion steps: lower synthesis cost, verify the audible quality on device.
                     set(generation,"setNumSteps",int.class,5);
@@ -308,7 +309,7 @@ final class JKNeuralVoice {
                     short[] joined=new short[total];
                     int offset=0;
                     for(short[] part:audio){System.arraycopy(part,0,joined,offset,part.length);offset+=part.length;}
-                    SavedAudio entry=new SavedAudio(text,voiceId,rate,hz,joined);
+                    SavedAudio entry=new SavedAudio(text,voiceId,language,rate,hz,joined);
                     if(preview)previewAudio=entry;else lastAudio=entry;
                 }else if(prepareOnly)throw new IllegalStateException("Muestra de voz demasiado larga");
                 audio.clear();

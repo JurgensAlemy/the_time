@@ -1,3 +1,4 @@
+import { uiT } from "../services/i18n";
 import { useState, useEffect } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 
@@ -45,21 +46,21 @@ export default function DailySummary({
 
     const cards = [
         {
-            label: 'Pendientes hoy',
+            label: uiT('Pendientes hoy'),
             value: summary.pending.length,
             icon: Clock,
             color: 'var(--primary)',
             filter: 'pending'
         },
         {
-            label: 'Completadas hoy',
+            label: uiT('Completadas hoy'),
             value: summary.completed.length,
             icon: CheckCircle2,
             color: 'var(--success)',
             filter: 'completed'
         },
         {
-            label: 'Vencidas',
+            label: uiT('Vencidas'),
             value: summary.overdue.length,
             icon: AlertCircle,
             color: 'var(--danger)',
@@ -72,7 +73,7 @@ export default function DailySummary({
             filter,
             start: filter === 'overdue' ? null : summary.date,
             end: filter === 'overdue' ? null : summary.date,
-            label: 'Actividades de hoy'
+            label: uiT('Actividades de hoy')
         });
     }
 
@@ -85,8 +86,8 @@ export default function DailySummary({
                 </div>
 
                 <div>
-                    <span>TU DÍA EN UN VISTAZO</span>
-                    <h2>Resumen diario</h2>
+                    <span>{uiT("TU DÍA EN UN VISTAZO")}</span>
+                    <h2>{uiT("Resumen diario")}</h2>
                 </div>
 
                 <Sparkles
@@ -123,7 +124,7 @@ export default function DailySummary({
 
             <div className="ds-progress">
                 <div className="ds-progress-heading">
-                    <span>Progreso de hoy</span>
+                    <span>{uiT("Progreso de hoy")}</span>
                     <strong>{summary.progress}%</strong>
                 </div>
 
@@ -137,8 +138,8 @@ export default function DailySummary({
                 </div>
 
                 <small>
-                    {summary.completed.length} de {summary.total}
-                    {' actividades completadas'}
+                    {summary.completed.length}{uiT(" de ")}{summary.total}
+                    {uiT(' actividades completadas')}
                 </small>
             </div>
 
@@ -153,7 +154,7 @@ export default function DailySummary({
                     </div>
 
                     <div className="ds-next-content">
-                        <span>Próxima actividad</span>
+                        <span>{uiT("Próxima actividad")}</span>
 
                         <strong>
                             {summary.nextActivity.title}
@@ -161,7 +162,7 @@ export default function DailySummary({
 
                         <small>
                             {summary.nextActivity.time ||
-                                'Todo el día'}
+                                uiT('Todo el día')}
                         </small>
                     </div>
 
@@ -174,15 +175,13 @@ export default function DailySummary({
 
                     <div className="ds-classes-heading">
                         <GraduationCap size={21} />
-                        <h3>Clases de hoy</h3>
+                        <h3>{uiT("Clases de hoy")}</h3>
 
                         <span>{summary.classes.length}</span>
                     </div>
 
                     {summary.classes.length === 0 ? (
-                        <p className="ds-empty">
-                            No tienes clases programadas hoy.
-                        </p>
+                        <p className="ds-empty">{uiT("No tienes clases programadas hoy.")}</p>
                     ) : (
                         summary.classes.map(item => (
                             <button
@@ -199,7 +198,7 @@ export default function DailySummary({
                                 <div className="ds-class-content">
                                     <strong>{item.course}</strong>
                                     <span>
-                                        {item.room || 'Sin aula asignada'}
+                                        {item.room || uiT('Sin aula asignada')}
                                     </span>
                                 </div>
 

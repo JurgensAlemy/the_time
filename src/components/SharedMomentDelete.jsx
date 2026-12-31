@@ -1,3 +1,4 @@
+import { uiT } from "../services/i18n";
 import { useRef, useState } from 'react';
 import { Trash2 } from 'lucide-react';
 
@@ -47,7 +48,7 @@ export default function SharedMomentDelete({
         } catch (err) {
             setError(
                 err.message ||
-                'No se pudo eliminar el recuerdo.'
+                uiT('No se pudo eliminar el recuerdo.')
             );
         } finally {
             deleteLock.current = false;
@@ -66,24 +67,22 @@ export default function SharedMomentDelete({
                     setOpen(true);
                 }}
             >
-                <Trash2 size={15} />
-                Eliminar
-            </button>
+                <Trash2 size={15} />{uiT("Eliminar")}</button>
 
             <ConfirmDialog
                 open={open}
-                title="¿Eliminar recuerdo?"
+                title={uiT("¿Eliminar recuerdo?")}
                 message={
                     moment.photo_path
-                        ? 'El recuerdo dejará de estar visible para ambos y su fotografía será eliminada.'
-                        : 'Este recuerdo dejará de estar visible para ambos.'
+                        ? uiT('El recuerdo dejará de estar visible para ambos y su fotografía será eliminada.')
+                        : uiT('Este recuerdo dejará de estar visible para ambos.')
                 }
                 confirmText={
                     deleting
-                        ? 'Eliminando...'
-                        : 'Sí, eliminar recuerdo'
+                        ? uiT('Eliminando...')
+                        : uiT('Sí, eliminar recuerdo')
                 }
-                cancelText="Conservar recuerdo"
+                cancelText={uiT("Conservar recuerdo")}
                 onConfirm={handleConfirm}
                 onCancel={handleCancel}
             >

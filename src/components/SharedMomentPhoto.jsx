@@ -1,3 +1,4 @@
+import { uiT, uiFmt } from "../services/i18n";
 import { compressSharedPushImage } from '../services/sharedPushImageService';
 import { useEffect, useRef, useState } from 'react';
 import { Camera, RefreshCw } from 'lucide-react';
@@ -133,9 +134,7 @@ export default function SharedMomentPhoto({
                         <RefreshCw
                             size={20}
                             className="shared-moments-spinner"
-                        />
-                        Cargando fotografía...
-                    </div>
+                        />{uiT("Cargando fotografía...")}</div>
 
                 ) : current.error ? (
 
@@ -148,16 +147,14 @@ export default function SharedMomentPhoto({
                                 setPreview(null);
                                 setRevision(value => value + 1);
                             }}
-                        >
-                            Reintentar
-                        </button>
+                        >{uiT("Reintentar")}</button>
                     </div>
 
                 ) : (
 
                     <img
                         src={current.url}
-                        alt={`Fotografía de ${moment.title}`}
+                        alt={uiFmt("Fotografía de {{0}}",(moment.title))}
                         className="shared-moment-image"
                     />
 
@@ -196,8 +193,8 @@ export default function SharedMomentPhoto({
                 }
 
                 {uploading
-                    ? 'Subiendo fotografía...'
-                    : 'Añadir fotografía'
+                    ? uiT('Subiendo fotografía...')
+                    : uiT('Añadir fotografía')
                 }
             </button>
 

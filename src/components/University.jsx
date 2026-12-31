@@ -1,3 +1,4 @@
+import { uiT, uiFmt, uiLocale } from "../services/i18n";
 import { useState, useEffect, useRef } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { motion, AnimatePresence } from 'motion/react';
@@ -40,7 +41,7 @@ function formatDate(date) {
     if (!date) return 'Sin fecha';
 
     return new Date(`${date}T12:00:00`)
-        .toLocaleDateString('es-PE', {
+        .toLocaleDateString(uiLocale(), {
             day: 'numeric',
             month: 'short',
             year: 'numeric'
@@ -113,7 +114,7 @@ export default function University({
                 if (cancelled) return;
 
                 if (!item) {
-                    setError('No se encontró el registro.');
+                    setError(uiT('No se encontró el registro.'));
                     onSearchHandled?.();
                     return;
                 }
@@ -129,14 +130,14 @@ export default function University({
                 if (cancelled) return;
 
                 if (!cycle) {
-                    setError('No se encontró el ciclo académico.');
+                    setError(uiT('No se encontró el ciclo académico.'));
                     onSearchHandled?.();
                     return;
                 }
 
                 if (cycle.archivedAt) {
                     setError(
-                        'Este registro pertenece a un ciclo archivado. Puedes restaurarlo desde Almacenamiento.'
+                        uiT('Este registro pertenece a un ciclo archivado. Puedes restaurarlo desde Almacenamiento.')
                     );
 
                     onSearchHandled?.();
@@ -239,11 +240,11 @@ export default function University({
         if (editing) {
             await updateCycle(editing.id, data);
             setSelectedCycleId(editing.id);
-            setToast('Ciclo actualizado correctamente.');
+            setToast(uiT('Ciclo actualizado correctamente.'));
         } else {
             const id = await createCycle(data);
             setSelectedCycleId(id);
-            setToast('Ciclo creado correctamente.');
+            setToast(uiT('Ciclo creado correctamente.'));
         }
 
         try {
@@ -260,10 +261,10 @@ export default function University({
     async function handleSaveCourse(data) {
         if (editing) {
             await updateCourse(editing.id, data);
-            setToast('Curso actualizado correctamente.');
+            setToast(uiT('Curso actualizado correctamente.'));
         } else {
             await createCourse(data);
-            setToast('Curso registrado correctamente.');
+            setToast(uiT('Curso registrado correctamente.'));
         }
 
         closeForm();
@@ -306,14 +307,14 @@ export default function University({
 
             if (notificationWarning) {
                 setError(
-                    'Registro eliminado, pero algunos recordatorios no pudieron actualizarse o cancelarse.'
+                    uiT('Registro eliminado, pero algunos recordatorios no pudieron actualizarse o cancelarse.')
                 );
             }
 
             setToast(
                 deleting.type === 'cycle'
-                    ? 'Ciclo eliminado correctamente.'
-                    : 'Curso eliminado correctamente.'
+                    ? uiT('Ciclo eliminado correctamente.')
+                    : uiT('Curso eliminado correctamente.')
             );
 
         } catch (error) {
@@ -343,7 +344,7 @@ export default function University({
 
             setSelectedCycleId(activating.id);
             setActivating(null);
-            setToast('Ciclo activado correctamente.');
+            setToast(uiT('Ciclo activado correctamente.'));
 
         } catch (error) {
             setError(error.message);
@@ -456,22 +457,17 @@ export default function University({
                         />
 
                         <div className="uni-hero-label">
-                            <Sparkles size={14} />
-                            MI VIDA ACADÉMICA
-                        </div>
+                            <Sparkles size={14} />{uiT("MI VIDA ACADÉMICA")}</div>
 
-                        <h2>Construye tu futuro.</h2>
+                        <h2>{uiT("Construye tu futuro.")}</h2>
 
-                        <p>
-                            Organiza tus estudios, administra tus
-                            cursos y alcanza nuevas metas.
-                        </p>
+                        <p>{uiT("Organiza tus estudios, administra tus cursos y alcanza nuevas metas.")}</p>
 
                         <div className="uni-hero-status">
                             <span />
                             {activeCycle
-                                ? `Ciclo activo: ${activeCycle.name}`
-                                : 'Sin ciclo activo'}
+                                ? uiFmt("Ciclo activo: {{0}}",(activeCycle.name))
+                                : uiT('Sin ciclo activo')}
                         </div>
                     </div>
 
@@ -481,19 +477,19 @@ export default function University({
                         <div className="uni-stat">
                             <Layers size={20} />
                             <strong>{cycles.length}</strong>
-                            <small>Ciclos</small>
+                            <small>{uiT("Ciclos")}</small>
                         </div>
 
                         <div className="uni-stat">
                             <BookOpen size={20} />
                             <strong>{selectedCourses.length}</strong>
-                            <small>Cursos</small>
+                            <small>{uiT("Cursos")}</small>
                         </div>
 
                         <div className="uni-stat">
                             <GraduationCap size={20} />
                             <strong>{totalCredits}</strong>
-                            <small>Créditos</small>
+                            <small>{uiT("Créditos")}</small>
                         </div>
                     </div>
 
@@ -501,33 +497,26 @@ export default function University({
 
                     <div className="uni-section-heading">
                         <div>
-                            <h3>Mis ciclos académicos</h3>
-                            <p>Organiza cada etapa de tus estudios.</p>
+                            <h3>{uiT("Mis ciclos académicos")}</h3>
+                            <p>{uiT("Organiza cada etapa de tus estudios.")}</p>
                         </div>
 
                         <button
                             className="uni-add-button"
                             onClick={() => openForm('cycle')}
                         >
-                            <Plus size={19} />
-                            Nuevo
-                        </button>
+                            <Plus size={19} />{uiT("Nuevo")}</button>
                     </div>
 
                     {cycles.length === 0 ? (
                         <div className="uni-empty">
                             <GraduationCap size={40} />
 
-                            <h3>Comienza una nueva etapa</h3>
+                            <h3>{uiT("Comienza una nueva etapa")}</h3>
 
-                            <p>
-                                Crea tu primer ciclo académico
-                                para registrar tus cursos.
-                            </p>
+                            <p>{uiT("Crea tu primer ciclo académico para registrar tus cursos.")}</p>
 
-                            <button onClick={() => openForm('cycle')}>
-                                Crear mi primer ciclo
-                            </button>
+                            <button onClick={() => openForm('cycle')}>{uiT("Crear mi primer ciclo")}</button>
                         </div>
                     ) : (
                         <div className="uni-cycle-list">
@@ -564,9 +553,7 @@ export default function University({
 
                                             {cycle.active && (
                                                 <span className="uni-active-tag">
-                                                    <CheckCircle2 size={12} />
-                                                    Ciclo activo
-                                                </span>
+                                                    <CheckCircle2 size={12} />{uiT("Ciclo activo")}</span>
                                             )}
                                         </div>
                                     </button>
@@ -576,7 +563,7 @@ export default function University({
                                         <button
                                             type="button"
                                             className="uni-delete-button"
-                                            aria-label="Eliminar ciclo"
+                                            aria-label={uiT("Eliminar ciclo")}
                                             onClick={() =>
                                                 setDeleting({
                                                     type: 'cycle',
@@ -588,7 +575,7 @@ export default function University({
                                         </button>
 
                                         <button
-                                            aria-label="Editar ciclo"
+                                            aria-label={uiT("Editar ciclo")}
                                             onClick={() =>
                                                 openForm('cycle', cycle)
                                             }
@@ -598,7 +585,7 @@ export default function University({
 
                                         {!cycle.active && (
                                             <button
-                                                aria-label="Activar ciclo"
+                                                aria-label={uiT("Activar ciclo")}
                                                 onClick={() =>
                                                     setActivating(cycle)
                                                 }
@@ -618,7 +605,7 @@ export default function University({
                         <>
                             <div className="uni-section-heading">
                                 <div>
-                                    <h3>Mis cursos</h3>
+                                    <h3>{uiT("Mis cursos")}</h3>
                                     <p>{selectedCycle.name}</p>
                                 </div>
 
@@ -626,27 +613,20 @@ export default function University({
                                     className="uni-add-button"
                                     onClick={() => openForm('course')}
                                 >
-                                    <Plus size={19} />
-                                    Nuevo
-                                </button>
+                                    <Plus size={19} />{uiT("Nuevo")}</button>
                             </div>
 
                             {selectedCourses.length === 0 ? (
                                 <div className="uni-empty">
                                     <BookOpen size={38} />
 
-                                    <h3>Tus cursos comienzan aquí</h3>
+                                    <h3>{uiT("Tus cursos comienzan aquí")}</h3>
 
-                                    <p>
-                                        Registra las asignaturas
-                                        de este ciclo académico.
-                                    </p>
+                                    <p>{uiT("Registra las asignaturas de este ciclo académico.")}</p>
 
                                     <button
                                         onClick={() => openForm('course')}
-                                    >
-                                        Registrar curso
-                                    </button>
+                                    >{uiT("Registrar curso")}</button>
                                 </div>
                             ) : (
                                 <div className="uni-course-list">
@@ -671,13 +651,12 @@ export default function University({
                                                     <UserRound size={13} />
 
                                                     {course.teacher ||
-                                                        'Docente no asignado'}
+                                                        uiT('Docente no asignado')}
                                                 </p>
 
                                                 {course.credits != null && (
                                                     <span className="uni-credit-tag">
-                                                        {course.credits} créditos
-                                                    </span>
+                                                        {course.credits}{uiT(" créditos")}</span>
                                                 )}
 
                                                 {course.description && (
@@ -689,7 +668,7 @@ export default function University({
 
                                             <button
                                                 className="uni-edit-course"
-                                                aria-label="Editar curso"
+                                                aria-label={uiT("Editar curso")}
                                                 onClick={() =>
                                                     openForm('course', course)
                                                 }
@@ -700,7 +679,7 @@ export default function University({
                                             <button
                                                 type="button"
                                                 className="uni-edit-course uni-delete-button"
-                                                aria-label="Eliminar curso"
+                                                aria-label={uiT("Eliminar curso")}
                                                 onClick={() =>
                                                     setDeleting({
                                                         type: 'course',
@@ -728,11 +707,9 @@ export default function University({
                             </div>
 
                             <div className="uni-schedule-info">
-                                <h3>Mi horario semanal</h3>
+                                <h3>{uiT("Mi horario semanal")}</h3>
 
-                                <p>
-                                    Consulta y administra tus clases.
-                                </p>
+                                <p>{uiT("Consulta y administra tus clases.")}</p>
 
                                 <small>{selectedCycle.name}</small>
                             </div>
@@ -748,9 +725,7 @@ export default function University({
                         className="primary-button full-button"
                         onClick={() => setShowImport(true)}
                     >
-                        <CalendarDays size={19} />
-                        Importar horario PDF
-                    </button>
+                        <CalendarDays size={19} />{uiT("Importar horario PDF")}</button>
 
 
                     {selectedCycle && (
@@ -764,12 +739,9 @@ export default function University({
                             </div>
 
                             <div className="uni-schedule-info">
-                                <h3>Mis actividades académicas</h3>
+                                <h3>{uiT("Mis actividades académicas")}</h3>
 
-                                <p>
-                                    Organiza tus tareas, trabajos,
-                                    proyectos y exámenes.
-                                </p>
+                                <p>{uiT("Organiza tus tareas, trabajos, proyectos y exámenes.")}</p>
 
                                 <small>{selectedCycle.name}</small>
                             </div>
@@ -785,8 +757,8 @@ export default function University({
 
                     <div className="uni-section-heading">
                         <div>
-                            <h3>Clases de hoy</h3>
-                            <p>Tu jornada académica.</p>
+                            <h3>{uiT("Clases de hoy")}</h3>
+                            <p>{uiT("Tu jornada académica.")}</p>
                         </div>
 
                         <CalendarDays size={23} />
@@ -797,12 +769,9 @@ export default function University({
                             <Clock size={26} />
 
                             <div>
-                                <h4>No tienes clases programadas hoy</h4>
+                                <h4>{uiT("No tienes clases programadas hoy")}</h4>
 
-                                <p>
-                                    Tus horarios aparecerán aquí
-                                    cuando los registres.
-                                </p>
+                                <p>{uiT("Tus horarios aparecerán aquí cuando los registres.")}</p>
                             </div>
                         </div>
                     ) : (
@@ -827,9 +796,7 @@ export default function University({
                     )}
 
                     <div className="uni-footer">
-                        <Sparkles size={15} />
-                        Cada pequeño esfuerzo construye tu futuro.
-                    </div>
+                        <Sparkles size={15} />{uiT("Cada pequeño esfuerzo construye tu futuro.")}</div>
 
                     {error && (
                         <p className="uf-error">{error}</p>
@@ -852,7 +819,7 @@ export default function University({
                             className="uf-dialog"
                             role="dialog"
                             aria-modal="true"
-                            aria-label="Activar ciclo"
+                            aria-label={uiT("Activar ciclo")}
                             initial={{ scale: 0.9 }}
                             animate={{ scale: 1 }}
                         >
@@ -860,26 +827,22 @@ export default function University({
                                 <GraduationCap size={30} />
                             </div>
 
-                            <h3>¿Activar este ciclo?</h3>
+                            <h3>{uiT("¿Activar este ciclo?")}</h3>
 
                             <p>
-                                «{activating.name}» será tu ciclo activo.
-                                Los demás conservarán su información.
-                            </p>
+                                «{activating.name}{uiT("» será tu ciclo activo. Los demás conservarán su información.")}</p>
 
                             <div className="uf-dialog-actions">
                                 <button
                                     disabled={busy}
                                     onClick={() => setActivating(null)}
-                                >
-                                    Cancelar
-                                </button>
+                                >{uiT("Cancelar")}</button>
 
                                 <button
                                     disabled={busy}
                                     onClick={handleActivateCycle}
                                 >
-                                    {busy ? 'Activando...' : 'Confirmar'}
+                                    {busy ? uiT('Activando...') : uiT('Confirmar')}
                                 </button>
                             </div>
                         </motion.div>
@@ -901,7 +864,7 @@ export default function University({
                             className="uf-dialog"
                             role="dialog"
                             aria-modal="true"
-                            aria-label="Confirmar eliminación"
+                            aria-label={uiT("Confirmar eliminación")}
                             initial={{ scale: 0.9 }}
                             animate={{ scale: 1 }}
                             exit={{ scale: 0.9 }}
@@ -912,39 +875,33 @@ export default function University({
 
                             <h3>
                                 {deleting.type === 'cycle'
-                                    ? '¿Eliminar este ciclo?'
-                                    : '¿Eliminar este curso?'}
+                                    ? uiT('¿Eliminar este ciclo?')
+                                    : uiT('¿Eliminar este curso?')}
                             </h3>
 
-                            <p>
-                                Se eliminará permanentemente
-                                «{deleting.item.name}».
+                            <p>{uiT("Se eliminará permanentemente «")}{deleting.item.name}».
                             </p>
 
                             <p>
                                 {deleting.type === 'cycle'
-                                    ? 'También se eliminarán sus cursos, horarios, actividades académicas, eventos vinculados a la agenda y recordatorios.'
-                                    : 'También se eliminarán sus horarios, actividades académicas, eventos vinculados a la agenda y recordatorios.'}
+                                    ? uiT('También se eliminarán sus cursos, horarios, actividades académicas, eventos vinculados a la agenda y recordatorios.')
+                                    : uiT('También se eliminarán sus horarios, actividades académicas, eventos vinculados a la agenda y recordatorios.')}
                             </p>
 
-                            <p className="uni-delete-warning">
-                                Esta acción no se puede deshacer.
-                            </p>
+                            <p className="uni-delete-warning">{uiT("Esta acción no se puede deshacer.")}</p>
 
                             <div className="uf-dialog-actions">
                                 <button
                                     disabled={busy}
                                     onClick={() => setDeleting(null)}
-                                >
-                                    Cancelar
-                                </button>
+                                >{uiT("Cancelar")}</button>
 
                                 <button
                                     className="uni-confirm-delete"
                                     disabled={busy}
                                     onClick={handleDelete}
                                 >
-                                    {busy ? 'Eliminando...' : 'Eliminar'}
+                                    {busy ? uiT('Eliminando...') : uiT('Eliminar')}
                                 </button>
                             </div>
                         </motion.div>

@@ -1,3 +1,4 @@
+import { uiT, uiFmt } from "../services/i18n";
 import {
     useEffect,
     useState,
@@ -133,14 +134,11 @@ function OfflineMomentForm({
         >
             <h4>
                 {moment
-                    ? 'Editar recuerdo'
-                    : 'Nuevo recuerdo'}
+                    ? uiT('Editar recuerdo')
+                    : uiT('Nuevo recuerdo')}
             </h4>
 
-            <label>
-                Título
-
-                <input
+            <label>{uiT("Título")}<input
                     type="text"
                     maxLength={100}
                     value={title}
@@ -152,10 +150,7 @@ function OfflineMomentForm({
                 />
             </label>
 
-            <label>
-                Fecha
-
-                <input
+            <label>{uiT("Fecha")}<input
                     type="date"
                     value={date}
                     onChange={event =>
@@ -166,10 +161,7 @@ function OfflineMomentForm({
                 />
             </label>
 
-            <label>
-                Descripción
-
-                <textarea
+            <label>{uiT("Descripción")}<textarea
                     rows={4}
                     maxLength={3000}
                     value={description}
@@ -193,17 +185,13 @@ function OfflineMomentForm({
                     className="shared-moment-cancel"
                     onClick={onCancel}
                     disabled={saving}
-                >
-                    Cancelar
-                </button>
+                >{uiT("Cancelar")}</button>
 
                 <button
                     type="submit"
                     className="shared-moment-save"
                     disabled={saving || !title.trim()}
-                >
-                    Guardar pendiente
-                </button>
+                >{uiT("Guardar pendiente")}</button>
 
             </div>
         </form>
@@ -347,7 +335,7 @@ function CachedMoments({ accountId, space }) {
     if (!result) {
         return (
             <p>
-                {error || 'Cargando recuerdos locales...'}
+                {error || uiT('Cargando recuerdos locales...')}
             </p>
         );
     }
@@ -406,19 +394,16 @@ function CachedMoments({ accountId, space }) {
                 <Camera size={23} />
 
                 <div className="shared-moments-heading">
-                    <h3>Recuerdos guardados</h3>
+                    <h3>{uiT("Recuerdos guardados")}</h3>
 
                     <p>
-                        {moments.length} recuerdos locales
-                    </p>
+                        {moments.length}{uiT(" recuerdos locales")}</p>
                 </div>
             </div>
 
             {operations.length > 0 && (
                 <div className="shared-offline-banner">
-                    {operations.length} cambios pendientes
-                    de sincronización.
-                </div>
+                    {operations.length}{uiT(" cambios pendientes de sincronización.")}</div>
             )}
 
             {error && (
@@ -433,17 +418,15 @@ function CachedMoments({ accountId, space }) {
                     className="shared-moment-new"
                     disabled={busy || Boolean(form)}
                     onClick={() => setForm({ moment: null })}
-                >
-                    + Nuevo recuerdo
-                </button>
+                >{uiT("+ Nuevo recuerdo")}</button>
             )}
 
             {form && (
                 <SharedEditorCard
                     title={
                         form.moment
-                            ? 'Editar recuerdo'
-                            : 'Nuevo recuerdo'
+                            ? uiT('Editar recuerdo')
+                            : uiT('Nuevo recuerdo')
                     }
                     offline
                 >
@@ -473,8 +456,8 @@ function CachedMoments({ accountId, space }) {
                 {visibleMoments.length === 0 && (
                     <div className="shared-moments-empty">
                         <Heart size={30} />
-                        <h4>No encontramos recuerdos</h4>
-                        <p>Prueba con otra búsqueda o fecha.</p>
+                        <h4>{uiT("No encontramos recuerdos")}</h4>
+                        <p>{uiT("Prueba con otra búsqueda o fecha.")}</p>
                     </div>
                 )}
 
@@ -522,10 +505,9 @@ function CachedMoments({ accountId, space }) {
                                 <Heart size={13} />
 
                                 {own
-                                    ? 'Compartido por ti'
-                                    : `Compartido por ${space.partnerName ||
-                                    'tu persona especial'
-                                    }`
+                                    ? uiT('Compartido por ti')
+                                    : uiFmt("Compartido por {{0}}",(space.partnerName ||
+                                    'tu persona especial'))
                                 }
                             </div>
 
@@ -539,14 +521,14 @@ function CachedMoments({ accountId, space }) {
                                     <Clock3 size={14} />
 
                                     {op.status === 'conflict'
-                                        ? 'Cambio en conflicto'
+                                        ? uiT('Cambio en conflicto')
                                         : waitingConfirmation
-                                            ? 'Esperando confirmación'
+                                            ? uiT('Esperando confirmación')
                                             : removed
-                                                ? 'Eliminación pendiente'
+                                                ? uiT('Eliminación pendiente')
                                                 : op.operation === 'create'
-                                                    ? 'Creación pendiente'
-                                                    : 'Edición pendiente'
+                                                    ? uiT('Creación pendiente')
+                                                    : uiT('Edición pendiente')
                                     }
                                 </div>
                             )}
@@ -569,9 +551,7 @@ function CachedMoments({ accountId, space }) {
                                                     setForm({ moment })
                                                 }
                                             >
-                                                <Pencil size={15} />
-                                                Editar
-                                            </button>
+                                                <Pencil size={15} />{uiT("Editar")}</button>
 
                                             <button
                                                 type="button"
@@ -586,9 +566,7 @@ function CachedMoments({ accountId, space }) {
                                                     setDeleting(moment.id)
                                                 }
                                             >
-                                                <Trash2 size={15} />
-                                                Eliminar
-                                            </button>
+                                                <Trash2 size={15} />{uiT("Eliminar")}</button>
                                         </>
                                     )}
 
@@ -607,8 +585,8 @@ function CachedMoments({ accountId, space }) {
                                             <Undo2 size={15} />
 
                                             {op.status === 'conflict'
-                                                ? 'Descartar cambio'
-                                                : 'Deshacer cambio'}
+                                                ? uiT('Descartar cambio')
+                                                : uiT('Deshacer cambio')}
                                         </button>
                                     )}
 
@@ -618,10 +596,7 @@ function CachedMoments({ accountId, space }) {
                             {editable && deleting === moment.id && (
                                 <div className="shared-moment-form">
 
-                                    <p>
-                                        ¿Confirmar la eliminación
-                                        de este recuerdo?
-                                    </p>
+                                    <p>{uiT("¿Confirmar la eliminación de este recuerdo?")}</p>
 
                                     <div className="shared-moment-form-actions">
 
@@ -632,9 +607,7 @@ function CachedMoments({ accountId, space }) {
                                                 setDeleting(null)
                                             }
                                             disabled={busy}
-                                        >
-                                            Cancelar
-                                        </button>
+                                        >{uiT("Cancelar")}</button>
 
                                         <button
                                             type="button"
@@ -643,9 +616,7 @@ function CachedMoments({ accountId, space }) {
                                             onClick={() =>
                                                 deleteMoment(moment.id)
                                             }
-                                        >
-                                            Confirmar
-                                        </button>
+                                        >{uiT("Confirmar")}</button>
 
                                     </div>
                                 </div>
@@ -707,7 +678,7 @@ export default function OfflineSharedSpace({
                 if (active) {
                     setError(
                         err.message ||
-                        'No se pudo consultar la copia local.'
+                        uiT('No se pudo consultar la copia local.')
                     );
                 }
             });
@@ -740,10 +711,8 @@ export default function OfflineSharedSpace({
                     <Clock3 size={22} />
 
                     <div>
-                        <strong>Historial compartido</strong>
-                        <small>
-                            Recuerdos conservados · Solo lectura
-                        </small>
+                        <strong>{uiT("Historial compartido")}</strong>
+                        <small>{uiT("Recuerdos conservados · Solo lectura")}</small>
                     </div>
 
                     <span>
@@ -755,12 +724,9 @@ export default function OfflineSharedSpace({
                     <WifiOff size={22} />
 
                     <div>
-                        <strong>Modo sin conexión</strong>
+                        <strong>{uiT("Modo sin conexión")}</strong>
 
-                        <p>
-                            Puedes consultar tus recuerdos
-                            y guardar cambios localmente.
-                        </p>
+                        <p>{uiT("Puedes consultar tus recuerdos y guardar cambios localmente.")}</p>
                     </div>
                 </div>
             )}
@@ -772,13 +738,10 @@ export default function OfflineSharedSpace({
                             {error}
                         </p>
                     ) : !spaces ? (
-                        <p>Cargando recuerdos...</p>
+                        <p>{uiT("Cargando recuerdos...")}</p>
                     ) : spaces.length === 0 ? (
                         <div className="shared-moments-empty">
-                            <p>
-                                Conéctate primero a internet
-                                para descargar tus recuerdos.
-                            </p>
+                            <p>{uiT("Conéctate primero a internet para descargar tus recuerdos.")}</p>
                         </div>
                     ) : (
                         <>
@@ -786,7 +749,7 @@ export default function OfflineSharedSpace({
                                 <select
                                     className="shared-offline-select"
                                     value={selected ?? ''}
-                                    aria-label="Seleccionar historial"
+                                    aria-label={uiT("Seleccionar historial")}
                                     onChange={event =>
                                         setSelected(event.target.value)
                                     }
@@ -799,7 +762,7 @@ export default function OfflineSharedSpace({
                                             {space.partnerName}
 
                                             {space.status === 'ended'
-                                                ? ' · Finalizado'
+                                                ? uiT(' · Finalizado')
                                                 : ''}
                                         </option>
                                     ))}
@@ -808,13 +771,10 @@ export default function OfflineSharedSpace({
 
                             {currentSpace?.status === 'ended' && (
                                 <div className="shared-history-notice">
-                                    <strong>
-                                        Historial con {currentSpace.partnerName}
+                                    <strong>{uiT("Historial con ")}{currentSpace.partnerName}
                                     </strong>
 
-                                    <small>
-                                        Vinculación finalizada · Solo lectura
-                                    </small>
+                                    <small>{uiT("Vinculación finalizada · Solo lectura")}</small>
                                 </div>
                             )}
 

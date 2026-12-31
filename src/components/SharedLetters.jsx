@@ -1,3 +1,4 @@
+import { uiT, uiLocale } from "../services/i18n";
 import {
     useEffect,
     useRef,
@@ -126,7 +127,7 @@ function formatDate(value) {
 
     return new Date(
         `${value.slice(0, 10)}T12:00:00`
-    ).toLocaleDateString('es-PE', {
+    ).toLocaleDateString(uiLocale(), {
         day: 'numeric',
         month: 'long',
         year: 'numeric'
@@ -403,14 +404,14 @@ export default function SharedLetters({
                 </div>
 
                 <div className="shared-moments-heading">
-                    <h3>Cartas y mensajes</h3>
-                    <p>Palabras que merecen quedarse</p>
+                    <h3>{uiT("Cartas y mensajes")}</h3>
+                    <p>{uiT("Palabras que merecen quedarse")}</p>
                 </div>
 
                 <button
                     type="button"
                     className="shared-moments-refresh"
-                    aria-label="Actualizar cartas"
+                    aria-label={uiT("Actualizar cartas")}
                     disabled={
                         busy || connected !== true
                     }
@@ -424,18 +425,12 @@ export default function SharedLetters({
                 <div className="shl-offline">
                     <WifiOff size={17} />
 
-                    <span>
-                        Sin conexión. Tus borradores
-                        y cartas descargadas están disponibles.
-                    </span>
+                    <span>{uiT("Sin conexión. Tus borradores y cartas descargadas están disponibles.")}</span>
                 </div>
             )}
 
             {readOnly && (
-                <div className="shl-offline">
-                    Vinculación finalizada.
-                    No puedes enviar cartas nuevas.
-                </div>
+                <div className="shl-offline">{uiT("Vinculación finalizada. No puedes enviar cartas nuevas.")}</div>
             )}
 
             <div className="shl-stats">
@@ -443,19 +438,19 @@ export default function SharedLetters({
                 <div>
                     <Mail size={20} />
                     <strong>{received}</strong>
-                    <small>Recibidas</small>
+                    <small>{uiT("Recibidas")}</small>
                 </div>
 
                 <div>
                     <Send size={20} />
                     <strong>{sent}</strong>
-                    <small>Enviadas</small>
+                    <small>{uiT("Enviadas")}</small>
                 </div>
 
                 <div>
                     <Clock3 size={20} />
                     <strong>{pending}</strong>
-                    <small>Pendientes</small>
+                    <small>{uiT("Pendientes")}</small>
                 </div>
 
             </div>
@@ -471,9 +466,7 @@ export default function SharedLetters({
                         setForm({ row: null });
                     }}
                 >
-                    <Plus size={20} />
-                    Escribir una carta
-                </button>
+                    <Plus size={20} />{uiT("Escribir una carta")}</button>
             )}
 
             {cards.length > 0 && (
@@ -495,54 +488,49 @@ export default function SharedLetters({
                         statusOptions={[
                             {
                                 id: 'draft',
-                                label: 'Borradores'
+                                label: uiT('Borradores')
                             },
                             {
                                 id: 'queued',
-                                label: 'Envíos pendientes'
+                                label: uiT('Envíos pendientes')
                             },
                             {
                                 id: 'future',
-                                label: 'Futuras'
+                                label: uiT('Futuras')
                             },
                             {
                                 id: 'sealed',
-                                label: 'Por abrir'
+                                label: uiT('Por abrir')
                             },
                             {
                                 id: 'opened',
-                                label: 'Abiertas'
+                                label: uiT('Abiertas')
                             },
                             {
                                 id: 'rejected',
-                                label: 'Rechazadas'
+                                label: uiT('Rechazadas')
                             }
                         ]}
                     />
 
-                    <small className="shl-filter-note">
-                        Los filtros de fecha utilizan la fecha
-                        de apertura o, si no existe, la de creación.
-                    </small>
+                    <small className="shl-filter-note">{uiT("Los filtros de fecha utilizan la fecha de apertura o, si no existe, la de creación.")}</small>
                 </>
             )}
 
             {rows === undefined ? (
-                <p className="shared-moments-empty">
-                    Cargando tus cartas...
-                </p>
+                <p className="shared-moments-empty">{uiT("Cargando tus cartas...")}</p>
             ) : visible.length === 0 && !form ? (
                 <div className="sl-empty">
                     <Mail size={38} />
                     <h3>
                         {cards.length
-                            ? 'No hay coincidencias'
-                            : 'Su historia comienza aquí'}
+                            ? uiT('No hay coincidencias')
+                            : uiT('Su historia comienza aquí')}
                     </h3>
                     <p>
                         {cards.length
-                            ? 'Prueba con otros filtros.'
-                            : 'Todavía no tienen cartas compartidas.'}
+                            ? uiT('Prueba con otros filtros.')
+                            : uiT('Todavía no tienen cartas compartidas.')}
                     </p>
                 </div>
             ) : (
@@ -579,8 +567,8 @@ export default function SharedLetters({
                             future: 'Carta futura',
                             sealed: own
                                 ? 'Enviada'
-                                : 'Por abrir',
-                            opened: 'Abierta',
+                                : uiT('Por abrir'),
+                            opened: uiT('Abierta'),
                             rejected: 'Rechazada'
                         };
 
@@ -620,9 +608,8 @@ export default function SharedLetters({
 
                                     <h3>{letter.title}</h3>
 
-                                    <p>
-                                        De {letter.sender}
-                                        {' para '}
+                                    <p>{uiT("De ")}{letter.sender}
+                                        {uiT(' para ')}
                                         {letter.recipient}
                                     </p>
 
@@ -634,8 +621,8 @@ export default function SharedLetters({
 
                                     <small className="shl-direction">
                                         {own
-                                            ? 'Escrita por ti'
-                                            : 'Recibida de tu pareja'}
+                                            ? uiT('Escrita por ti')
+                                            : uiT('Recibida de tu pareja')}
                                     </small>
 
                                     {row.lastError && (
@@ -661,8 +648,8 @@ export default function SharedLetters({
                                             <MailOpen size={16} />
 
                                             {local
-                                                ? 'Vista previa'
-                                                : 'Leer'}
+                                                ? uiT('Vista previa')
+                                                : uiT('Leer')}
                                         </button>
                                     )}
 
@@ -671,7 +658,7 @@ export default function SharedLetters({
                                             <>
                                                 <button
                                                     type="button"
-                                                    aria-label="Editar borrador"
+                                                    aria-label={uiT("Editar borrador")}
                                                     disabled={busy || Boolean(form)}
                                                     onClick={() =>
                                                         setForm({ row })
@@ -694,9 +681,7 @@ export default function SharedLetters({
                                                         })
                                                     }
                                                 >
-                                                    <Send size={16} />
-                                                    Enviar
-                                                </button>
+                                                    <Send size={16} />{uiT("Enviar")}</button>
                                             </>
                                         )}
 
@@ -704,7 +689,7 @@ export default function SharedLetters({
                                         <button
                                             type="button"
                                             className="sl-delete-button"
-                                            aria-label="Descartar carta local"
+                                            aria-label={uiT("Descartar carta local")}
                                             disabled={busy || Boolean(form)}
                                             onClick={() =>
                                                 setConfirmation({
@@ -734,9 +719,7 @@ export default function SharedLetters({
                                                         row
                                                     })
                                                 }
-                                            >
-                                                Rechazar
-                                            </button>
+                                            >{uiT("Rechazar")}</button>
                                         )}
 
                                 </div>
@@ -752,8 +735,8 @@ export default function SharedLetters({
                 <SharedEditorCard
                     title={
                         form.row
-                            ? 'Editar borrador'
-                            : 'Escribir una carta'
+                            ? uiT('Editar borrador')
+                            : uiT('Escribir una carta')
                     }
                     accent="#fb7185"
                     offline={connected === false}
@@ -788,22 +771,22 @@ export default function SharedLetters({
                 open={Boolean(confirmation)}
                 title={
                     confirmation?.type === 'send'
-                        ? '¿Enviar esta carta?'
+                        ? uiT('¿Enviar esta carta?')
                         : confirmation?.type === 'reject'
-                            ? '¿Rechazar esta carta?'
-                            : '¿Descartar la carta?'
+                            ? uiT('¿Rechazar esta carta?')
+                            : uiT('¿Descartar la carta?')
                 }
                 message={
                     confirmation?.type === 'send'
-                        ? 'Una vez preparada para enviarse, no podrás modificarla.'
+                        ? uiT('Una vez preparada para enviarse, no podrás modificarla.')
                         : confirmation?.type === 'reject'
-                            ? 'No podrás abrir su contenido después de rechazarla.'
-                            : 'Se eliminará únicamente la carta local seleccionada.'
+                            ? uiT('No podrás abrir su contenido después de rechazarla.')
+                            : uiT('Se eliminará únicamente la carta local seleccionada.')
                 }
                 confirmText={
                     confirmation?.type === 'send'
-                        ? 'Enviar carta'
-                        : 'Confirmar'
+                        ? uiT('Enviar carta')
+                        : uiT('Confirmar')
                 }
                 danger={confirmation?.type !== 'send'}
                 onConfirm={confirmAction}

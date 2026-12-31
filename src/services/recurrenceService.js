@@ -1,3 +1,4 @@
+import { uiT } from './i18n';
 import { db } from './database';
 
 import {
@@ -19,22 +20,22 @@ import { Capacitor } from '@capacitor/core';
 import { LocalNotifications } from '@capacitor/local-notifications';
 
 export const recurrenceOptions = [
-    { value: 'none', label: 'No repetir' },
-    { value: 'daily', label: 'Diariamente' },
-    { value: 'weekly', label: 'Semanalmente' },
-    { value: 'monthly', label: 'Mensualmente' },
-    { value: 'yearly', label: 'Anualmente' },
-    { value: 'custom', label: 'Personalizada' }
+    { value: 'none', label: uiT('No repetir') },
+    { value: 'daily', label: uiT('Diariamente') },
+    { value: 'weekly', label: uiT('Semanalmente') },
+    { value: 'monthly', label: uiT('Mensualmente') },
+    { value: 'yearly', label: uiT('Anualmente') },
+    { value: 'custom', label: uiT('Personalizada') }
 ];
 
 export const recurrenceDays = [
-    { value: 1, label: 'Lun' },
-    { value: 2, label: 'Mar' },
-    { value: 3, label: 'Mié' },
-    { value: 4, label: 'Jue' },
-    { value: 5, label: 'Vie' },
-    { value: 6, label: 'Sáb' },
-    { value: 0, label: 'Dom' }
+    { value: 1, label: uiT('Lun') },
+    { value: 2, label: uiT('Mar') },
+    { value: 3, label: uiT('Mié') },
+    { value: 4, label: uiT('Jue') },
+    { value: 5, label: uiT('Vie') },
+    { value: 6, label: uiT('Sáb') },
+    { value: 0, label: uiT('Dom') }
 ];
 
 export function getDefaultRecurrence() {

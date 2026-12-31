@@ -1,3 +1,4 @@
+import { uiT, uiFmt, uiLocale } from "../services/i18n";
 import { useState, useEffect, useCallback } from 'react';
 import { motion } from 'motion/react';
 import {
@@ -85,26 +86,26 @@ function calculateRelationship(date) {
 const spaces = [
     {
         id: 'moments',
-        title: 'Nuestros momentos',
-        description: 'Recuerdos que merecen quedarse',
+        title: uiT('Nuestros momentos'),
+        description: uiT('Recuerdos que merecen quedarse'),
         icon: Camera
     },
     {
         id: 'wishes',
-        title: 'Nuestros deseos',
-        description: 'Sueños y planes por cumplir',
+        title: uiT('Nuestros deseos'),
+        description: uiT('Sueños y planes por cumplir'),
         icon: Gift
     },
     {
         id: 'dates',
-        title: 'Fechas especiales',
-        description: 'Días que nunca queremos olvidar',
+        title: uiT('Fechas especiales'),
+        description: uiT('Días que nunca queremos olvidar'),
         icon: CalendarHeart
     },
     {
         id: 'letters',
-        title: 'Cartas y mensajes',
-        description: 'Palabras que nacen del corazón',
+        title: uiT('Cartas y mensajes'),
+        description: uiT('Palabras que nacen del corazón'),
         icon: Mail
     }
 ];
@@ -266,15 +267,11 @@ export default function SpecialPerson({
                 </div>
 
                 <span className="love-label">
-                    <Sparkles size={14} />
-                    NUESTRO PEQUEÑO UNIVERSO
-                </span>
+                    <Sparkles size={14} />{uiT("NUESTRO PEQUEÑO UNIVERSO")}</span>
 
                 <h2>{profile.specialPersonName}</h2>
 
-                <p>
-                    Hay momentos que el tiempo nunca podrá borrar.
-                </p>
+                <p>{uiT("Hay momentos que el tiempo nunca podrá borrar.")}</p>
 
                 {relationship && (
                     <>
@@ -294,9 +291,8 @@ export default function SpecialPerson({
                         </div>
 
                         <span className="love-total-days">
-                            {relationship.totalDays.toLocaleString('es-PE')}
-                            {' '}días de nuestra historia
-                        </span>
+                            {relationship.totalDays.toLocaleString(uiLocale())}
+                            {' '}{uiT("días de nuestra historia")}</span>
                     </>
                 )}
             </motion.section>
@@ -310,18 +306,14 @@ export default function SpecialPerson({
                         setSharedNotificationTarget(null);
                         setSpaceMode('personal');
                     }}
-                >
-                    Mi espacio
-                </button>
+                >{uiT("Mi espacio")}</button>
 
                 <button
                     type="button"
                     className={spaceMode === 'shared' ? 'active' : ''}
                     aria-pressed={spaceMode === 'shared'}
                     onClick={() => setSpaceMode('shared')}
-                >
-                    Nuestro espacio
-                </button>
+                >{uiT("Nuestro espacio")}</button>
             </div>
 
             {spaceMode === 'shared' ? (
@@ -339,17 +331,17 @@ export default function SpecialPerson({
                             </div>
 
                             <div className="love-anniversary-content">
-                                <span>Próximo aniversario</span>
+                                <span>{uiT("Próximo aniversario")}</span>
 
                                 <h3>
                                     {relationship.remainingDays === 0
-                                        ? '¡Feliz aniversario!'
-                                        : `Faltan ${relationship.remainingDays} días`}
+                                        ? uiT('¡Feliz aniversario!')
+                                        : uiFmt("Faltan {{0}} días",(relationship.remainingDays))}
                                 </h3>
 
                                 <p>
                                     {relationship.anniversary.toLocaleDateString(
-                                        'es-PE',
+                                        uiLocale(),
                                         {
                                             day: 'numeric',
                                             month: 'long',
@@ -364,18 +356,15 @@ export default function SpecialPerson({
                             <CalendarHeart size={28} />
 
                             <div>
-                                <h3>Nuestra historia</h3>
-                                <p>
-                                    Configura una fecha de aniversario válida
-                                    desde los ajustes de tu perfil.
-                                </p>
+                                <h3>{uiT("Nuestra historia")}</h3>
+                                <p>{uiT("Configura una fecha de aniversario válida desde los ajustes de tu perfil.")}</p>
                             </div>
                         </section>
                     )}
 
                     <div className="love-section-heading">
-                        <h3>Nuestros espacios</h3>
-                        <p>Pequeños detalles, grandes recuerdos.</p>
+                        <h3>{uiT("Nuestros espacios")}</h3>
+                        <p>{uiT("Pequeños detalles, grandes recuerdos.")}</p>
                     </div>
 
                     <div className="love-spaces">
@@ -399,12 +388,12 @@ export default function SpecialPerson({
                                     <span>{description}</span>
                                     <small>
                                         {id === 'moments'
-                                            ? 'Explorar recuerdos'
+                                            ? uiT('Explorar recuerdos')
                                             : id === 'wishes'
-                                                ? 'Explorar nuestros sueños'
+                                                ? uiT('Explorar nuestros sueños')
                                                 : id === 'dates'
-                                                    ? 'Recordar días especiales'
-                                                    : 'Leer nuestras cartas'}
+                                                    ? uiT('Recordar días especiales')
+                                                    : uiT('Leer nuestras cartas')}
                                     </small>
                                 </div>
 
@@ -415,7 +404,7 @@ export default function SpecialPerson({
 
                     <div className="love-footer">
                         <Heart size={14} />
-                        <span>Lo bonito también merece ser recordado.</span>
+                        <span>{uiT("Lo bonito también merece ser recordado.")}</span>
                     </div>
                 </>
             )}

@@ -1,3 +1,4 @@
+import { uiT } from "../services/i18n";
 import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 
@@ -70,9 +71,7 @@ export default function SharedEditorCard({
             >
                 {offline && (
                     <div className="shared-editor-offline">
-                        <span />
-                        Trabajando sin conexión
-                    </div>
+                        <span />{uiT("Trabajando sin conexión")}</div>
                 )}
 
                 {children}

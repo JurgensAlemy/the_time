@@ -1,3 +1,4 @@
+import { uiT } from "../services/i18n";
 import { useState } from 'react';
 import { motion } from 'motion/react';
 import {
@@ -8,11 +9,11 @@ import {
 import '../styles/special-wishes.css';
 
 export const wishCategories = [
-  { id: 'travel', label: 'Viajes', icon: Plane },
-  { id: 'date', label: 'Citas', icon: Utensils },
-  { id: 'shopping', label: 'Compras', icon: ShoppingBag },
-  { id: 'experience', label: 'Experiencias', icon: Camera },
-  { id: 'other', label: 'Otros', icon: Sparkles }
+  { id: 'travel', label: uiT('Viajes'), icon: Plane },
+  { id: 'date', label: uiT('Citas'), icon: Utensils },
+  { id: 'shopping', label: uiT('Compras'), icon: ShoppingBag },
+  { id: 'experience', label: uiT('Experiencias'), icon: Camera },
+  { id: 'other', label: uiT('Otros'), icon: Sparkles }
 ];
 
 export default function WishForm({
@@ -45,7 +46,7 @@ export default function WishForm({
     if (saving) return;
 
     if (!title.trim()) {
-      setError('Escribe un título para tu deseo.');
+      setError(uiT('Escribe un título para tu deseo.'));
       return;
     }
 
@@ -60,7 +61,7 @@ export default function WishForm({
         targetDate
       });
     } catch (error) {
-      setError('No se pudo guardar el deseo.');
+      setError(uiT('No se pudo guardar el deseo.'));
     } finally {
       setSaving(false);
     }
@@ -77,11 +78,11 @@ export default function WishForm({
         <div>
           <h2>
             {initialData
-              ? 'Editar deseo'
-              : 'Nuevo deseo'}
+              ? uiT('Editar deseo')
+              : uiT('Nuevo deseo')}
           </h2>
 
-          <p>Los sueños son más bonitos juntos.</p>
+          <p>{uiT("Los sueños son más bonitos juntos.")}</p>
         </div>
 
         <button
@@ -89,7 +90,7 @@ export default function WishForm({
           className="wish-close"
           onClick={onCancel}
           disabled={saving}
-          aria-label="Cerrar formulario"
+          aria-label={uiT("Cerrar formulario")}
         >
           <X size={22} />
         </button>
@@ -97,24 +98,24 @@ export default function WishForm({
 
       <div className="wish-form-decoration">
         <Heart size={35} fill="currentColor" />
-        <span>Un sueño por cumplir</span>
+        <span>{uiT("Un sueño por cumplir")}</span>
       </div>
 
       <label className="wish-field">
-        <span>¿Qué queremos hacer?</span>
+        <span>{uiT("¿Qué queremos hacer?")}</span>
 
         <input
           type="text"
           value={title}
           onChange={e => setTitle(e.target.value)}
-          placeholder="Ej. Viajar juntos a Cusco"
+          placeholder={uiT("Ej. Viajar juntos a Cusco")}
           maxLength={100}
           required
         />
       </label>
 
       <div className="wish-field">
-        <span>Categoría</span>
+        <span>{uiT("Categoría")}</span>
 
         <div className="wish-categories">
           {wishCategories.map(({
@@ -138,7 +139,7 @@ export default function WishForm({
       </div>
 
       <label className="wish-field">
-        <span>Fecha objetivo (opcional)</span>
+        <span>{uiT("Fecha objetivo (opcional)")}</span>
 
         <input
           type="date"
@@ -146,18 +147,16 @@ export default function WishForm({
           onChange={e => setTargetDate(e.target.value)}
         />
 
-        <small>
-          No todos los sueños necesitan una fecha.
-        </small>
+        <small>{uiT("No todos los sueños necesitan una fecha.")}</small>
       </label>
 
       <label className="wish-field">
-        <span>Cuéntame más</span>
+        <span>{uiT("Cuéntame más")}</span>
 
         <textarea
           value={description}
           onChange={e => setDescription(e.target.value)}
-          placeholder="¿Cómo imaginamos este momento?"
+          placeholder={uiT("¿Cómo imaginamos este momento?")}
           rows={5}
           maxLength={2000}
         />
@@ -185,15 +184,13 @@ export default function WishForm({
         )}
 
         {saving
-          ? 'Guardando...'
+          ? uiT('Guardando...')
           : initialData
-            ? 'Guardar cambios'
-            : 'Guardar deseo'}
+            ? uiT('Guardar cambios')
+            : uiT('Guardar deseo')}
       </motion.button>
 
-      <p className="wish-form-footer">
-        Hoy un deseo, mañana un recuerdo.
-      </p>
+      <p className="wish-form-footer">{uiT("Hoy un deseo, mañana un recuerdo.")}</p>
     </motion.form>
   );
 }

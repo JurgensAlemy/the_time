@@ -1,3 +1,4 @@
+import { uiT } from "../services/i18n";
 import { motion, useReducedMotion } from 'motion/react';
 import { Heart, Sparkles, X, Music } from 'lucide-react';
 
@@ -38,7 +39,7 @@ export default function AnniversaryCelebration({
             exit={{ opacity: 0 }}
             role="dialog"
             aria-modal="true"
-            aria-label="Celebración de aniversario"
+            aria-label={uiT("Celebración de aniversario")}
             style={{
                 '--ac-color':
                     profile.specialPersonColor || '#f472b6'
@@ -93,7 +94,7 @@ export default function AnniversaryCelebration({
             <button
                 className="ac-close"
                 onClick={onClose}
-                aria-label="Cerrar celebración"
+                aria-label={uiT("Cerrar celebración")}
             >
                 <X size={24} />
             </button>
@@ -117,9 +118,7 @@ export default function AnniversaryCelebration({
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ delay: 0.3 }}
-                >
-                    HOY ES UN DÍA ESPECIAL
-                </motion.span>
+                >{uiT("HOY ES UN DÍA ESPECIAL")}</motion.span>
 
                 <div className="ac-heart-stage">
                     {!reducedMotion &&
@@ -176,9 +175,7 @@ export default function AnniversaryCelebration({
                     initial={{ opacity: 0, y: 15 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.7 }}
-                >
-                    ¡Feliz aniversario!
-                </motion.h1>
+                >{uiT("¡Feliz aniversario!")}</motion.h1>
 
                 <motion.div
                     className="ac-names"
@@ -208,8 +205,8 @@ export default function AnniversaryCelebration({
 
                     <span>
                         {years === 1
-                            ? 'año juntos'
-                            : 'años juntos'}
+                            ? uiT('año juntos')
+                            : uiT('años juntos')}
                     </span>
                 </motion.div>
 
@@ -218,21 +215,14 @@ export default function AnniversaryCelebration({
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 1.9 }}
-                >
-                    Cada momento, cada sonrisa y cada
-                    recuerdo forman parte de una historia
-                    que merece seguir creciendo.
-                </motion.p>
+                >{uiT("Cada momento, cada sonrisa y cada recuerdo forman parte de una historia que merece seguir creciendo.")}</motion.p>
 
                 <motion.p
                     className="ac-dedication"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ delay: 2.3 }}
-                >
-                    Por muchos años más de amor,
-                    sueños y aventuras juntos.
-                </motion.p>
+                >{uiT("Por muchos años más de amor, sueños y aventuras juntos.")}</motion.p>
 
                 <motion.div
                     className="ac-actions"
@@ -247,10 +237,7 @@ export default function AnniversaryCelebration({
                         <Heart
                             size={18}
                             fill="currentColor"
-                        />
-
-                        Seguir escribiendo nuestra historia
-                    </button>
+                        />{uiT("Seguir escribiendo nuestra historia")}</button>
 
                     <button
                         className="ac-sound"
@@ -258,14 +245,10 @@ export default function AnniversaryCelebration({
                             void playCelebrationSound()
                         }
                     >
-                        <Music size={16} />
-                        Reproducir melodía
-                    </button>
+                        <Music size={16} />{uiT("Reproducir melodía")}</button>
                 </motion.div>
 
-                <span className="ac-footer">
-                    Con cariño, The Time.
-                </span>
+                <span className="ac-footer">{uiT("Con cariño, The Time.")}</span>
             </motion.div>
         </motion.div>
     );
