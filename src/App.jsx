@@ -1,6 +1,6 @@
 import { syncAndroidBrandColor } from './services/androidBrandService';
 
-import { useState, useEffect, useRef } from 'react';
+import { Fragment, useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
@@ -133,6 +133,13 @@ import {
 } from './services/sharedPushService';
 
 import './App.css';
+
+// THE_TIME_IOS_VISUAL_V1: preservar el diseño y navegación originales de Android.
+const ttIosPwa = import.meta.env.VITE_THE_TIME_PWA === '1' &&
+  (/iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+const TTAppScroll = ttIosPwa ? 'div' : Fragment;
+
 
 const navigation = [
   { id: 'home', label: 'Inicio', icon: House },
@@ -1575,7 +1582,13 @@ export default function App() {
   }, [toast]);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (ttIosPwa) {
+      const scroller = document.querySelector('.tt-app-scroll');
+      if (scroller) scroller.scrollTop = 0;
+      else window.scrollTo(0, 0);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
   }, [page]);
 
   const hour = now.getHours();
@@ -2169,6 +2182,7 @@ export default function App() {
   return (
     <div className="app-shell">
 
+      <TTAppScroll {...(ttIosPwa ? {className: 'tt-app-scroll'} : {})}>
       <header className="app-header">
         <button className="brand" onClick={() => navigateTo('home')} disabled={navigationLocked}>
           <Logo size={44} />
@@ -2215,13 +2229,13 @@ export default function App() {
       </header>
 
       <main className="app-content">
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode={ttIosPwa ? 'sync' : 'wait'}>
           <motion.div
             key={page}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2 }}
+            initial={ttIosPwa ? false : { opacity: 0, y: 12 }}
+            animate={ttIosPwa ? undefined : { opacity: 1, y: 0 }}
+            exit={ttIosPwa ? undefined : { opacity: 0, y: -8 }}
+            transition={{ duration: ttIosPwa ? 0 : 0.2 }}
           >
             {page === 'home' ? (
               <>
@@ -2506,6 +2520,7 @@ export default function App() {
           </motion.div>
         </AnimatePresence>
       </main>
+      </TTAppScroll>
 
       <AnimatePresence>
         {bulkDeleteEvents.length > 0 && (

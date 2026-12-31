@@ -11,3 +11,91 @@
 .tt-install-note{color:#d8d1e7;background:#262033;border:1px solid #45395b;border-radius:12px;padding:12px;font-size:13px}
 .tt-install-ok{display:block;width:100%;margin-top:17px;border:0;border-radius:12px;background:#8b68db;color:#101018;padding:13px;font:700 15px system-ui;cursor:pointer}
 .tt-install-guide button:focus-visible{outline:3px solid #d4bfff;outline-offset:3px}
+
+/* THE_TIME_IOS_VISUAL_V1: solo se sirve en PWA; clase exclusiva del navegador de Apple. */
+html.tt-ios-pwa {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+.tt-ios-pwa .hero-decoration {
+  animation: none !important;
+  transform: none !important;
+  will-change: auto;
+  pointer-events: none;
+}
+
+/* El contenido entero (incluido el encabezado) se desplaza en su propio panel.
+   La navegación no forma parte del área de desplazamiento. */
+html.tt-ios-pwa:has(.app-shell),
+html.tt-ios-pwa:has(.app-shell) body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+.tt-ios-pwa .app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  height: var(--tt-visual-height, 100dvh);
+  min-height: 0;
+  padding-bottom: 0;
+  overflow: hidden;
+}
+.tt-ios-pwa .tt-app-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  padding-bottom: 24px;
+  scroll-padding-bottom: 28px;
+}
+.tt-ios-pwa .bottom-nav {
+  position: relative;
+  flex: 0 0 auto;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  transform: none !important;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  border-radius: 24px 24px 0 0;
+  background: var(--surface);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+}
+.tt-ios-pwa .nav-icon,
+.tt-ios-pwa .nav-item {
+  transition: none !important;
+}
+.tt-ios-pwa .voice-nav .nav-icon {
+  box-shadow: 0 3px 10px #0003;
+}
+
+/* iOS suele ampliar la vista al enfocar controles con letra menor a 16 px. */
+.tt-ios-pwa input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]):not([type=hidden]):not([type=button]):not([type=submit]):not([type=reset]):not([type=image]),
+.tt-ios-pwa textarea,
+.tt-ios-pwa select,
+.tt-ios-pwa [contenteditable="true"] {
+  font-size: max(16px, 1em) !important;
+  min-width: 0;
+}
+.tt-ios-pwa.tt-ios-editing .bottom-nav {
+  display: none;
+}
+.tt-ios-pwa.tt-ios-editing .tt-app-scroll {
+  padding-bottom: 16px;
+}
+/* La regla global anterior acorta animaciones a 0,01 ms. Una animación
+   infinita con esa duración puede producir parpadeos; termina tras una vuelta. */
+@media (prefers-reduced-motion: reduce) {
+  .tt-ios-pwa *,
+  .tt-ios-pwa *::before,
+  .tt-ios-pwa *::after {
+    animation-iteration-count: 1 !important;
+  }
+}
