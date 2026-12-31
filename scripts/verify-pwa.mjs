@@ -22,6 +22,13 @@ try {
     const n=icon==='icon-192.png'?192:icon==='icon-512.png'?512:180;
     if(b.readUInt32BE(16)!==n||b.readUInt32BE(20)!==n)throw new Error('Dimensiones incorrectas: '+icon);
   }
+  // THE_TIME_DOWNLOAD_PORTAL_V1
+  for (const name of ['index.html','portal.css','assets/logo.png','assets/the-time-agenda.webp','assets/the-time-jk.webp','assets/the-time-notas.webp']){
+    if(!fs.statSync(path.join(root,'descargar',name)).isFile())throw new Error('Falta recurso del portal: '+name);
+  }
+  const portalHtml=fs.readFileSync(path.join(root,'descargar','index.html'),'utf8');
+  if(!portalHtml.includes('https://github.com/JurgensAlemy/the_time/releases/download/v1.0.1/TheTime-1.0.1.apk')||!portalHtml.includes('href="/"'))throw new Error('Enlaces de descarga del portal incorrectos.');
+  console.log('VERIFICACIÓN PORTAL: HTML, estilos, capturas y rutas correctos.');
   console.log('VERIFICACIÓN PWA: manifiesto, iconos, HTML, service worker y '+urls.length+' recursos presentes.');
   console.log('La comprobación de archivos no sustituye la prueba en Safari y en modo avión.');
 }catch(e){console.error(e.message);process.exitCode=1;}

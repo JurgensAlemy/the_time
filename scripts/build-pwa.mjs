@@ -85,6 +85,11 @@ function build() {
   if(result.error)throw result.error;
   if(result.status!==0)throw new Error('Falló la compilación de Vite. No se generó una PWA válida.');
   preparePwaOutput();
+  // THE_TIME_DOWNLOAD_PORTAL_V1: fuera de la precaché de la app.
+  const portalTarget = path.join(out, 'descargar');
+  if (fs.existsSync(portalTarget)) throw new Error('Colisión: dist-pwa/descargar ya existe.');
+  fs.cpSync(path.join(root, 'scripts', 'thetime-descargas'), portalTarget, { recursive: true, errorOnExist: true, force: false });
+  console.log(prefix, 'Portal de descarga: /descargar/index.html');
 }
 if (process.argv[1] && path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   try{build();}catch(e){console.error(prefix,e.message);process.exitCode=1;}
