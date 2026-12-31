@@ -119,6 +119,8 @@ export default function JKAssistant({onNavigate,onSaveProfile,onNavigationLock,w
     const messages = state?.messages ?? [];
     const memories = state?.memories ?? [];
     const modelReady=Boolean(status?.engineReady&&status?.modelReady);
+    // THE_TIME_PWA_IOS_V1
+    const pwaMode = import.meta.env.VITE_THE_TIME_PWA === '1';
     const ready = Boolean(state);
     const locked = working || thinking || listening || speaking || !state;
     const backupActive=draftAction?.kind==='backup';
@@ -345,7 +347,7 @@ export default function JKAssistant({onNavigate,onSaveProfile,onNavigationLock,w
                 setAgendaView(null);
                 setWorking(false);
                 if(privateBackup){const answer='No entendí qué operación de respaldo necesitas. Pídeme crear, verificar o restaurar una copia; no dictes tu contraseña.';await saveJKActionExchange('Solicitud de copia de seguridad.',answer);await playActionAnswer(answer);return;}
-                if(!modelReady){const answer='Puedo consultar tus datos locales, pero el modelo de conversación todavía no está listo. Inténtalo de nuevo cuando esté disponible.';await saveJKActionExchange(text.trim(),answer);await playActionAnswer(answer);return;}
+                if(!modelReady){const answer=pwaMode?'En la versión web puedo ayudarte con las funciones locales disponibles por texto. El modelo generativo de JK está incluido únicamente en la APK de Android.':'Puedo consultar tus datos locales, pero el modelo de conversación todavía no está listo. Inténtalo de nuevo cuando esté disponible.';await saveJKActionExchange(text.trim(),answer);await playActionAnswer(answer);return;}
                 const answer = await sendJKMessage(text.trim(),correctionNote,{conversationOnly:!allowApp});
                 console.debug('[JK] Conversación generativa',Math.round(performance.now()-begin),'ms');
                 if(answer!==null)await playActionAnswer(answer);
@@ -527,7 +529,8 @@ export default function JKAssistant({onNavigate,onSaveProfile,onNavigationLock,w
                 </div>
             </div>
 
-            {!modelReady && (
+            {pwaMode && <div className="jk-model-status" role="status"><div><strong>JK · modo web</strong><p>Las funciones locales por texto se conservan. El modelo generativo y el motor de voz requieren la APK de Android; no están incluidos en esta versión para iPhone.</p></div></div>}
+            {!modelReady && !pwaMode && (
                 <div className="jk-model-status" role="status">
                     <div><strong>{statusLoading?'Preparando modelo local…':'Modelo de conversación no disponible'}</strong>
                     <p>{statusLoading?'Si es la primera apertura, la preparación puede tardar. No se usa internet.':status?.modelImportError||'Puedes seguir usando las funciones locales de The Time.'}</p></div>

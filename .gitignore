@@ -65,3 +65,6 @@ android/app/src/main/assets/jk-voice/
 JK-respaldo-*/
 RECONEXION-ADB.txt
 RESULTADOS-PRUEBAS.json
+
+# The Time PWA (salida local y respaldos)
+dist-pwa/

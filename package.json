@@ -7,7 +7,10 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:pwa": "node scripts/build-pwa.mjs",
+    "preview:pwa": "vite preview --outDir dist-pwa --host 127.0.0.1",
+    "verify:pwa": "node scripts/verify-pwa.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^9.0.0",

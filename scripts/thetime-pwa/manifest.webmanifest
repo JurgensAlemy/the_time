@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "The Time",
+  "short_name": "The Time",
+  "description": "Organiza tus actividades, notas, estudios y recuerdos.",
+  "lang": "es-PE",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#111019",
+  "theme_color": "#111019",
+  "icons": [
+    { "src": "/thetime-pwa/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/thetime-pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

@@ -1,0 +1,27 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..','dist-pwa');
+const names=['index.html','sw.js','thetime-pwa/manifest.webmanifest','thetime-pwa/icon-192.png','thetime-pwa/icon-512.png','thetime-pwa/apple-touch-icon.png','thetime-pwa/install.js','thetime-pwa/install.css'];
+try {
+  for(const name of names)if(!fs.statSync(path.join(root,name)).isFile())throw new Error('Falta '+name);
+  const manifest=JSON.parse(fs.readFileSync(path.join(root,names[2]),'utf8'));
+  if(manifest.display!=='standalone'||manifest.start_url!=='/'||manifest.scope!=='/')throw new Error('Manifiesto incorrecto.');
+  const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+  for(const s of ['viewport-fit=cover','rel="manifest"','apple-touch-icon','/thetime-pwa/install.js'])if(!html.includes(s))throw new Error('Falta '+s+' en HTML.');
+  const sw=fs.readFileSync(path.join(root,'sw.js'),'utf8');
+  const urls=JSON.parse(sw.match(/const STATIC=(\[[^\n]+\]);/)?.[1]||'null');
+  if(!Array.isArray(urls)||!urls.includes('/index.html')||!urls.includes('/thetime-pwa/install.js'))throw new Error('Precaché incompleta.');
+  for(const url of urls){
+    if(!url.startsWith('/')||url.includes('://')||url.includes('?'))throw new Error('Ruta de precaché no válida.');
+    const f=path.resolve(root,'.'+decodeURIComponent(url));
+    if(!f.startsWith(root+path.sep)||!fs.statSync(f).isFile())throw new Error('Recurso inexistente: '+url);
+  }
+  for(const icon of ['icon-192.png','icon-512.png','apple-touch-icon.png']){
+    const b=fs.readFileSync(path.join(root,'thetime-pwa',icon));
+    const n=icon==='icon-192.png'?192:icon==='icon-512.png'?512:180;
+    if(b.readUInt32BE(16)!==n||b.readUInt32BE(20)!==n)throw new Error('Dimensiones incorrectas: '+icon);
+  }
+  console.log('VERIFICACIÓN PWA: manifiesto, iconos, HTML, service worker y '+urls.length+' recursos presentes.');
+  console.log('La comprobación de archivos no sustituye la prueba en Safari y en modo avión.');
+}catch(e){console.error(e.message);process.exitCode=1;}
